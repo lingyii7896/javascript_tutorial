@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main></main>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+      var fruits = ["apple", "banana", "orange"];
+      //...
+      //接了 api
+      //做了一些篩選、重組
+      //...
+
+      fruits = ["apple", "berry", "grape"];
+      //fruits 仍需要其他的操作
+      //但是同時。也需要做另一個完全不同的應用
+
+      //淺拷貝
+      //var fruitsX = fruits
+
+      //深拷貝 1.
+      //產生一個初始陣列，透過迴圈把原始值丟進去
+      var fruitsX = [];
+      for (let i = 0; i < fruits.length; i++) {
+        fruitsX.push(fruits[i]);
+      }
+
+      //深拷貝 2.
+      //透過 json 先轉成 json string 後解析回原形的機制，強制開一個新空間
+      //var fruitsX = JSON.parse(JSON.stringify(fruits));
+
+      //深拷貝 3.
+      //透過高階函式會產生新空間的機制
+      //高階函式: filter, map, find, sort, reduce...
+      //var fruitsX = fruits.filter((f) => true);
+
+      //深拷貝 4.
+      //解構付值
+      //var fruitsX = [...fruits];
+
+      fruits.push("papaya");
+      fruitsX.pop();
+    </script>
+  </body>
+</html>

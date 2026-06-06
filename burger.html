@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        div {
+            margin: 60px auto;
+            width: 90px;
+            height: 90px;
+            outline: 1px solid orange;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            cursor: pointer;
+        }
+        p {
+            width: 80%;
+            height: 5px;
+            background-color: orange;
+            margin: 5px auto;
+            transition: all 0.5s ease;
+            border-radius: 50px;
+        }
+
+        /* p:first-child {
+            transform: rotate(30deg) translate(8px, 13px);
+        }
+        p:last-child {
+            transform: rotate(-30deg) translate(8px, -13px);
+        }
+        p:nth-child(2) {
+            transform: scaleX(0.1);
+        } */
+
+        div:hover p {
+            background-color: orangered;
+            transition: all 0.5s ease;
+        }
+        /* div:hover p:first-child {
+            transform: rotate(30deg) translate(8px, 13px);
+        }
+        div:hover p:last-child {
+            transform: rotate(-30deg) translate(8px, -13px);
+        }
+        div:hover p:nth-child(2) {
+            opacity: 0;
+        } */
+
+        p:first-child.clickd {
+            transform: rotate(30deg) translate(8px, 13px);
+        }
+        p:nth-child(2).clickd {
+            opacity: 0;
+        }
+        p:last-child.clickd {
+            transform: rotate(-30deg) translate(8px, -13px);
+        }
+    </style>
+</head>
+<body>
+    <div class="burger">
+        <p ></p>
+        <p ></p>
+        <p ></p>
+    </div>
+
+    <script>
+        var myBurger = document.querySelector('.burger')
+        var myParray = document.querySelectorAll('.burger p')
+
+
+        myBurger.addEventListener('click', function() {
+            // alert('aaa')
+            //myParray[0].classList.add('clickd')
+            //myParray[0].classList.remove('clickd')
+            
+            if (myParray[0].classList.contains('clickd')) {
+                
+                myParray[0].classList.remove('clickd')
+                myParray[1].classList.remove('clickd')
+                myParray[2].classList.remove('clickd')
+            } else {
+                myParray[0].classList.add('clickd')
+                myParray[1].classList.add('clickd')
+                myParray[2].classList.add('clickd')
+            }
+        })
+
+        // myParray.forEach(item => {
+        //     item.addEventListener('click', function() {
+        //     alert('bbb')
+        //   })
+        // })
+    </script>
+</body>
+</html>

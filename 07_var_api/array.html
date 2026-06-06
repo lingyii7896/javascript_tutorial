@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    当涉及到 JavaScript 的数组类型 (Array Type) 时，它提供了许多内建的属性和方法，
+    用于数组的操作和处理。以下是一些常用的数组属性和方法: 
+
+数组属性 (Array Properties) : 
+   - length: 返回数组的长度。
+        ```
+        const arr = [1, 2, 3, 4, 5];
+        console.log(arr.length); // 输出: 5
+        ```
+
+数组方法 (Array Methods) : 
+   - push(): 向数组末尾添加一个或多个元素，并返回新的长度。
+        ```
+        const arr = [1, 2, 3];
+        const newLength = arr.push(4, 5);
+        console.log(arr); // 输出: [1, 2, 3, 4, 5]
+        console.log(newLength); // 输出: 5
+        ```
+
+   - pop(): 移除并返回数组的最后一个元素。
+        ```
+        const arr = [1, 2, 3, 4, 5];
+        const lastElement = arr.pop();
+        console.log(arr); // 输出: [1, 2, 3, 4]
+        console.log(lastElement); // 输出: 5
+        ```
+
+   - shift(): 移除并返回数组的第一个元素。
+        ```
+        const arr = [1, 2, 3, 4, 5];
+        const firstElement = arr.shift();
+        console.log(arr); // 输出: [2, 3, 4, 5]
+        console.log(firstElement); // 输出: 1
+        ```
+
+   - unshift(): 向数组开头添加一个或多个元素，并返回新的长度。
+        ```
+        const arr = [2, 3, 4, 5];
+        const newLength = arr.unshift(1);
+        console.log(arr); // 输出: [1, 2, 3, 4, 5]
+        console.log(newLength); // 输出: 5
+        ```
+
+   - slice(): 提取数组的一个子数组。
+        ```
+        const arr = [1, 2, 3, 4, 5];
+        const subArray = arr.slice(1, 4);
+        console.log(subArray); // 输出: [2, 3, 4]
+        ```
+
+   - indexOf(): 返回指定元素在数组中首次出现的索引。
+        ```
+        const arr = [1, 2, 3, 4, 5];
+        console.log(arr.indexOf(3)); // 输出: 2
+        ```
+
+   - includes(): 判断数组是否包含指定元素。
+        ```
+        const arr = [1, 2, 3, 4, 5];
+        console.log(arr.includes(3)); // 输出: true
+        ```
+
+   - join(): 将数组的所有元素连接成一个字符串。
+        ```
+        const arr = [1, 2, 3, 4, 5];
+        console.log(arr.join("-")); // 输出: "1-2-3-4-5"
+        ```
+
+   - sort(): 对数组的元素进行排序。
+        ```
+        const arr = [3, 1, 4, 2, 5];
+        arr.sort();
+        console.log(arr); // 输出: [1, 2, 3, 4, 5]
+        ```
+
+   - reverse(): 颠倒数组中元素的顺序。
+        ```
+        const arr = [1, 2, 3, 4, 5];
+        arr.reverse();
+        console.log(arr); // 输出: [5, 4, 3, 2, 1]
+        ```
+
+   这些是一些常见的数组属性和方法，
+   可用于数组的增删改查、迭代、过滤、排序等操作。
+
+   <script>
+
+   </script>
+</body>
+</html>

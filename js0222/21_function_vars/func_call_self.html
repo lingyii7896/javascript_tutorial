@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function lg(vars, ...others) {
+            console.log(`--- ${vars} ---`, '\n', ...others)
+        }
+        function randomNum(min, max) {  //if max var set 10, return max = 9 
+            return Math.floor(Math.random() * (max - min) + min);  
+        }
+
+        function callself( callback = callself ) {
+            return setTimeout(() => {
+                const num = randomNum(0, 11)
+                if (num < 8) {
+                    lg('not yet', 'call again', '\n', num)
+                    return callback()
+
+                } else {
+                    return lg('its enough', 'the end', '\n', num)
+                }
+            }, 800)
+        }
+
+        callself()
+    </script>
+</body>
+</html>

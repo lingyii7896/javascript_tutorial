@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Link CSS</title>
+    <link rel="stylesheet" href="default.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div>
+      <h1 id="businessTitle">BUSINESS TITLE</h1>
+
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua. Quis ipsum
+        suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan
+        lacus vel facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing
+      </p>
+
+      <a href="#">VISIT MORE</a>
+    </div>
+
+    <script>
+      var X = "測試標題"
+      var Y = "我是一段敘述的文字"
+      console.log(X + "\n" + Y);
+
+      // alert(X)
+
+      var Z = document.getElementById("businessTitle")
+      console.log(Z);
+
+      // document.getElementById("businessTitle").onclick = function() {
+      //   alert(X)
+      // }
+
+      Z.onclick = function() {
+        debugger
+        console.log(Z.innerText)
+        //Z.innerText = "商業標題"
+
+        if (Z.innerText === "商業標題") {
+          Z.innerText = "BUSINESS TITLE"
+        } else {
+          Z.innerText = "商業標題"
+        }
+      }
+    </script>
+  </body>
+</html>

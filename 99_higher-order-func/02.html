@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <p>js 提供操作陣列的高階函式</p>
+      <button id="btn">click</button>
+    </main>
+    <script>
+      //曾經用過的高階函式
+      let btn = document.getElementById("btn");
+
+      //
+      // setTimeout(function () {
+      //   console.log("延遲了 3.5 秒執行");
+      // }, 3500);
+
+      //
+      btn.addEventListener("click", function () {
+        alert("@@@");
+      });
+
+      //js 的所有函式體都是高階函式
+      //當我們在講高階函式時，口語的意思是：
+      //此函式的參數或是返回值有用到 function
+
+      //專門用來操作陣列的高階函式
+      //大多數的時候，陣列的操作都跟迴圈有關
+      var fruits = [
+        "apple",
+        "orange",
+        "banana",
+        "papaya",
+        "strawberry",
+        "grapes",
+      ];
+
+      // for (let i = 0; i < fruits.length; i++) {
+      //   console.log("this is a ", fruits[i]);
+      // }
+
+      //forEach, filter, map, find, sort, reduce
+      //forEach
+      // let x = fruits.forEach(function (item, i) {
+      //   console.log("item: ", item, i);
+      // });
+      // console.log("x: ", x);
+
+      //filter: 過濾
+      //必須要 return
+      //return 的資料型別為 boolean
+      //return true -> 返回的 array 要保留, false -> 返回的 array 不保留
+      let x = fruits.filter(function (item, i) {
+        return item.length <= 6;
+      });
+      //let y = fruits.filter((item, i) => item.length <= 6);
+
+      console.log("x: ", x);
+      //console.log("y: ", y);
+
+      //map: 加工所有 item
+      //必須要有 return
+      //return 的資料型別為任意
+      let m = fruits.map(function (item, i) {
+        return "this is a " + item;
+      });
+      console.log("m: ", m);
+
+      //find: 找到首個條件符合的 item
+      //必須要 return
+      //return 的資料型別為 boolean
+      let f = fruits.find(function (item, i) {
+        return item.length === 6;
+      });
+      console.log("f: ", f);
+
+      //sort: 排序
+      //
+      // let s = fruits.sort(function (a, b) {
+      //   console.log(a, b);
+      //   if (a.length > b.length) {
+      //     return 1;
+      //   } else {
+      //     return -1;
+      //   }
+      // });
+      // console.log("s: ", s);
+
+      //reduce: 壓縮
+      //
+      // let r = fruits.reduce(function (c, v) {
+      //   console.log("c: ", c);
+      //   console.log("v: ", v);
+      //   return c + v;
+      // }, "");
+      // console.log("r: ", r);
+
+      //
+      var fruitsX = [
+        "apple",
+        "orange",
+        "banana",
+        "papaya",
+        "strawberry",
+        "grapes",
+        "lemon",
+      ];
+
+      var m2 = fruitsX.map(function (item) {
+        return item;
+      });
+
+      console.log(fruitsX);
+      console.log(m2);
+      console.log(fruitsX === m2); //false
+      //高階函式都會返回一個新的 array
+    </script>
+  </body>
+</html>

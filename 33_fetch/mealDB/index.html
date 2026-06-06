@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      main {
+        padding: 20px;
+        margin: 50px auto;
+        background-color: #f4f4f4;
+        width: 80%;
+        min-height: 80vh;
+        & > p {
+          padding-bottom: 8px;
+          border-bottom: 1px solid #ccc;
+          margin-bottom: 8px;
+        }
+        & > ul,
+        & > article {
+          box-sizing: border-box;
+          padding: 15px;
+          border: 1px solid #ccc;
+          background-color: #ddd;
+          margin-bottom: 20px;
+        }
+      }
+      .area {
+        display: inline-block;
+        padding: 4px 10px;
+        border: 1px solid #aaa;
+        margin: 5px;
+        border-radius: 3px;
+        cursor: pointer;
+        &:hover {
+          background-color: #f4f4f4;
+        }
+      }
+      .mealGroup {
+        display: flex;
+        justify-content: flex-start;
+        align-content: flex-start;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .meal {
+        width: calc((100% - 10px * 4) / 3);
+        box-sizing: border-box;
+        padding: 5px;
+        list-style: none;
+        margin-bottom: 10px;
+        cursor: pointer;
+
+        & picture {
+          display: block;
+          width: 100%;
+          aspect-ratio: 1/1;
+          overflow: hidden;
+        }
+        & img {
+          display: block;
+          width: 100%;
+        }
+        & h3 {
+          margin-top: 10px;
+          font-family: Arial, Helvetica, sans-serif;
+          text-align: center;
+        }
+      }
+      /* .meal:last-child {
+        outline: 1px solid orange;
+      } */
+
+      .popup--none {
+        display: none;
+      }
+
+      .popup--show {
+        display: block;
+      }
+
+      .popup-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+      }
+
+      .popup-container {
+        position: absolute;
+        margin: auto;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 70vw;
+        height: 70vh;
+        background-color: #fff;
+        border-radius: 15px;
+        box-sizing: border-box;
+
+        padding: 25px;
+        padding-top: 50px;
+      }
+
+      .popup-closer {
+        position: absolute;
+        top: 6px;
+        right: 10px;
+        font-size: 36px;
+        border: 0;
+        outline: 0;
+        background-color: transparent;
+        cursor: pointer;
+
+        &:hover {
+          color: #999;
+        }
+      }
+
+      .popup-context {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .popup-context picture {
+        display: block;
+      }
+      .popup-context img {
+        display: block;
+        height: 200px;
+      }
+
+      .popup-context article {
+        flex-grow: 1;
+        max-height: 23vh;
+        overflow-y: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>區域</p>
+      <ul id="areaGroup"></ul>
+      <p>食譜</p>
+      <ul id="mealGroup" class="mealGroup"></ul>
+      <!-- <p>食譜內容</p>
+      <article id="mealDetail"></article> -->
+    </main>
+
+    <!-- popup -->
+    <div id="popup" class="popup popup--none">
+      <div class="popup-bg">
+        <div class="popup-container">
+          <button class="popup-closer">×</button>
+          <section class="popup-context"></section>
+        </div>
+      </div>
+    </div>
+
+    <!-- -- -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.5/axios.min.js"></script>
+    <script>
+      //varibles
+      var areaGroup = document.getElementById("areaGroup");
+      var mealGroup = document.getElementById("mealGroup");
+      //var mealDetail = document.getElementById("mealDetail");
+
+      //popup-var
+      var popup = document.getElementById("popup");
+      var popupCloser = document.querySelector(".popup-closer");
+      var popupBg = document.querySelector(".popup-bg");
+      var popupContainer = document.querySelector(".popup-container");
+      var popupContext = document.querySelector(".popup-context");
+
+      //functions
+      function handleAreas(areas) {
+        console.log("areas", areas);
+
+        for (let i = 0; i < areas.length; i++) {
+          areaGroup.insertAdjacentHTML(
+            "beforeend",
+            `
+                <li class="area">${areas[i].strArea}</li>
+            `
+          );
+        }
+      }
+
+      function handleMeals(meals) {
+        //
+        console.log("meals: ", meals);
+
+        //
+        mealGroup.innerHTML = "";
+
+        //1.
+        for (let i = 0; i < meals.length; i++) {
+          //2.
+          mealGroup.insertAdjacentHTML(
+            "beforeend",
+            `
+              <li class="meal" data-meal-id="${meals[i].idMeal}" >
+                <picture>
+                  <img
+                    src="${meals[i].strMealThumb}"
+                    alt=""
+                  />
+                </picture>
+                <h3>${meals[i].strMeal}</h3>
+              </li>
+            `
+          );
+          //3.
+          var mealHtml = document.querySelector(".meal:last-child");
+          mealHtml.addEventListener("click", function () {
+            alert("@@@");
+            console.log("this: ", this);
+            //...
+            //1. fetch data
+            var id = this.getAttribute("data-meal-id");
+            axios
+              .get(`https://www.themealdb.com/api/json/v1/1/lookup.php`, {
+                params: {
+                  i: id,
+                },
+              })
+              .then(({ data }) => {
+                //console.log("data.meals[0] ", data.meals[0]);
+                handleMealDetail(data.meals[0]);
+              })
+              .catch((err) => {
+                console.log("err: ", err);
+              });
+          });
+        }
+      }
+
+      function handleMealDetail(detail) {
+        console.log("detail: ", detail);
+        popup.classList.remove("popup--none");
+        popupContext.innerHTML = `
+          <picture>
+            <img
+              src="${detail.strMealThumb}"
+              alt=""
+            />
+          </picture>
+          <h3>${detail.strMeal}</h3>
+          <article>
+            <p>
+              ${detail.strInstructions}
+            </p>
+          </article>
+        `;
+      }
+
+      //addEventListener
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("頁面載入了");
+
+        axios
+          .get("https://www.themealdb.com/api/json/v1/1/list.php?a=list")
+          .then(function ({ data }) {
+            handleAreas(data.meals);
+          })
+          .catch(function (err) {
+            console.log(err);
+          });
+      });
+
+      areaGroup.addEventListener("click", function (e) {
+        //alert("@@@");
+        //console.log(e.target);
+
+        if (e.target.classList.contains("area")) {
+          //alert("Li");
+          console.log(e.target.innerText);
+          //
+          axios
+            .get(
+              `https://www.themealdb.com/api/json/v1/1/filter.php?a=${e.target.innerText}`
+            )
+            .then(({ data }) => {
+              console.log("data: ", data);
+              var { meals } = data;
+
+              handleMeals(meals);
+            })
+            .catch((err) => {
+              console.log("err: ", err);
+            });
+        }
+      });
+
+      //popup
+      popupCloser.addEventListener("click", function () {
+        popup.classList.add("popup--none");
+      });
+
+      popupBg.addEventListener("click", function () {
+        popup.classList.add("popup--none");
+      });
+
+      popupContainer.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+    </script>
+  </body>
+</html>

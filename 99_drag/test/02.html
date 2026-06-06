@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box {
+        width: 100px;
+        height: 100px;
+        background-color: dodgerblue;
+        margin-bottom: 20px;
+        border-radius: 5px;
+      }
+      .container {
+        box-sizing: border-box;
+        width: 120px;
+        height: 120px;
+        margin: 10px;
+        border: 2px dotted lightblue;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a
+        id="aLink"
+        href="https://www.booking.com/index.html?aid=1538014&label=zhtw-edge-ntp-topsites-curate-ana"
+        >booking</a
+      >
+      <br />
+      <select id="aSelect">
+        <option value="apple">apple</option>
+        <option value="orange">orange</option>
+        <option value="banana">banana</option>
+      </select>
+      <br />
+      <section class="container" id="originContainer">
+        <div class="box" draggable="true" id="box"></div>
+      </section>
+      <section class="container" id="dropContainer"></section>
+    </main>
+    <script>
+      var box = document.getElementById("box");
+      var originContainer = document.getElementById("originContainer");
+      var dropContainer = document.getElementById("dropContainer");
+
+      // box.addEventListener("dragstart", function () {
+      //   console.log("### start ###");
+      // });
+      // box.addEventListener("drag", function () {
+      //   console.log("@@@@@@");
+      // });
+      // box.addEventListener("dragend", function () {
+      //   console.log("### end ###");
+      // });
+
+      // dropContainer.addEventListener("dragenter", function () {
+      //   console.log("### dragenter ###");
+      // });
+      dropContainer.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        /**
+         * dragover 的預設事件:
+         * 不讓你 drop
+         */
+        console.log("@@@@@@");
+      });
+      // dropContainer.addEventListener("dragleave", function () {
+      //   console.log("### dragleave ###");
+      // });
+      dropContainer.addEventListener("drop", function (e) {
+        e.preventDefault();
+        console.log("### drop ###");
+        //
+        dropContainer.appendChild(box);
+      });
+
+      //
+      var aLink = document.getElementById("aLink");
+      aLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        console.log("@@@");
+      });
+      // var aSelect = document.getElementById("aSelect");
+      // aSelect.addEventListener("input", function (e) {
+      //   e.preventDefault();
+      //   console.log("@@@");
+      // });
+    </script>
+  </body>
+</html>

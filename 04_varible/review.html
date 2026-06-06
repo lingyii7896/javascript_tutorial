@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+
+<body>
+	<main>
+		<h1>REVIEW</h1>
+		<p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Est, dicta amet quibusdam, sapiente dolorem cumque
+			perferendis sint sequi libero, quae nostrum. Numquam tempora voluptas corrupti, eligendi corporis inventore
+			repellat magnam!</p>
+
+		<ul>
+			<li>consectetur adipisicing</li>
+			<li>consectetur adipisicing</li>
+			<li>consectetur adipisicing</li>
+		</ul>
+		<button id="clicker">you clicked me</button>
+
+		<p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Est, dicta amet quibusdam, sapiente dolorem cumque
+			perferendis sint sequi libero, quae nostrum. Numquam tempora voluptas corrupti, eligendi corporis inventore
+			repellat magnam!</p>
+	</main>
+	<script>
+		//變數
+		var v = "???";
+
+		//變數的好處
+		//1. 重複使用
+		//2. 邏輯切乾淨
+		//3. ...
+
+		//i.e.
+		//1. 有設變數的情況
+		var btn = document.getElementById("clicker")
+		btn.addEventListener( "click" , function() {
+			alert(btn.innerText)
+		})
+		console.dir(btn)
+
+		//2. 沒設變數的情況
+		document.getElementById("clicker")
+			.addEventListener("click", function() {
+				alert(document.getElementById("clicker").innerText)
+		})
+		console.dir(document.getElementById("clicker"))
+
+		//資料型別
+		//基本的
+		var str = "這是一段文字";
+		var num = 99;
+		var a = undefined;
+		var b = null;
+		var t = true;
+
+
+		//復合的
+		var arr = ["apple", "banana", "orange"]
+		var obj = {
+			id: "c_001",
+			type: "visiter",
+			age: 30,
+			name: undefined
+		}
+		function test() {
+			console.log("test")
+		}
+
+		//typeof()
+		console.log(typeof(num))
+
+		//null & array 的資料型別，
+		//使用 typeof 確認時，得到的會是 "object"
+		console.log(typeof(b))
+		console.log(typeof(arr))
+
+
+		//弱型別 --> 型別的轉換是容易的 & 有彈性的
+		var x = 1 + "2"		//數字轉字串
+		console.log("x", x)
+		console.log("type of x", typeof(x))
+
+		var y = 100 + 200
+		console.log(y)
+		
+		var z = x * 1 + y	//字串轉數字
+		console.log(z)
+
+
+
+		//判斷式
+		//i.e.
+		// if(1 + 2 === "3") {
+		// 	console.log("是一樣的")
+		// } else {
+		// 	console.log("不是一樣的")
+		// }
+
+		// if(9 === 9.000000000000000000000000000001) {
+		// 	console.log("是一樣的")
+		// } else {
+		// 	console.log("不是一樣的")
+		// }
+
+		// var testArr = []
+		// if(testArr.length) {
+		// 	console.log("is fit")
+		// } else {
+		// 	console.log("no fit")
+		// }
+
+		var testWeather = "晴天"
+
+		if(testWeather === "雨天") {
+			console.log("weather 是雨天")
+		} else if(testWeather === "陰天") {
+			console.log("weather 是陰天")
+		} else if(testWeather === "晴天") {
+			console.log("weather 是晴天")
+		} else {
+			console.log("weather 不是雨天、陰天、晴天")
+		}
+
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      div,
+      p {
+        width: 80%;
+        padding: 10px;
+        margin: 30px auto 30px;
+        border: 1px solid #ccc;
+        background-color: #eee;
+        cursor: pointer;
+      }
+
+      p {
+        height: 50px;
+        background-color: #ddd;
+      }
+      button {
+        display: block;
+        height: 24px;
+        line-height: 20px;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #aaa;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      div block
+      <p>
+        para
+        <button>my button</button>
+      </p>
+    </div>
+    <script>
+      // document.querySelectorAll('body *').forEach(item => {
+      //     item.addEventListener('click', function(e) {
+
+      //         alert('aaa')
+      //         // e.stopPropagation()
+
+      //         console.log('this', this)
+      //         console.log('e.target', e.target)
+      //     })
+      // })
+
+      document.querySelector("div").addEventListener("click", function (e) {
+        alert("aaa");
+        // e.stopPropagation()
+
+        console.log("this", this);
+        console.log("e.target", e.target);
+      });
+      document.querySelector("button").addEventListener("click", (e) => {
+        console.log('button 的 this', this)
+      });
+    </script>
+  </body>
+</html>

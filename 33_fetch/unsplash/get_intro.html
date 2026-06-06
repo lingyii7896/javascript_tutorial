@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unsplash API Example</title>
+  </head>
+  <body>
+    <h1>Fetch Images from Unsplash API</h1>
+    <button id="fetchImageBtn">Fetch Image</button>
+    <div id="imageContainer"></div>
+
+    <script>
+      document
+        .getElementById("fetchImageBtn")
+        .addEventListener("click", function () {
+          const accessKey = "s6ASaedUlkwamivThZ6N0UaWYjOp-GWeFeOimRI9BRA";
+
+          fetch("https://api.unsplash.com/photos/random", {
+            method: "GET",
+            headers: {
+              Authorization: `Client-ID ${accessKey}`,
+            },
+          })
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error(
+                  "Network response was not ok " + response.statusText
+                );
+              }
+              return response.json();
+            })
+            .then((data) => {
+              const imageContainer = document.getElementById("imageContainer");
+              const img = document.createElement("img");
+              img.src = data.urls.regular;
+              img.alt = data.alt_description;
+              imageContainer.innerHTML = "";
+              imageContainer.appendChild(img);
+            })
+            .catch((error) => {
+              console.error("Error fetching image:", error);
+            });
+        });
+    </script>
+    <script>
+      /**
+       * eddieco01241@gmail.com
+       *
+       * 去到 Your apps 裡面去創建一個應用
+       */
+    </script>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #box {
+        width: 98px;
+        height: 98px;
+        background-color: dodgerblue;
+        border-radius: 3px;
+      }
+      section {
+        width: 98px;
+        height: 98px;
+        border: 2px dotted lightblue;
+        border-radius: 3px;
+      }
+      main {
+        display: flex;
+        justify-content: flex-start;
+        align-content: flex-start;
+        flex-wrap: wrap;
+      }
+      main * {
+        flex-shrink: 0;
+      }
+      .dragging {
+        opacity: 0.4;
+      }
+      .hover {
+        background-color: rgba(24, 184, 221, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="drap-container">
+        <div id="box" class="box" draggable="true">box</div>
+      </section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+    </main>
+    <script>
+      let box = document.querySelector(".box");
+      let dragContainers = document.querySelectorAll(".drap-container");
+
+      box.addEventListener("dragstart", function () {
+        this.classList.add("dragging");
+      });
+      box.addEventListener("dragend", function () {
+        this.classList.remove("dragging");
+      });
+
+      //
+      dragContainers.forEach((c) => {
+        c.addEventListener("dragenter", function (event) {
+          event.preventDefault(); //建議，確保瀏覽器一致姓
+          c.classList.add("hover");
+        });
+        c.addEventListener("dragover", function (event) {
+          event.preventDefault(); //必要，否則默認不允許 drop
+        });
+        c.addEventListener("dragleave", () => {
+          c.classList.remove("hover");
+        });
+        c.addEventListener("drop", (e) => {
+          e.preventDefault();
+          c.classList.remove("hover");
+          c.appendChild(document.querySelector(".box"));
+        });
+      });
+    </script>
+  </body>
+</html>

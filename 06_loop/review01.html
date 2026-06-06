@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+		<style>
+			#fruitsArray {
+				outline: 1px solid orange;
+			}
+		</style>
+  </head>
+  <body>
+    <main>
+      <p>loop review</p>
+      <p id="fruitsDescription">my fruits：</p>
+      <ul id="fruitsArray">
+				<li>初始的 li 標籤</li>
+			</ul>
+    </main>
+    <script>
+      console.log("loop review");
+      //debugger;
+
+      //執行 10 次
+      // for(let i = 0; i < 10; i++) {
+      //     console.log("Hello world")
+      // }
+
+      //使用 迴圈裡的變數
+      // for (let i = 0; i < 10; i++) {
+      // 	console.log(`這是迴圈的第${(i+1)}次`)
+      // 	console.log("這是迴圈的第" + `${(i+1)}` + "次")
+      // }
+
+      // for (var i = 1; i <= 10; i++) {
+      // 	console.log(`這是迴圈的第${i}次`)
+      // }
+      // console.log(i)
+
+      //迴圈 與 陣列的搭配
+      let fruits = [
+        "apple",
+        "banana",
+        "orange",
+        "Mango",
+        "Papaya",
+        "Lychee",
+        "Pineapple",
+      ];
+
+      let fruitsDescription = document.getElementById("fruitsDescription");
+			let fruitsArray = document.getElementById("fruitsArray")
+
+			//插入 HTML 元素的方法
+			// fruitsArray.innerHTML = "<li>123</li>"
+			// fruitsArray.innerHTML += "<li>456</li>"
+
+			// fruitsArray.insertAdjacentHTML("beforeend", "<li>123</li>")
+			// fruitsArray.insertAdjacentHTML("beforeend", "<li>456</li>")
+
+      fruitsDescription.addEventListener("click", function () {
+				//start
+        // for (let i = 0; i < fruits.length; i++) {
+        // 	console.log(fruits[i])
+        // }
+
+				//方法一
+				// for( let i = 0; i < fruits.length; i++){
+				// 	fruitsArray.insertAdjacentHTML('beforeend',`<li>${fruits[i]}</li>`)
+				// }
+				
+				//方法二
+				// let liGroupData = ''
+				// for (let i = 0; i < fruits.length; i++) {
+        // 	let liFruit = `<li>${fruits[i]}</li>`
+				// 	liGroupData += liFruit
+        // }				
+				// fruitsArray.insertAdjacentHTML("beforeend", liGroupData)
+      });
+
+			document.addEventListener("DOMContentLoaded", function() {
+				
+				let liGroupData = ''
+				for (let i = 0; i < fruits.length; i++) {
+					let liFruit = `<li>${fruits[i]}</li>`
+					liGroupData += liFruit
+				}				
+				fruitsArray.insertAdjacentHTML("beforeend", liGroupData)
+				
+			})
+
+    </script>
+  </body>
+</html>

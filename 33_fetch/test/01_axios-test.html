@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #foodGroup {
+        width: 80%;
+        padding: 30px;
+        border: 1px solid #aaa;
+        margin: 20px auto;
+      }
+      li {
+        margin-bottom: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>first api fetch test</h1>
+      <button id="btn">click to fetch</button>
+      <hr />
+      <ul id="foodGroup"></ul>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.5/axios.min.js"></script>
+    <script>
+      var btn = document.getElementById("btn");
+      var foodGroup = document.getElementById("foodGroup");
+
+      //舊寫法
+      //   btn.addEventListener("click", function () {
+      //     alert("發起網路請求");
+
+      //     axios
+      //       .get("https://health.udn.com/api/foodlist")
+      //       .then(({ data }) => {
+      //         //
+      //         for (let i = 0; i < data.length; i++) {
+      //           //
+      //           foodGroup.insertAdjacentHTML(
+      //             "beforeend",
+      //             `
+      //             <li>
+      //                 <p>${i + 1} calorie: ${data[i].calorie}</p>
+      //                 <p>${data[i].class} -- ${data[i].item}</p>
+      //             </li>
+      //             `
+      //           );
+      //         }
+      //       })
+      //       .catch((err) => {
+      //         console.log("err", err);
+      //       });
+
+      //     //
+      //     //console.log("###");
+      //   });
+
+      //新寫法，將處理 data 的功能獨立成一 func
+      btn.addEventListener("click", function () {
+        alert("發起網路請求");
+
+        axios
+          .get("https://health.udn.com/api/foodlist")
+          .then(({ data }) => {
+            callback(data);
+          })
+          .catch((err) => {
+            console.log("err", err);
+          });
+
+        //console.log("###");
+      });
+
+      //獨立出來的 func
+      function callback(data) {
+        console.log(data);
+        for (let i = 0; i < data.length; i++) {
+          //
+          foodGroup.insertAdjacentHTML(
+            "beforeend",
+            `
+                <li>
+                    <p>${i + 1} calorie: ${data[i].calorie}</p>
+                    <p>${data[i].class} -- ${data[i].item}</p>
+                </li>
+                `
+          );
+        }
+      }
+    </script>
+  </body>
+</html>

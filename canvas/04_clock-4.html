@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      canvas {
+        display: block;
+        margin: 50px auto;
+        outline: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <script src="./00_nums.js"></script>
+    <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d"); // context
+
+      //
+      canvas.width = 2400; //no px
+      canvas.height = 1800; //線多畫，會隱藏， OK的
+
+      
+      (() => {
+        ctx.beginPath(); //
+
+        for (let i = 0; i < 60; i++) {
+          let pos = i * 40; // 24*50 = 1200
+
+          //y line
+          ctx.moveTo(pos, 0);
+          ctx.lineTo(pos, 1800);
+
+          ctx.fillText(pos, pos + 5, 10);
+
+          //x line
+          ctx.moveTo(0, pos);
+          ctx.lineTo(2400, pos);
+
+          ctx.fillText(pos, 5, pos + 10);
+        }
+        ctx.closePath(); //
+
+        ctx.strokeStyle = "#ddd";
+        ctx.stroke();
+      })();
+
+      //正式開始
+      //
+      let ball = {x: 1620, y: 100, ox: 0, oy: 0,  r: 20, g: 2, vx: -4, vy: -4, color: 'orange'}
+      
+      function update() {  //球的運動公式
+        ball.ox = ball.x
+        ball.oy = ball.y
+
+        ball.x += ball.vx
+        ball.y += ball.vy
+        ball.vy += ball.g
+
+        if(ball.y >= 1800 - ball.r ) {  //ball.y - ball.r = 1800 //碰底了
+          //ball.y = 1800 - ball.r
+          ball.vy = - Math.floor(ball.vy * 4 /5)
+        }
+      }
+
+      function render(cxt) {
+        //cxt.clearRect(0, 0, cxt.canvas.width, cxt.canvas.height)
+        cxt.clearRect( ball.ox-20 , ball.oy-20, 40, 40)
+
+        cxt.fillStyle = ball.color
+        cxt.beginPath()
+        cxt.arc( ball.x, ball.y, ball.r, 0, 2*Math.PI)
+        cxt.closePath()
+
+        cxt.fill()
+      }
+
+      let interval = setInterval(function() {
+          render(ctx)
+          update()
+        }, 50)
+    </script>
+  </body>
+</html>

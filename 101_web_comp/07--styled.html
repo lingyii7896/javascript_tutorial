@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* body .my-button {
+        background-color: orange;
+        outline: 2px solid orange;
+      } */
+      /* my-button {
+        outline: 2px solid dodgerblue;
+      } */
+      :root {
+        --btn-bg-color: orange;
+        --btn-bg-color-hover: darkorange;
+        --btn-bg-color-active: orangered;
+      }
+      ::part(btn) {
+        opacity: 0.5;
+        font-weight: 100;
+        outline: 2px solid dodgerblue;
+      }
+
+      my-button {
+        &:nth-child(2) {
+          outline: 2px solid red;
+          &::part(btn) {
+            opacity: 1;
+            font-weight: 100;
+            color: yellow;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button class="my-button">click me</button>
+      <hr />
+    </header>
+    <main>
+      <!-- comp -->
+      <my-button
+        text="click"
+        square
+        style="
+          --btn-bg-color: skyblue;
+          --btn-bg-color-hover: deepskyblue;
+          --btn-bg-color-active: dodgerblue;
+        "
+      ></my-button>
+      <my-button text="test" normal></my-button>
+      <my-button text="show" circle></my-button>
+    </main>
+    <script>
+      class MyButton extends HTMLElement {
+        constructor() {
+          super();
+
+          const template = document.createElement("template");
+          template.innerHTML = this.html;
+          const style = document.createElement("style");
+          style.textContent = this.style;
+
+          this.attachShadow({ mode: "open" });
+          this.shadowRoot.appendChild(style);
+          this.shadowRoot.appendChild(template.content.cloneNode(true));
+        }
+        style = `
+          :host {
+            display: inline-block;
+          }
+          :host([square]) .my-button {
+            border-radius: 0;
+          }
+          :host([circle]) .my-button {
+            border-radius: 50px;
+          }
+					.my-button {
+						display: inline-block;
+						border-radius: 5px;
+						outline: 0;
+						border: 0;
+						cursor: pointer;
+						background-color: var(--btn-bg-color, slateblue);
+						color: #fff;
+						padding: 8px 10px;
+						&:hover {
+							background-color: var(--btn-bg-color-hover, darkslateblue);
+						}
+						&:active {
+							background-color: var(--btn-bg-color-active, darkblue);
+						}
+					}
+				`;
+        html = `
+					<button class="my-button" >
+            <b part="btn">按鈕</b>
+            ${
+              this.textContent || this.getAttribute("text") || "default"
+            }</button>
+      	`;
+      }
+      customElements.define("my-button", MyButton);
+
+      console.log(document.querySelectorAll("button"));
+    </script>
+    <script>
+      /**
+       * styled 方法?
+       *
+       * 1. css 變數 //有些 css 屬性會穿透 shadowDOM
+       *
+       * 2. ::part
+       *
+       * 3. attr
+       */
+    </script>
+  </body>
+</html>

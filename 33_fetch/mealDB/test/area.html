@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .top,
+      .list,
+      .detail {
+        border-bottom: 1px solid #ccc;
+        padding: 10px;
+      }
+      * {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .tip {
+        color: #ccc;
+        padding: 0;
+        margin: 0;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+      .areas button {
+        margin: 5px 2px;
+      }
+      .menus,
+      .areas {
+        padding: 5px;
+        border: 1px solid #ddd;
+      }
+      .menu-item {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        background-color: #eee;
+        padding: 8px;
+        margin: 10px;
+        gap: 5px;
+        border-radius: 4px;
+      }
+      .menu-item img {
+        display: block;
+        width: 120px;
+      }
+      .menu-item * {
+        flex-shrink: 0;
+      }
+      .menu-item > div {
+        width: calc(100% - 130px);
+      }
+      .menu-item p {
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="top">
+        <p class="tip">btn space</p>
+        <button id="btn">click</button>
+      </div>
+      <section class="list list_area">
+        <p class="tip">area list</p>
+        <ul id="areas" class="areas"></ul>
+      </section>
+      <section class="list list_menus">
+        <p class="tip">menus list</p>
+        <ul id="menus" class="menus"></ul>
+      </section>
+      <article class="detail detail_menu">
+        <p class="tip">menu detail</p>
+      </article>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+      var btn = document.getElementById("btn");
+      var areas = document.getElementById("areas");
+      var menus = document.getElementById("menus");
+
+      //
+      btn.addEventListener("click", function () {
+        alert("clicked");
+        //
+        axios
+          .get("https://www.themealdb.com/api/json/v1/1/list.php?a=list")
+          .then((response) => {
+            //console.log(response.data);
+            //
+            var areaDatas = response.data.meals;
+            for (let i = 0; i < areaDatas.length; i++) {
+              //console.log(areaDatas[i]);
+              areas.insertAdjacentHTML(
+                "afterbegin",
+                `
+              <button class="area-btn" >${areaDatas[i].strArea}</button>
+              `
+              );
+            }
+          })
+          .catch((error) => {
+            console.error("Axios error:", error);
+          });
+      });
+
+      //
+      areas.addEventListener("click", function (e) {
+        //alert("areas");
+        if (e.target.classList.contains("area-btn")) {
+          alert("area btn");
+          console.log(e.target.innerText);
+          var areaName = e.target.innerText;
+
+          //清空
+          menus.innerHTML = "";
+
+          //
+          axios
+            .get(
+              `https://www.themealdb.com/api/json/v1/1/filter.php?a=${areaName}`
+            )
+            .then((response) => {
+              console.log("response: ", response.data);
+              var menuDatas = response.data.meals;
+              for (let i = 0; i < menuDatas.length; i++) {
+                console.log(menuDatas[i]);
+                menus.insertAdjacentHTML(
+                  "afterbegin",
+                  `
+                <li class="menu-item"> 
+                  <img src="${menuDatas[i].strMealThumb}">
+                  <div>
+                    <b>${menuDatas[i].idMeal}</b>
+                    <p>${menuDatas[i].strMeal}</p>
+                  </div>
+                </li>
+                `
+                );
+              }
+            })
+            .catch((error) => {
+              console.log("error: ", error);
+            });
+        }
+      });
+
+      //
+      menus.addEventListener("click", function () {
+        alert("menus");
+      });
+    </script>
+  </body>
+</html>

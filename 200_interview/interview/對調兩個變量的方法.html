@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>對調兩個變量的方法</main>
+    <!-- <script>
+      var x = 999;
+      var y = 100;
+
+      //1. 臨時變量法
+      //   var z = x;
+      //   x = y;
+      //   y = z;
+
+      //2. 加減法
+      //   x = x + y; //1099
+      //   y = x - y; //999
+      //   x = x - y; //100
+
+      //3. 數組法
+      //   x = [x, y];
+      //   y = x[0];
+      //   x = x[1];
+
+      //4. 對象法 (類似數組法)
+      //   x = {
+      //     x: x,
+      //     y: y,
+      //   };
+
+      //   y = x.x;
+      //   x = x.y;
+
+      //5. 解構賦值法
+      [x, y] = [y, x];
+
+      //////
+      console.log("x: ", x);
+      console.log("y: ", y);
+    </script> -->
+
+    <script>
+      let list = [
+        {
+          v: 222,
+        },
+        {
+          v: 1000,
+        },
+        {
+          v: 9999,
+        },
+      ];
+
+      //
+      [list[0], list[2]] = [list[2], list[0]];
+
+      //
+      console.log(list);
+    </script>
+  </body>
+</html>

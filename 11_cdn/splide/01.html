@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Splide Example</title>
+    <!-- 引入 Splide CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@splidejs/splide/dist/css/splide.min.css"
+    />
+    <style>
+      .splide {
+        width: 600px;
+        height: 400px;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+     Lorem Picsum
+     https://briian.com/81811/
+     https://picsum.photos/
+     -->
+
+    <div>
+      <img src="https://picsum.photos/600/400" alt="Slide" />
+    </div>
+
+    <div>
+      <img src="https://picsum.photos/600/400" alt="Slide" />
+    </div>
+
+    <div>
+      <img src="https://picsum.photos/600/400" alt="Slide" />
+    </div>
+
+    <div id="image-slider" class="splide">
+      <div class="splide__track">
+        <ul class="splide__list">
+          <li class="splide__slide">
+            <img src="https://picsum.photos/id/30/600/400" alt="Slide" />
+          </li>
+          <li class="splide__slide">
+            <img src="https://picsum.photos/600/400?x" alt="Slide" />
+          </li>
+          <li class="splide__slide">
+            <img src="https://picsum.photos/600/400?y" alt="Slide" />
+          </li>
+          <li class="splide__slide">
+            <img src="https://picsum.photos/600/400?z" alt="Slide" />
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 引入 Splide JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide/dist/js/splide.min.js"></script>
+    <script>
+      // 初始化 Splide
+      document.addEventListener("DOMContentLoaded", function () {
+        new Splide("#image-slider").mount();
+      });
+    </script>
+  </body>
+</html>

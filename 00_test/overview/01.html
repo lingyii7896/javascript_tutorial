@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: lightgoldenrodyellow;
+        }
+        .ball {
+            width: 100px;
+            height: 100px;
+            background-color: dodgerblue;
+            margin-top: 50px;
+            transition: all 1s linear;
+        }
+        .ball:hover {
+            border-radius: 50px;
+        }
+        .ball:active {
+            background-color: deeppink;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        javascript
+        <div class="ball"></div>
+
+        <hr>
+
+        <p id="testWord" >這是一段測試的文字</p>
+    </main>
+   <script>
+        console.log("test")
+
+        var x = document.getElementById("testWord")
+
+        console.log(x)
+
+        x
+   </script> 
+</body>
+</html>

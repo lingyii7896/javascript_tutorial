@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #mySection {
+        margin: 10px 0;
+        padding: 5px;
+        outline: 1px solid orange;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <button id="btn">發起網路請求</button>
+      <div id="mySection"></div>
+    </main>
+    <script>
+      var mySection = document.getElementById("mySection");
+      var myData = null;
+      var btn = document.getElementById("btn");
+      btn.addEventListener("click", function () {
+        //
+        alert("發起網路請求");
+        console.log("==== A ====");
+
+        //1. 把網路請求物件呼叫出來
+        var xhr = new XMLHttpRequest();
+
+        //2. 網路請求的目標與細節配置
+        xhr.open(
+          "GET",
+          "https://health.udn.com/api/foodlist",
+          false //控制同步或非同步
+        );
+
+        //3. 成功 & 失敗的後續處理
+        //3.1 成功
+        xhr.onload = function () {
+          console.log("==== B ====");
+          if (xhr.status >= 200 && xhr.status < 300) {
+            //直接成功
+            console.log("==== 得到的資料 ==== \n");
+            myData = JSON.parse(xhr.response);
+            console.log(myData);
+            dealWithFetchedData();
+          } else {
+            console.log("xhr.status: ", xhr.status);
+            console.log("xhr.statusText: ", xhr.statusText);
+          }
+        };
+
+        //3.2 失敗
+        xhr.onerror = function (err) {
+          console.error("Network Error: ", err);
+        };
+
+        //4. 發送網路請求
+        xhr.send();
+
+        console.log("==== C ====");
+        //...
+        //..
+        //mySection.innerText = myData;
+      });
+
+      function dealWithFetchedData() {
+        var meals = myData;
+        for (let i = 0; i < meals.length; i++) {
+          mySection.insertAdjacentHTML(
+            "beforeend",
+            `
+              <li>
+                <p>id: ${meals[i].id}</p>
+                <p>name: ${meals[i].class} - ${meals[i].item}</p>
+                <p>calorie: ${meals[i].calorie}</p>
+              </li>
+              `
+          );
+        }
+        //....
+        //....
+        //....
+        //mySection.innerText = myData;
+      }
+    </script>
+  </body>
+</html>

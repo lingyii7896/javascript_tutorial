@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub API Example</title>
+  </head>
+  <body>
+    <h1>Get GitHub Repo Info Example</h1>
+    <button id="getRepoBtn">Get Repo Info</button>
+    <pre id="repoInfo"></pre>
+
+    <script>
+      //https://github.com/eddieco-cpu/spin_the_wheel
+
+      document
+        .getElementById("getRepoBtn")
+        .addEventListener("click", function () {
+          const token = "YOUR_GITHUB_TOKEN_HERE"; // 請替換成你的 GitHub Personal Access Token
+          const owner = "eddieco-cpu"; // 儲存庫的擁有者
+          const repo = "spin_the_wheel"; // 儲存庫的名稱
+
+          fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+            method: "GET",
+            // headers: {
+            //   Authorization: `token ${token}`,
+            // },
+          })
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error(
+                  "Network response was not ok " + response.statusText
+                );
+              }
+              return response.json();
+            })
+            .then((data) => {
+              document.getElementById("repoInfo").textContent = JSON.stringify(
+                data,
+                null,
+                2
+              );
+            })
+            .catch((error) => {
+              console.error("Error fetching repository:", error);
+            });
+        });
+    </script>
+  </body>
+</html>

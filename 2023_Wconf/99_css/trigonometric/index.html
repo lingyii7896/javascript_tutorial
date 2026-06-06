@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      @import "../reset.css";
+
+      body {
+        background-image: radial-gradient(circle, #ccc 1px, transparent 1px),
+          radial-gradient(circle, #ccc 1px, transparent 1px);
+        background-size: 10px 10px;
+        background-position: 0 0, 5px 5px;
+      }
+
+      section {
+        margin: 50px auto;
+        outline: 1px solid #000;
+        width: 600px;
+        height: 600px;
+      }
+
+      .box {
+        background-color: #000;
+
+        /*設置元素的寬度為sin(30deg)的值*/
+        width: calc(sin(30deg) * 100%);
+
+        /*設置元素的高度為cos(45deg)的值*/
+        height: calc(cos(45deg) * 100%);
+
+        /*設置元素的透明度為tan(60deg)的值*/
+        opacity: calc(2 - tan(60deg));
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <div class="box"></div>
+    </section>
+  </body>
+</html>

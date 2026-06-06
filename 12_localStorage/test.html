@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      localStorage
+      <hr />
+    </main>
+    <script>
+      let x = localStorage.getItem("test");
+      //alert(x);
+      console.log(x);
+
+      localStorage.setItem("new_time", new Date().getTime());
+      localStorage.setItem("New_Time", new Date().getTime());
+
+      localStorage.setItem(
+        `new_time_${new Date().getTime()}`,
+        new Date().getTime()
+      );
+
+      let new_time = localStorage.getItem("new_time");
+      console.log(new_time);
+
+      let objX = { a: 1, b: 2, c: 3 };
+      localStorage.setItem("objX", JSON.stringify(objX));
+
+      console.log(JSON.parse(localStorage.getItem("objX")));
+    </script>
+  </body>
+</html>

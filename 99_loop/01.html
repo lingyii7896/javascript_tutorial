@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <!--  -->
+      array + for loop
+    </main>
+    <script>
+      //
+      var arrX = [
+        {
+          name: "Eddie",
+          age: 30,
+          isBoy: true,
+        },
+        {
+          name: "Alan",
+          age: 24,
+          isBoy: true,
+        },
+        {
+          name: "Emmy",
+          age: 60,
+          isBoy: false,
+        },
+        {
+          name: "Ann",
+          age: 18,
+          isBoy: false,
+        },
+        {
+          name: "Engla",
+          age: 40,
+          isBoy: false,
+        },
+        {
+          name: "Ban",
+          age: 12,
+          isBoy: false,
+        },
+        {
+          name: "Jolin",
+          age: 45,
+          isBoy: false,
+        },
+        {
+          name: "Melody",
+          age: 45,
+          isBoy: false,
+        },
+        {
+          name: "Kat",
+          age: 66,
+          isBoy: true,
+        },
+        {
+          name: "Jolin",
+          age: 12,
+          isBoy: false,
+        },
+      ];
+
+      //
+      console.log(arrX);
+
+      //==============
+      //一般跑迴圈 - foreach
+      //-- origin
+      //   for (let i = 0; i < arrX.length; i++) {
+      //     //console.log(arrX[i]);
+      //     console.log(i);
+      //   }
+
+      //-- forEach
+      //   arrX.forEach((item, i) => {
+      //     //console.log(item);
+      //     //console.log(i);
+      //   });
+
+      //==============
+      //找多筆資料 - filter
+      //-- origin
+      //   var oldPeople = [];
+      //   for (let i = 0; i < arrX.length; i++) {
+      //     if (arrX[i].age >= 40) {
+      //       //
+      //       //oldPeople.push(arrX[i]);
+      //       //oldPeople.unshift(arrX[i]);
+
+      //       //
+      //       //oldPeople = [arrX[i], ...oldPeople];
+      //       //oldPeople = [...oldPeople, arrX[i]];
+      //     }
+      //   }
+      //   console.log(oldPeople);
+
+      //-- filter
+      //   var oldPeopleX = arrX.filter(function (it) {
+      //     return it.age >= 40;
+      //   });
+      //   var oldPeopleX = arrX.filter((it) => it.age >= 40);
+      //   console.log(oldPeopleX);
+
+      //==============
+      //找單筆資料 - find
+      //-- origin
+      //   var targetPerson = null;
+      //   for (let i = 0; i < arrX.length; i++) {
+      //     if (arrX[i].name === "Jolin") {
+      //       targetPerson = arrX[i];
+      //     }
+      //   }
+      //   console.log(targetPerson);
+
+      //-- find
+      var targetPersonX = arrX.find((it) => it.name === "Jolin");
+      console.log(targetPersonX);
+    </script>
+  </body>
+</html>

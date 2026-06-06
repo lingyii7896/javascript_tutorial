@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--  -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/reset-css@5.0.2/reset.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@splidejs/splide/dist/css/splide.min.css"
+    />
+    <link rel="stylesheet" href="./01.css" />
+
+    <!--  -->
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <p class="sensor" data-aos="fade-right"></p>
+    <header>
+      <h1>
+        <a href="https://yubune.co"
+          ><img
+            src="https://yubune.co/wp-content/themes/yubune3/imgs/home/title.svg"
+            alt="yubune"
+        /></a>
+      </h1>
+      <nav class="jpen">
+        <a href="https://yubune.co/">jp</a
+        ><a href="https://yubune.co/en/">en</a>
+      </nav>
+      <nav class="global">
+        <ul>
+          <li class="accommodation">
+            <a href="https://yubune.co/#accommodation">宿泊</a>
+          </li>
+          <li class="public_bath">
+            <a href="https://yubune.co/#public_bath">銭湯</a>
+          </li>
+          <li class="activity">
+            <a href="https://yubune.co/tourist-information/">お役立ち情報</a>
+          </li>
+          <li class="access">
+            <a href="https://yubune.co/#access">アクセス</a>
+          </li>
+          <li class="news">
+            <a href="https://yubune.co/news/">お知らせ</a>
+          </li>
+          <li class="reserve">
+            <a href="https://yubune.co/reservation/">ご予約</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="major">
+        <div>
+          <figure>
+            <img
+              src="https://yubune.co/wp-content/themes/yubune3/imgs/home/yubune@2x.png"
+              data-src="https://yubune.co/wp-content/themes/yubune3/imgs/home/yubune@2x.png"
+              class="lazyloaded"
+              data-aos="fade-up"
+              data-aos-delay="200"
+              data-aos-duration="800"
+              alt=""
+            />
+          </figure>
+          <p
+            class="title"
+            data-aos="fade-up"
+            data-aos-delay="500"
+            data-aos-duration="500"
+          >
+            瀬戸内海に浸たる銭湯宿。いいお湯、沸いてます。
+          </p>
+        </div>
+      </section>
+
+      <div
+        id="image-slider"
+        class="splide major-splide"
+        data-aos="fade-up"
+        data-aos-delay="200"
+        data-aos-duration="800"
+      >
+        <div class="splide__track">
+          <ul class="splide__list">
+            <li class="splide__slide">
+              <picture>
+                <img src="https://picsum.photos/id/30/1330/752" alt="Slide" />
+              </picture>
+            </li>
+            <li class="splide__slide">
+              <picture>
+                <img src="https://picsum.photos/1330/752?x" alt="Slide" />
+              </picture>
+            </li>
+            <li class="splide__slide">
+              <picture>
+                <img src="https://picsum.photos/1330/752?y" alt="Slide" />
+              </picture>
+            </li>
+            <li class="splide__slide">
+              <picture>
+                <img src="https://picsum.photos/1330/752?z" alt="Slide" />
+              </picture>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="height: 100vh; background-color: antiquewhite"></div>
+    </main>
+
+    <script>
+      AOS.init();
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var x = new Splide("#image-slider", {
+          type: "loop",
+
+          //autoWidth: true,
+          //gap: "50px",
+          autoplay: true,
+          interval: 6000,
+          paginationDirection: "ttb",
+          arrows: false,
+        });
+        x.mount();
+      });
+    </script>
+  </body>
+</html>

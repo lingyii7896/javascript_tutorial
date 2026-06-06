@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      crossorigin
+      src="https://unpkg.com/react@17/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.26.0/babel.min.js"></script>
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      #root {
+        width: 100vw;
+        height: 100vh;
+        font-size: 40px;
+        text-align: center;
+
+        & p {
+          margin: 40px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      function App() {
+        const [timer, setTimer] = useState(0);
+        const [stop, setStop] = useState(false);
+
+        useEffect(() => {
+          console.log("useEffect");
+          if (stop) return console.log("stop");
+          const interval = setInterval(() => {
+            setTimer((timer) => timer + 1);
+          }, 1000);
+
+          // 清除函數
+          return () => {
+            console.log("Clearing interval"); //所以呼叫 useEffect 時，都是清除上一個 useEffect，然後再呼叫一個新的
+            clearInterval(interval);
+          };
+        }, [stop]);
+
+        function stopTimer() {
+          console.log("stopTimer");
+          setStop(true);
+        }
+
+        return (
+          <div>
+            <p onClick={stopTimer}>{timer}</p>
+          </div>
+        );
+      }
+
+      ReactDOM.render(<App />, document.getElementById("root"));
+    </script>
+  </body>
+</html>

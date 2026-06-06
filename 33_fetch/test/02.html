@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #group {
+        width: 80%;
+        padding: 10px;
+        padding-left: 40px;
+        border: 1px solid #ccc;
+      }
+      #group li {
+        padding: 10px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Fetch test</h1>
+      <button id="btn">click to fetch</button>
+      <ul id="group">
+        <!-- <li></li> -->
+      </ul>
+    </main>
+    <script>
+      var btn = document.getElementById("btn");
+      var group = document.getElementById("group");
+      var foodData = null;
+
+      btn.addEventListener("click", function () {
+        //alert("click");
+
+        //1.
+        var xhr = new XMLHttpRequest();
+
+        //// A
+        console.log("xhr 1: ", xhr);
+
+        //2. setup before
+        xhr.open("GET", "https://health.udn.com/api/foodlist", false); //true: 異步, false: 同步
+
+        //GET --> read
+        //POST --> create
+        //PUT --> update
+        //DELETE --> delete
+
+        //3. setup after
+        xhr.onload = function () {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            //
+            console.log("xhr response: ", xhr.responseText);
+            console.log(JSON.parse(xhr.responseText));
+
+            foodData = JSON.parse(xhr.responseText);
+            //// B
+            //
+          } else {
+            // Handle errors
+            console.error("error: \n", xhr.statusText);
+          }
+        };
+
+        //// C
+
+        //Send the request
+        xhr.send();
+
+        ////--------------
+
+        console.log("@@@@@");
+        console.log("#####");
+        console.log("foodData: ", foodData);
+
+        //// D
+        for (let i = 0; i < foodData.length; i++) {
+          group.insertAdjacentHTML(
+            "beforeend",
+            `
+          <li>
+            <p>卡路里： ${foodData[i].calorie}</p>
+            <p>${foodData[i].class} - ${foodData[i].item}</p>
+          </li>`
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

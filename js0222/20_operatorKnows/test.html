@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>JS operator</p>
+    <hr>
+
+    <script>
+        // arr
+        let Xarr = [1, 2, 3, 4]
+        let Yarr = [...Xarr]
+
+        // console.log('Yarr', Yarr)
+
+        Yarr[Yarr.length - 1] = 10
+
+        // console.log('Yarr', Yarr)
+        // console.log('Xarr', Xarr)
+
+        let Zarr = [5, ...Xarr, 99]
+        // console.log('Zarr', Zarr)
+
+        //obj
+        let Xobj = {
+            a: 10,
+            b: 11,
+            c: 12,
+            d: 13,
+            k: 99
+        }
+        console.log('Xobj', Xobj)
+
+        // console.log(Xobj.a)
+
+        // let newA = 'a'
+        // console.log(Xobj[newA])
+
+        let Yobj = {
+            a: 191,
+            f: 66
+        }
+
+        for (let k in Xobj) {
+
+            //chk
+            console.log(k, Xobj.k)
+            console.log(k, Xobj[k])
+            console.log('\n')
+        }
+        
+
+        //way 1 
+        // for (let ky in Xobj) {
+        //     //Yobj.ky  = Xobj[ky]    //fail
+        //     //Yobj[ky] = Xobj[ky]    //done
+        // }
+        // console.log(Yobj)
+
+
+        //way2
+        let keysX = Object.keys(Xobj)
+        let valsX  = Object.values(Xobj)
+
+
+        // keysX.forEach(item => {
+        //     Yobj[item] = Xobj[item];
+        // })
+        // keysX.map(el =>  Yobj[el] = Xobj[el])
+
+
+        // console.log(Yobj);
+        // valsX.forEach(e => {
+        //     Yobj = e;
+        // })
+        // console.log(keysX, valsX)
+        
+
+        //way3
+        //obj.oprater
+        console.log(Yobj)
+        Yobj = {
+            ...Xobj, 
+            ...Yobj, 
+            d: 100
+        }
+        console.log(Yobj)
+
+
+        
+
+
+    </script>
+</body>
+</html>

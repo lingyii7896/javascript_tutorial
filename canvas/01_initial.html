@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      canvas {
+        display: block;
+        margin: 50px auto;
+        outline: 1px solid #ddd;
+        /* 
+            w: 默認 300px
+            h: 默認 150px 
+        */
+        /* 
+            不要用 css 設定 canvas寬高 ，
+            因為 canvas 除了外層表框的寬高像素之外，
+            還需要搭配內裡的 像素設定。
+
+            css 設定只會做到表框，無法讓框跟 內部像素設定 互相搭配
+         */
+      }
+    </style>
+  </head>
+  <body>
+    <!-- html 設定寬高 (OK 沒問題) (不能設定 px 單位，是沒單位的) -->
+    <!-- <canvas id="canv" width="300" height="200"></canvas> -->
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d"); //context
+
+      //設定 canvas 寬高
+      canvas.width = 1200; //no px
+      canvas.height = 800;
+
+      //使用 context 繪製
+      function draw() {
+        //
+        //set
+        ctx.beginPath(); //start of x, y
+
+        for (let i = 0; i < 24; i++) {
+          //
+          let pos = i * 50; // 24 * 50 = 1200   //50 單位
+
+          //Y line
+          ctx.moveTo(pos, 0);
+          ctx.lineTo(pos, 800); // H:800, W:1200
+
+          ctx.fillText(pos, pos + 5, 10); //txt
+
+          //X line
+          ctx.moveTo(0, pos);
+          ctx.lineTo(1200, pos); // H:800, W:1200
+
+          ctx.fillText(pos, 5, pos + 10); //txt
+        }
+        ctx.closePath(); //end of x, y
+
+        //style
+        ctx.strokeStyle = "#ddd";
+
+        //draw
+        ctx.stroke();
+      }
+      draw();
+    </script>
+  </body>
+</html>

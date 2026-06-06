@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./reset.css" />
+    <link rel="stylesheet" href="./todo.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p>todo 標題：</p>
+        <p>
+          <input type="text" id="titleInputer" />
+          <button id="addButton">新增 todo</button>
+        </p>
+        <div>
+          <p>todo 內容：</p>
+          <textarea id="contentInputer" cols="30" rows="6"></textarea>
+        </div>
+      </header>
+      <hr />
+      <section class="todos_container todos_container-uncomplete">
+        <p>未完成</p>
+        <ul id="todosGroupUncomplete">
+          <!--  -->
+          <!-- <li class="todo">
+            <div class="todo-header">
+              <button class="todo-header_btn btn--finish">✓</button>
+              <button class="todo-header_btn btn--edit">✎</button>
+              <button class="todo-header_btn btn--remove">✖</button>
+            </div>
+            <h3 class="todo-title">fake data title</h3>
+            <div class="todo-content_wrapper">
+              <button class="todo-content_toggler">▶</button>
+              <p class="todo-content_body">
+                fake data content <br />
+                fake data content <br />
+                fake data content <br />
+              </p>
+            </div>
+          </li> -->
+        </ul>
+      </section>
+      <section class="todos_container todos_container-complete">
+        <p>已完成</p>
+        <ul id="todosGroupComplete"></ul>
+      </section>
+
+      <!-- popup -->
+      <div class="popup">
+        <div class="popup_content">
+          <p class="popup_close-space">
+            <button class="popup_close-btn xxxxx yyyyy zzzz">✖</button>
+          </p>
+          <h2 class="popup_name xxxx yyyy">
+            編輯 todo
+            <b>id: <i class="popup_id"></i></b>
+          </h2>
+
+          <div class="popup_body-title">
+            <p>todo 標題：</p>
+            <input type="text" id="popupTitleInputer" />
+          </div>
+
+          <div class="popup_body-content">
+            <p>todo 內容：</p>
+            <textarea id="popupContentInputer" cols="30" rows="6"></textarea>
+          </div>
+
+          <button class="popup_btn-confirm">確定</button>
+          <button class="popup_btn-cancel">取消</button>
+        </div>
+      </div>
+    </main>
+    <script>
+      //
+      var titleInputer = document.getElementById("titleInputer");
+      var contentInputer = document.getElementById("contentInputer");
+      var addButton = document.getElementById("addButton");
+
+      //
+      var popup = document.querySelector(".popup");
+
+      var todosGroupUncomplete = document.getElementById(
+        "todosGroupUncomplete"
+      );
+      var todosGroupComplete = document.getElementById("todosGroupComplete");
+
+      //
+      var todos = [];
+
+      //
+      addButton.addEventListener("click", function () {
+        //
+        var title = titleInputer.value;
+        var content = contentInputer.value;
+
+        if (!title) {
+          alert("請輸入 title");
+          return;
+        }
+
+        var newTodo = {
+          id: Date.now(),
+          title,
+          content,
+          isComplete: false,
+        };
+
+        todos.push(newTodo);
+        console.log("todos", todos);
+
+        //清空
+        titleInputer.value = "";
+        contentInputer.value = "";
+
+        //添加進 todos 畫面
+        todosGroupUncomplete.insertAdjacentHTML(
+          "afterbegin",
+          `
+          <li class="todo" data-id=${newTodo.id} >
+            <div  class="todo-header">
+              <button class="todo-header_btn btn--finish">✓</button>
+              <button class="todo-header_btn btn--edit">✎</button>
+              <button  class="todo-header_btn btn--remove">✖</button>
+            </div>
+            <h3 class="todo-title">${newTodo.title}</h3>
+            <div class="todo-content_wrapper">
+              <button class="todo-content_toggler">▶</button>
+              <p class="todo-content_body">${textToHtml(newTodo.content)}</p>
+            </div>
+          </li>
+        `
+        );
+      });
+
+      //
+      todosGroupUncomplete.addEventListener("click", function (e) {
+        //
+        //console.log(e);
+
+        //按鈕們
+        if (e.target.classList.contains("btn--edit")) {
+          alert("edit");
+
+          var targetLi = e.target.closest(".todo"); //往上找到最近的 .todo
+          var targetLiId = targetLi.getAttribute("data-id"); //取得目標 Li 的自訂義屬性 data-id
+
+          //方法一: 透過 id 去全域的 todos array 找到對應的 todo
+          // var targetTodo = todos.find((item) => item.id == targetLiId);
+          // var targetTitle = targetTodo.title;
+          // var targetContent = targetTodo.content;
+
+          //方法二: 透過 html 元素去找到對應的 todo
+          var targetTitle = targetLi.querySelector(".todo-title").innerText; //往下找到最近的 .todo-title
+          var targetContent =
+            targetLi.querySelector(".todo-content_body").innerText;
+
+          popup.style.display = "block";
+          document.querySelector(".popup_id").innerText = targetLiId;
+          document.getElementById("popupTitleInputer").value = targetTitle;
+          document.getElementById("popupContentInputer").value = targetContent;
+        }
+        if (e.target.classList.contains("btn--remove")) {
+          var isRemove = confirm("確定要刪除嗎?");
+          console.log("isRemove", isRemove);
+
+          if (isRemove) {
+            //...把它刪了  --> 要刪除的有 2： 一、html 裡面的 li, 二、todos array 裡面的資料
+
+            //一、html 裡面的 li
+            var focusedLi = e.target.closest(".todo");
+            console.log(focusedLi);
+            var focusedLiID = focusedLi.getAttribute("data-id");
+            console.log(focusedLiID);
+            focusedLi.remove();
+
+            //二、todos array 裡面的資料
+            var newTodos = [];
+            for (var i = 0; i < todos.length; i++) {
+              if (todos[i].id == focusedLiID) {
+                //不做事
+                console.log("匹配到要刪除的 id");
+              } else {
+                //
+                console.log("此 todo 不是要刪的");
+                newTodos.push(todos[i]);
+              }
+            }
+            todos = newTodos;
+            console.log(todos);
+          } else {
+            //...按錯了暫時留著
+          }
+        }
+        if (e.target.classList.contains("btn--finish")) {
+          alert("finish");
+        }
+
+        //li 本身 //父找子
+        if (e.target.classList.contains("todo")) {
+          alert("點到了 li");
+
+          var titleText = e.target.querySelector(".todo-title").innerText;
+          console.log(titleText);
+        }
+      });
+
+      //
+      popup.addEventListener("click", function (e) {
+        //
+        console.log("點擊到 popup 的區域內");
+        console.log(e.target.classList);
+
+        if (e.target.classList.contains("popup_close-btn")) {
+          //e.target === document.querySelector(".popup_close-btn")
+          console.log("點到了 close btn");
+          popup.style.display = "none";
+        } else {
+          console.log("沒有點到 close btn");
+        }
+      });
+
+      //
+      function textToHtml(text) {
+        // 將文本中的換行符轉換為<br>標籤
+        return text.replace(/\n/g, "<br>");
+      }
+    </script>
+  </body>
+</html>

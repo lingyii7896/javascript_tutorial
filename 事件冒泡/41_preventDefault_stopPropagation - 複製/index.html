@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>事件傳遞機制</title>
+    <style>
+      .orange,
+      .blue,
+      .gray {
+        width: 200px;
+        height: 200px;
+        background-color: orange;
+      }
+
+      .green,
+      .pink,
+      .yellow {
+        width: 100px;
+        height: 100px;
+        background-color: lightseagreen;
+      }
+
+      .pink {
+        background-color: deeppink;
+      }
+      .blue {
+        background-color: dodgerblue;
+      }
+      .yellow {
+        background-color: lightgoldenrodyellow;
+      }
+      .gray {
+        background-color: #ccc;
+      }
+      .card {
+        display: block;
+        text-decoration: none;
+        width: 40%;
+        min-width: 380px;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        box-shadow: 6px 6px 10px 3px #ccc;
+        line-height: 1.3;
+      }
+      .card b {
+        text-decoration: underline;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+      .card b:hover {
+        color: orange;
+      }
+      .more {
+        display: none;
+      }
+      .more.show {
+        display: block;
+      }
+      footer {
+        min-height: 30vh;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>事件冒泡</h1>
+    <div class="bubble_test_1 orange" data-des="orange">
+      <div class="bubble_test_1 green" data-des="green">
+        <button class="bubble_test_1 btn" data-des="button">button</button>
+      </div>
+    </div>
+
+    <br />
+    <div class="bubble_test_2 blue" data-des="blue">
+      <div class="bubble_test_2 pink" data-des="pink">
+        <button class="bubble_test_2 btn" data-des="btn">button</button>
+      </div>
+    </div>
+
+    <br />
+    <div class="bubble_test_3 gray" data-des="gray">
+      <div class="bubble_test_3 yellow" data-des="yellow">
+        <button class="bubble_test_3 btn" data-des="button">button</button>
+      </div>
+    </div>
+
+    <br />
+    <hr />
+    <h1>預設事件</h1>
+    <ul>
+      <li>
+        <a href="https://www.google.com.tw/" data-link="Google" >Google 連結</a>
+      </li>
+      <li><a href="https://tw.yahoo.com/" data-link="Yahoo">Yahoo 連結</a></li>
+    </ul>
+    <br />
+    <a href="https://tw.yahoo.com/" class="card">
+      網站名稱：Yahoo <br />
+      網站介紹：<br />
+      <p>
+        雅虎（英語：Yahoo!）是一家美國網際網路服務提供商，品牌旗下知名服務有入口網站、電子信箱、體育以及新聞等服務。
+        目前總部位於加州的森尼韋爾市。由阿波羅全球管理公司管理的投資基金持有90%的股份，威訊通訊持有10%的股份。
+      </p>
+      <p class="more">
+        Yahoo!
+        Next是一個展示雅虎新技術、新產品的場所，目前在測試階段。它包含了論壇，為雅虎使用者提供回饋，以幫助這些雅虎技術的發展。
+        然而在一度叱吒風雲的雅虎，整個2000年代以來卻不斷從最高點摔落，更精確的說是被Google和臉書所淹沒，後者的服務均專注在培養龐大的社群，
+        利用第三方使用者所生產的高質內容優勢成功反超了雅虎，儘管雅虎利用股票併購了許多新興公司，
+        但均未能跟上網路浪潮的變化，使得雅虎的核心事業於2016年被出售給威訊。
+      </p>
+      <b>show more</b>
+    </a>
+    <footer></footer>
+
+    <script>
+      //-- 事件冒泡
+      document.querySelectorAll(".bubble_test_1").forEach((item) => {
+        item.addEventListener("click", function (e) {
+          //
+          //e.stopPropagation()
+
+          //
+          alert(123);
+        });
+      });
+
+      document.querySelectorAll(".bubble_test_2").forEach((item) => {
+        item.addEventListener("click", function (e) {
+
+          let answer = e.currentTarget.getAttribute('data-des')
+          alert(answer)
+        },true);
+      });
+
+      document.querySelectorAll(".bubble_test_3").forEach((item) => {
+        item.addEventListener(
+          "click",
+          function (e) {
+            //
+            alert(this.getAttribute("data-des"));
+          },
+          true
+        );
+      });
+
+      //-- 預設事件
+      document.querySelectorAll("ul a").forEach((item) => {
+        item.addEventListener("click", function (e) {
+          alert(e.target.getAttribute("data-link"));
+        });
+      });
+
+      document.querySelector(".card b").addEventListener("click", function (e) {
+        document.querySelector(".card .more").classList.add("show");
+      });
+    </script>
+  </body>
+</html>

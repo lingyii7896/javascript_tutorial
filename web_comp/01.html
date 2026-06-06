@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>custom HTML element</h1>
+
+    <!-- using -->
+    <my-title></my-title>
+
+    <!-- defined -->
+    <template>
+      <style>
+        h1 {
+          background-color: slateblue;
+          color: #fff;
+          padding: 15px;
+        }
+      </style>
+      <div>
+        <h1>hello world</h1>
+      </div>
+    </template>
+
+    <script>
+      class MyTitle extends HTMLElement {
+        constructor() {
+          super();
+          //1. get the template
+          const template = document.querySelector("template");
+
+          //2. get the content of the template
+          const templateContent = template.content;
+
+          //3. create a shadow root
+          const shadowRoot = this.attachShadow({ mode: "open" });
+
+          //4. append the template content into the shadow root
+          shadowRoot.appendChild(templateContent.cloneNode(true));
+        }
+      }
+
+      customElements.define("my-title", MyTitle);
+    </script>
+  </body>
+</html>

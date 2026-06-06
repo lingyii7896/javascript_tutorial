@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ToDo List with Web Components</title>
+    <script>
+      // 定義 todo-item 元素
+      class TodoItem extends HTMLElement {
+        static get observedAttributes() {
+          return ["text"];
+        }
+        constructor() {
+          super();
+          this.attachShadow({ mode: "open" });
+          this.editStatus = false;
+        }
+
+        render() {
+          this.shadowRoot.innerHTML = `
+          <style>
+            .item {
+              margin: -15px 10px 15px;
+              padding: 10px;
+              border: 1px solid #ccc;
+
+              & span {
+                color: #ccc;
+                font-family: arial;
+                font-size: 12px;
+                margin: 0 10px;
+              }
+              & input {
+                display: none;
+                width: calc(100% - 10px);
+                border: 1px solid #ccc;
+                &:focus {
+                  outline: none;
+                  border-color: #888;
+                }
+                margin: 15px 0;
+              }
+              & p {
+                margin: 15px 0;
+              }
+            }
+            .text {
+              margin-right: 10px;
+            }
+          </style>
+          <div class="item">
+            <button class="dele">刪除</button>
+            <button class="edit">編輯</button>
+            <span>${this.getAttribute("todo_id")}</span>
+            <p class="text">${this.getAttribute("text")}</p>
+            <input type="text" value="${this.getAttribute("text")}">
+          </div>
+        `;
+
+          this.shadowRoot
+            .querySelector(".dele")
+            .addEventListener("click", () => {
+              //this.remove();
+              this.dispatchEvent(new Event("itemRemoved"));
+            });
+
+          this.shadowRoot
+            .querySelector(".edit")
+            .addEventListener("click", () => {
+              this.edit();
+            });
+        }
+
+        edit() {
+          this.editStatus = !this.editStatus;
+
+          if (this.editStatus) {
+            this.shadowRoot.querySelector("p").style.display = "none";
+            this.shadowRoot.querySelector("input").style.display = "block";
+          } else {
+            this.setAttribute(
+              "text",
+              this.shadowRoot.querySelector("input").value
+            );
+            this.shadowRoot.querySelector("p").style.display = "block";
+            this.shadowRoot.querySelector("input").style.display = "none";
+          }
+        }
+
+        connectedCallback() {
+          this.render();
+        }
+
+        attributeChangedCallback(attr, oldVal, newVal) {
+          console.log(attr, oldVal, newVal);
+          if (attr !== "text") return;
+          if (!oldVal) return;
+          if (oldVal === newVal) return;
+
+          this.dispatchEvent(
+            new CustomEvent("itemEdited", {
+              detail: { text: newVal, id: this.getAttribute("todo_id") },
+            })
+          );
+        }
+      }
+
+      // 定義 todo-list 元素
+      class TodoList extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: "open" });
+          this.items = [];
+        }
+
+        connectedCallback() {
+          this.render();
+        }
+
+        addItem(item) {
+          this.items.push(item);
+          this.render();
+        }
+
+        clearAll() {
+          this.items = [];
+          this.render();
+        }
+
+        render() {
+          this.shadowRoot.innerHTML = `
+          <style>
+            #list {
+              padding: 0;
+              margin: 0;
+            }
+            li {
+              list-style: inside square;
+            }
+          </style>
+          <input id="newItem" type="text" placeholder="新增項目" />
+          <button id="add">新增</button>
+          <button id="clearAll">刪除全部</button>
+          <button id="viewData">查看資料</button>
+          <div>總筆數: ${this.items.length}</div>
+          <hr>
+          <ul id="list">
+            ${this.items
+              .map(
+                (item) =>
+                  `<li><todo-item text="${item.text}" todo_id="${item.id}"></todo-item></li>`
+              )
+              .join("")}
+          </ul>
+        `;
+
+          this.shadowRoot
+            .getElementById("add")
+            .addEventListener("click", () => {
+              const input = this.shadowRoot.getElementById("newItem");
+              const text = input.value;
+              if (text) {
+                this.addItem({
+                  text,
+                  id: Date.now(),
+                });
+                input.value = "";
+              }
+            });
+
+          this.shadowRoot
+            .getElementById("clearAll")
+            .addEventListener("click", () => {
+              this.clearAll();
+            });
+
+          this.shadowRoot
+            .getElementById("viewData")
+            .addEventListener("click", () => {
+              console.log(this.items);
+            });
+
+          this.shadowRoot.querySelectorAll("todo-item").forEach((item) => {
+            item.addEventListener("itemRemoved", () => {
+              this.items = this.items.filter(
+                (i) => i.id != item.getAttribute("todo_id")
+              );
+              this.render();
+            });
+            item.addEventListener("itemEdited", (event) => {
+              //console.log("event.detail", event.detail);
+              const { id, text } = event.detail;
+              this.items = this.items.map((item) => ({
+                ...item,
+                text: item.id == id ? text : item.text,
+              }));
+              this.render();
+            });
+          });
+        }
+      }
+
+      customElements.define("todo-item", TodoItem);
+      customElements.define("todo-list", TodoList);
+    </script>
+  </head>
+  <body>
+    <h1>ToDo List</h1>
+    <todo-list id="list"></todo-list>
+  </body>
+</html>

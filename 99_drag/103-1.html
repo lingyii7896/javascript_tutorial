@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .Box {
+        width: 150px;
+        height: 150px;
+        background-color: black;
+        border-radius: 10px;
+        margin: 10px;
+      }
+      .container {
+        width: 250px;
+        height: 250px;
+        border: 5px dotted blue;
+        margin: 10px;
+      }
+      /* .container:hover {
+        background-color: lightblue;
+      } */
+      main {
+        min-height: 100vh;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-content: center;
+      }
+      .container--hovering {
+        background-color: lightblue;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <div class="Box" id="box" draggable="true"></div>
+      </div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+    </main>
+
+    <script>
+      let box = document.getElementById("box");
+      let containers = document.querySelectorAll(".container");
+
+      for (let i = 0; i < containers.length; i++) {
+        containers[i].addEventListener("dragenter", function () {
+          containers[i].classList.add("container--hovering");
+        });
+        containers[i].addEventListener("dragover", function (e) {
+          e.preventDefault();
+          console.log("@@@@");
+        });
+        containers[i].addEventListener("dragleave", function () {
+          containers[i].classList.remove("container--hovering");
+        });
+        containers[i].addEventListener("drop", function (e) {
+          e.preventDefault();
+          containers[i].classList.remove("container--hovering");
+          containers[i].appendChild(box);
+        });
+      }
+    </script>
+  </body>
+</html>

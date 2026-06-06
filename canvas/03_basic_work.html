@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      canvas {
+        display: block;
+        margin: 50px auto;
+        outline: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d"); // context
+
+      //
+      canvas.width = 1200; //no px
+      canvas.height = 900; //線多畫，會隱藏， OK的
+
+      //
+      let getRandomInt = (max, min=1) => {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      let setGrid = () => {
+        ctx.beginPath(); //
+
+        for (let i = 0; i < 30; i++) {
+          let pos = i * 50; // 24*50 = 1200
+
+          //y line
+          ctx.moveTo(pos, 0);
+          ctx.lineTo(pos, 1500);
+
+          ctx.fillText(pos, pos + 5, 10);
+
+          //x line
+          ctx.moveTo(0, pos);
+          ctx.lineTo(1200, pos);
+
+          ctx.fillText(pos, 5, pos + 10);
+        }
+        ctx.closePath(); //
+
+        ctx.strokeStyle = "#ddd";
+        ctx.stroke();
+      }
+      setGrid()
+
+      //--- start ---//
+      //
+
+      let rect = () => {
+        ctx.strokeStyle = "black"
+        ctx.strokeRect(400, 250, 400, 400)
+      }
+      let cols = () => {
+        let cols = [
+            {x: 450, y: 550, w: 50, h: 50, c: 'yellow'},
+            {x: 700, y: 550, w: 50, h: 50, c: 'orangered'},
+            {x: 650, y: 500, w: 50, h: 100, c: 'yellow'},
+            {x: 500, y: 500, w: 50, h: 100, c: 'orange'},
+            {x: 600, y: 500, w: 50, h: 100, c: 'orange'},
+        ]
+        cols.forEach(it => {
+            ctx.fillStyle = it.c
+            ctx.lineWidth = 3
+            ctx.strokeRect(it.x, it.y, it.w, it.h)
+            ctx.fillRect(it.x, it.y, it.w, it.h)
+        })
+      }
+      let row = () => {
+        ctx.beginPath()
+        ctx.fillStyle = 'white'
+        ctx.strokeStyle = 'black'
+        ctx.lineWidth = 2
+        ctx.moveTo(500, 450)
+        ctx.lineTo(650, 450)
+        ctx.lineTo(650, 500)
+        ctx.arc(575, 500, 25, 0, Math.PI, 1)
+        ctx.lineTo(500, 500)
+        ctx.closePath()
+        ctx.fill()
+        ctx.stroke()
+      }
+      let roof = () => {
+        ctx.beginPath()
+        ctx.fillStyle = 'orangered'
+        ctx.strokeStyle = 'black'
+        ctx.lineWidth = 2
+        ctx.moveTo(500, 450)
+        ctx.lineTo(650, 450)
+        ctx.lineTo(575, 400)
+        ctx.closePath()
+        ctx.fill()
+        ctx.stroke()
+      }
+      let floor = () => {
+        ctx.lineWidth = 2
+        ctx.strokeStyle = 'black'
+        ctx.beginPath()
+        ctx.moveTo(425, 601)
+        ctx.lineTo(775, 601)
+        ctx.closePath()
+        ctx.stroke()
+      }
+      let car = (x = 400, y = 600) => {
+
+        ctx.lineWidth = 2.5
+        ctx.strokeStyle = "black"
+        ctx.fillStyle = "white"
+        ctx.fillRect(x, y, 40, 25)
+        ctx.strokeRect(x, y, 40, 25)
+
+        ctx.beginPath()
+        ctx.fillStyle = 'black'
+        ctx.arc(x + 10, y + 25, 5, 0, 2*Math.PI)
+        ctx.arc(x + 30, y + 25, 5, 0, 2*Math.PI)
+        ctx.closePath()
+
+        ctx.fill()
+      }
+
+      floor()
+      roof()
+      rect()
+      row()
+      cols()
+      //car(400, 590)
+
+
+      let carsMoving = [
+        {x: 350, vx: 3},
+        {x: 800, vx: 2},
+        {x: 400, vx: 3},
+      ]
+
+      setInterval(() => {
+        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)  //清空是第一步，且清空不再迴圈內做
+        setGrid()
+
+        floor()
+        roof()
+        rect()
+        row()
+        cols()
+
+        carsMoving.forEach(it => {
+            if(it.x >= 810) {
+                let v = getRandomInt(4)
+                it.vx = -1 * v
+            }
+            if (it.x <= 350) {
+                let v = getRandomInt(4)
+                it.vx = 1 * v
+            }
+            it.x += it.vx
+        })
+
+        car(carsMoving[0].x, 580)
+        car(carsMoving[1].x, 595)
+        car(carsMoving[2].x, 620)
+        
+      }, 50)
+
+      
+    </script>
+  </body>
+</html>

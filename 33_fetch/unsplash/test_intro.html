@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      div {
+        outline: 1px solid orange;
+        margin: 15px;
+        padding: 15px;
+      }
+      img {
+        display: block;
+        max-width: calc(100% - 30px);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <button id="fetch_unsplash_btn">test</button>
+      <div id="img_area"></div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+      const fetchBtn = document.getElementById("fetch_unsplash_btn");
+      const imgArea = document.getElementById("img_area");
+
+      fetchBtn.addEventListener("click", function () {
+        alert("test");
+
+        //
+        axios
+          .get("https://api.unsplash.com/photos/random", {
+            headers: {
+              Authorization:
+                "Client-ID s6ASaedUlkwamivThZ6N0UaWYjOp-GWeFeOimRI9BRA",
+            },
+          })
+          .then((response) => {
+            console.log("response.data: ", response.data);
+            imgArea.innerHTML = `<img src="${response.data.urls.regular}" alt="${response.data.alt_description}" />`;
+          })
+          .catch((error) => {
+            console.error("Error fetching image: ", error);
+          });
+      });
+    </script>
+  </body>
+</html>

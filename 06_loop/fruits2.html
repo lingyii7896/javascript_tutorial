@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul {
+            outline: 1px solid orange;
+        }
+        li {
+            outline: 1px solid orangered;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <p>水果列表</p>
+        <!--  -->
+        <ul id="fruits_list">
+            <!--  -->
+            <!--  -->
+        </ul>
+        <!--  -->
+    </main>
+    <script>
+        let fruits = ["蘋果", "香蕉", "鳳梨", "草莓", "葡萄", "西瓜"]
+        let fruitsList = document.querySelector("#fruits_list")
+
+        // fruitsList.insertAdjacentHTML("afterbegin", `
+        // <li>${"西瓜"}</li>
+        // `)
+
+        for (let i = 0; i < fruits.length; i++ ) {
+            console.log(i)
+            fruitsList.insertAdjacentHTML("beforeend", `
+                <li>${fruits[i]}</li>
+            `)
+            // important
+            fruitsList.querySelector("li:last-child").addEventListener("click", function() {
+                alert("click")
+            })
+        }
+
+        //
+
+        // let fruitsItems = document.querySelectorAll("#fruits_list li")
+        // for (let i = 0; i < fruitsItems.length; i++) {
+        //     fruitsItems[i].addEventListener("click", function(event) {
+    
+        //         alert(`${fruitsItems[i].innerText}`)
+        //     })
+        // }
+
+
+
+        let FAQ = [
+            ["新手上路", "註冊與設定", "開始購物"],
+            ["電子票券與繳費", "電子票券"],
+            []
+        ]
+    </script>
+</body>
+</html>

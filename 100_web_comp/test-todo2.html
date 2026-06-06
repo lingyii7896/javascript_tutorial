@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ToDo List with Web Components</title>
+    <script>
+      // 定義 todo-item 元素
+      class TodoItem extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: "open" });
+        }
+
+        connectedCallback() {
+          this.render();
+        }
+
+        render() {
+          this.shadowRoot.innerHTML = `
+          <style>
+            .item {
+              margin: -15px 10px 15px;
+              padding: 10px;
+              border: 1px solid #ccc;
+
+              & span {
+                color: #ccc;
+                font-family: arial;
+                font-size: 12px;
+                margin: 0 10px;
+              }
+            }
+            .text {
+              margin-right: 10px;
+            }
+          </style>
+          <div class="item">
+            <button>刪除</button><span>${this.getAttribute("todo_id")}</span>
+            <p class="text">${this.getAttribute("text")}</p>
+          </div>
+        `;
+
+          this.shadowRoot
+            .querySelector("button")
+            .addEventListener("click", () => {
+              //this.remove();
+              this.dispatchEvent(new Event("itemRemoved"));
+            });
+        }
+      }
+
+      // 定義 todo-list 元素
+      class TodoList extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: "open" });
+          this.items = [];
+        }
+
+        connectedCallback() {
+          this.render();
+        }
+
+        addItem(item) {
+          this.items.push(item);
+          this.render();
+        }
+
+        clearAll() {
+          this.items = [];
+          this.render();
+        }
+
+        render() {
+          this.shadowRoot.innerHTML = `
+          <style>
+            #list {
+              padding: 0;
+              margin: 0;
+            }
+            li {
+              list-style: inside square;
+            }
+          </style>
+          <input id="newItem" type="text" placeholder="新增項目" />
+          <button id="add">新增</button>
+          <button id="clearAll">刪除全部</button>
+          <div>總筆數: ${this.items.length}</div>
+          <hr>
+          <ul id="list">
+            ${this.items
+              .map(
+                (item) =>
+                  `<li><todo-item text="${item.text}" todo_id="${item.id}"></todo-item></li>`
+              )
+              .join("")}
+          </ul>
+        `;
+
+          this.shadowRoot
+            .getElementById("add")
+            .addEventListener("click", () => {
+              const input = this.shadowRoot.getElementById("newItem");
+              const text = input.value;
+              if (text) {
+                this.addItem({
+                  text,
+                  id: Date.now(),
+                });
+                input.value = "";
+              }
+            });
+
+          this.shadowRoot
+            .getElementById("clearAll")
+            .addEventListener("click", () => {
+              this.clearAll();
+            });
+
+          this.shadowRoot.querySelectorAll("todo-item").forEach((item) => {
+            item.addEventListener("itemRemoved", () => {
+              this.items = this.items.filter(
+                (i) => i.id * 1 !== item.getAttribute("todo_id") * 1
+              );
+              this.render();
+            });
+          });
+        }
+      }
+
+      customElements.define("todo-item", TodoItem);
+      customElements.define("todo-list", TodoList);
+    </script>
+  </head>
+  <body>
+    <h1>ToDo List</h1>
+    <todo-list id="list"></todo-list>
+  </body>
+</html>

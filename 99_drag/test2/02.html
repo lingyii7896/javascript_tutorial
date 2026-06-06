@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box {
+        width: 100px;
+        height: 100px;
+        background-color: dodgerblue;
+        margin: 5px;
+      }
+      .container {
+        width: 110px;
+        height: 110px;
+        padding: 5px;
+        outline: 2px dotted deepskyblue;
+        border-radius: 3px;
+        margin: 5px;
+      }
+      #dropContainer {
+        outline: 2px dotted deeppink;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="main">
+      <div>
+        <button id="btn">click me</button>
+      </div>
+      <div>
+        <a
+          id="myLink"
+          href="https://www.booking.com/index.html?aid=1538014&label=zhtw-edge-ntp-topsites-curate-ana"
+          >booking</a
+        >
+      </div>
+      <hr />
+      <section class="container" id="originContainer">
+        <div class="box" id="box" draggable="true"></div>
+      </section>
+      <section class="container" id="dropContainer"></section>
+    </main>
+    <script>
+      var main = document.getElementById("main");
+      var myLink = document.getElementById("myLink");
+      var btn = document.getElementById("btn");
+      btn.addEventListener("click", function () {
+        console.log("clicked");
+      });
+
+      myLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        console.log("@@@@");
+      });
+
+      var box = document.getElementById("box");
+      var dropContainer = document.getElementById("dropContainer");
+      var originContainer = document.getElementById("originContainer");
+
+      //drag target
+      box.addEventListener("dragstart", function () {
+        console.log("@@@ dragstart @@@");
+      });
+      box.addEventListener("drag", function () {
+        //console.log("###");
+      });
+      box.addEventListener("dragend", function () {
+        console.log("@@@ dragend @@@");
+      });
+
+      //drop container
+      dropContainer.addEventListener("dragover", function (e) {
+        e.preventDefault();
+      });
+      dropContainer.addEventListener("drop", function (e) {
+        console.log("*** drop ***");
+        e.preventDefault();
+        //dropContainer.appendChild(box);
+        dropContainer.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="box" id="box" draggable="true"></div>
+        `
+        );
+        originContainer.innerHTML = "";
+      });
+
+      originContainer.addEventListener("dragover", function (e) {
+        console.log("***");
+        e.preventDefault();
+      });
+      originContainer.addEventListener("drop", function (e) {
+        console.log("*** drop ***");
+        e.preventDefault();
+        //originContainer.appendChild(box);
+        originContainer.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="box" id="box" draggable="true"></div>
+        `
+        );
+        dropContainer.innerHTML = "";
+      });
+    </script>
+  </body>
+</html>

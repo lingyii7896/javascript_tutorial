@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <h1>Firebase</h1>
+      <!--  -->
+      <p>read <button id="readBtn">click</button></p>
+
+      <!--  -->
+      <br />
+      <p>
+        delete
+        <input type="text" placeholder="todo ID" id="inputDeleteTodoId" />
+        <button id="deleteBtn">click</button>
+      </p>
+
+      <!--  -->
+      <br />
+      <div>
+        <p>create <button id="createBtn">click</button></p>
+        <p>
+          title:
+          <input
+            type="text"
+            placeholder="new todo title"
+            id="inputCreateTodoTitle"
+          />
+        </p>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+      const readBtn = document.getElementById("readBtn");
+
+      const inputDeleteTodoId = document.getElementById("inputDeleteTodoId");
+      const deleteBtn = document.getElementById("deleteBtn");
+
+      const createBtn = document.getElementById("createBtn");
+      const inputCreateTodoTitle = document.getElementById(
+        "inputCreateTodoTitle"
+      );
+
+      // read
+      readBtn.addEventListener("click", function () {
+        console.log("read");
+        axios
+          .get(
+            "https://todo-test-26825-default-rtdb.asia-southeast1.firebasedatabase.app/todos/.json"
+          )
+          .then((res) => {
+            console.log("res.data: ", res.data);
+          })
+          .catch((err) => {
+            console.log("err: ", err);
+          });
+      });
+
+      // delete
+      deleteBtn.addEventListener("click", function () {
+        console.log("delete");
+        if (!inputDeleteTodoId.value) {
+          console.error("inputDeleteTodoId.value cannot be empty");
+          return;
+        }
+        axios
+          .delete(
+            `https://todo-test-26825-default-rtdb.asia-southeast1.firebasedatabase.app/todos/${inputDeleteTodoId.value.trim()}.json`
+          )
+          .then((res) => {
+            console.log("res.data: ", res.data);
+          })
+          .catch((err) => {
+            console.log("err: ", err);
+          });
+      });
+
+      // create
+      createBtn.addEventListener("click", function () {
+        console.log("createBtn");
+        if (!inputCreateTodoTitle.value) {
+          console.error("inputCreateTodoTitle.value cannot be empty");
+          return;
+        }
+        axios
+          .post(
+            `https://todo-test-26825-default-rtdb.asia-southeast1.firebasedatabase.app/todos/.json`,
+            /**
+             * 放要傳出去的 data
+             * 對應到 api 中的 body
+             * axios 會自動幫我們把資料轉成 json 格式
+             */
+            {
+              isDone: false,
+              notes: "",
+              sort: 999,
+              title: inputCreateTodoTitle.value,
+            }
+          )
+          .then((res) => {
+            console.log("res.data: ", res.data);
+          })
+          .catch((err) => {
+            console.log("err: ", err);
+          });
+      });
+    </script>
+  </body>
+</html>

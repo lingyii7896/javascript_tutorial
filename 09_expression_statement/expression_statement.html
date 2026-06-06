@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    陳述式與表達式
+    <p id="my_para">這是一段js 處理過的文字 
+        <b id="word"></b>
+    </p>
+    
+    <script>
+        //陳述式
+        var y = 200;
+
+        if(1 + 1 > 2) {
+            console.log("fit")
+        } else {
+            console.log("no fit")
+        }
+
+        if(1+1>2){y++}else{y--}
+
+        for (let i = 0; i <10; i++) {
+            console.log("this is i :" + i)
+        }
+
+        // switch (y) {
+        //     case y > 200:
+        //         console.log("y > 200")
+        //         break
+        //     case y < 200:
+        //         console.log("y<200")
+        //         break
+        //     default:
+        //         console.log("default")
+        // }
+
+        
+        //表達式
+        // console.log(y)
+        // console.log((y === 200) ? 1000 : 100)
+
+        function test(a, b, c) {
+            console.log("test", a, b, c)
+            return a + b + c
+        }
+
+        test(100, 200, 300)
+
+        document.getElementById("word").innerText = `${test(100, 200, 300)}`
+    </script>
+</body>
+</html>

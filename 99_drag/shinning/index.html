@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <div style="width: 100%; overflow-x: auto">
+        <table
+          id="detail_btn"
+          width="100%"
+          style="border-top-style: solid; border-top-color: Red"
+        >
+          <tbody>
+            <tr style="height: 50px">
+              <td>
+                <input
+                  name="ele_SearchDetail_PageNum"
+                  type="text"
+                  id="ele_SearchDetail_PageNum"
+                  value="1"
+                  size="7"
+                  class="ele_Search"
+                  style="display: none"
+                />
+                <input
+                  name="ele_SearchDetail_PageSize"
+                  type="text"
+                  id="ele_SearchDetail_PageSize"
+                  value="1"
+                  size="7"
+                  class="ele_Search"
+                  style="display: none"
+                />
+                <input
+                  name="ele_SearchDetail_SortName"
+                  type="text"
+                  id="ele_SearchDetail_SortName"
+                  value="[順序]"
+                  size="10"
+                  class="ele_Search"
+                  style="display: none"
+                />
+                <input
+                  name="ele_SearchDetail_SortType"
+                  type="text"
+                  id="ele_SearchDetail_SortType"
+                  value="ASC"
+                  size="10"
+                  class="ele_Search"
+                  style="display: none"
+                />
+                <input
+                  name="ele_SearchDetail_masterid"
+                  type="text"
+                  id="ele_SearchDetail_masterid"
+                  value=""
+                  size="10"
+                  class="ele_Search"
+                  style="display: none"
+                />
+                <input id="DataGridDetail_row_col" style="display: none" />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  name="btn_more"
+                  id="btn_more"
+                  style="width: 98%; display: none"
+                  value="更多"
+                  class="button_class ui-button ui-widget ui-state-default ui-corner-all"
+                  onclick="$j('.hide_class').show('slow'); $j(this).hide(); $j('#btn_less').show();"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                  itimeout="72"
+                />
+                <input
+                  type="button"
+                  name="btn_less"
+                  id="btn_less"
+                  style="width: 98%"
+                  value="隱藏"
+                  class="button_class ui-button ui-widget ui-state-default ui-corner-all"
+                  onclick="$j('.hide_class').hide(); $j(this).hide(); $j('#btn_more').show();"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  title="Alt + Insert"
+                  style="width: 98%"
+                  name="btn_AddDetail"
+                  id="btn_AddDetail"
+                  class="button_class lock_control hide_class ui-button ui-widget ui-state-default ui-corner-all"
+                  value="增項"
+                  model_class="model_AddDetail"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  {
+                      if (OrderLock_process($j(this), $j('#ele_SearchDetail_masterid')))
+                      {
+                          do_AddDetail(-1);
+                        var $last_tr = $j('#display_DataGridDetail tbody tr:last');
+                         $last_tr.removeClass('ui-widget-content').removeClass('ui-state-default');
+                          $last_tr.addClass('ui-state-active');
+  
+                          $last_tr.find('.clear_code').css('display', '');
+                          $last_tr.find('.dark_code').css('display', 'none');
+  
+                          var $text = $last_tr.find('input:text');
+                          $text.removeClass('ui-widget-content').removeClass('ui-state-default').removeClass('ui-state-active');
+                         $text.attr('readonly', false);
+                         $text.first().focus();
+                      }
+                  }"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  title="Alt + Enter"
+                  style="width: 98%; display: inline-block"
+                  name="btn_edit_detail"
+                  id="btn_edit_detail"
+                  value="修改"
+                  model_class="model_edit_detail"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  {
+                      if (OrderLock_process($j(this), $j('#ele_SearchDetail_masterid')))
+                          EditRow();
+                  }"
+                  class="button_class lock_control ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                  itimeout="284"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%; display: none"
+                  name="btn_edit_detail_close"
+                  id="btn_edit_detail_close"
+                  value="結束修改"
+                  onclick="unLockOrder($j('#ele_SearchDetail_masterid').val()); EditRow_close();"
+                  class="button_class ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                  itimeout="237"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  title="Alt + Delete"
+                  style="width: 98%"
+                  name="btn_delete"
+                  id="btn_delete"
+                  value="刪除"
+                  model_class="model_delete"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                      Delete_Detail($j(this))"
+                  class="button_class lock_control ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_insert_new"
+                  id="btn_insert_new"
+                  value="插項"
+                  model_class="model_insert_new"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  {
+                      if (OrderLock_process($j(this), $j('#ele_SearchDetail_masterid'))){
+                          var $this = $j('#display_DataGridDetail tbody .ui-state-active');
+                          var i_row = '';
+  
+                          if ($this.length == 0)
+                              i_row = '0';
+                          else
+                              i_row = $this.attr('row');
+  
+                          do_AddDetail(parseInt(i_row), function () {
+                              if (i_row == '0')
+                                  i_row = '1';
+  
+                              var $InsertTr = $j('#display_DataGridDetail tbody tr:eq(' + (parseInt(i_row) - 1) + ')');
+                             $InsertTr.removeClass('ui-widget-content').removeClass('ui-state-default');
+                              $InsertTr.addClass('ui-state-active');
+  
+                              var $text = $InsertTr.find('input:text');
+                              $text.removeClass('ui-widget-content').removeClass('ui-state-default').removeClass('ui-state-active');
+                             $text.attr('readonly', false);
+                             $text.first().focus();
+                          });
+                      }
+                  }"
+                  class="button_class lock_control hide_class ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  title="F9"
+                  style="width: 98%"
+                  name="btn_query_parts"
+                  id="btn_query_parts"
+                  value="查庫"
+                  model_class="model_query_parts"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  {
+                      var $this = $j('#display_DataGridDetail tbody .ui-state-active');
+                      var i_row = '';
+  
+                      if ($this.length == 0)
+                      return;
+  
+                      i_row = $this.attr('row');
+  
+                      i_row = parseInt(i_row);
+                      if (dt_detail.getValueByRow(i_row - 1, '零件主檔ID') != '')
+                      {
+                          alert ('已經是正式的零件項，不可在此項目上執行查庫動作。若是不對的商品，請先刪除再插項即可再查庫。'
+                           + '\n\n' + '若是新增商品，請先增項，再查庫。');
+                          return (false);
+                      }
+  
+                      //simple_QueryParts(i_row);
+                      //Query_Parts(i_row);
+                      dialog_parts_query_flag = 'single';
+                      Query_Parts2(i_row, 'parent.SelectParts2_close_single');
+                  }"
+                  class="button_class lock_control hide_class ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  title="Alt + F8"
+                  style="width: 98%"
+                  name="btn_query_parts_multi"
+                  id="btn_query_parts_multi"
+                  value="查庫多選"
+                  model_class="model_query_parts_multi"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  {
+                      var $this = $j('#display_DataGridDetail tbody .ui-state-active');
+                      var i_row = '';
+  
+                      if ($this.length == 0)
+                          i_row = 0;
+                      else
+                          i_row = parseInt($this.attr('row'));
+  
+                      dialog_parts_query_flag = 'multi';
+                      Query_Parts2(i_row, 'parent.SelectParts2_close');
+                  }"
+                  class="button_class lock_control hide_class ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  title="Alt + F8"
+                  style="width: 98%"
+                  name="btn_query_parts_express"
+                  id="btn_query_parts_express"
+                  value="查庫快捷"
+                  model_class="model_query_parts_express"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  {
+                      var $this = $j('#display_DataGridDetail tbody .ui-state-active');
+                      var i_row = '';
+  
+                      if ($this.length == 0)
+                          i_row = 0;
+                      else
+                          i_row = parseInt($this.attr('row'));
+  
+                      dialog_parts_query_flag = 'multi';
+                      Query_Parts2(i_row, 'parent.SelectParts2_Parts_Query_Express');
+                  }"
+                  class="button_class lock_control hide_class ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_print"
+                  id="btn_print"
+                  value="列印"
+                  model_class="model_print"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  {
+                      if ($$GV('ele_chk_儲位排序') == '1') {
+                          set_element_value('radio_sort', '儲位'); 
+                          do_排序_執行(false);
+                      }
+                      
+                      sys_update_print_time('TQ1', $j('#ele_SearchDetail_masterid').val() ); 
+                      setTimeout(function(){do_PrintMasterDetail($j('#ele_SearchDetail_masterid').val(), 'VW_TQ_零件主資料', '報價單.rpx', $j('#ele_單號').val(), '登錄名稱,單號,總額,備註,幣別,匯率,交易日期,結帳日期,案件序號,機器號碼,稅額,發票編號,運費,發票型態,create_time,update_time,列印時間,總毛利,對象名稱,電話一,公司地址,送貨地址,開單人,業務員,統一編號,行動電話,店名,店號,代號,區域,attr' );  }, 500);
+                  }"
+                  class="button_class lock_control ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_print2"
+                  id="btn_print2"
+                  value="列印二"
+                  model_class="model_print2"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  {
+                      sys_update_print_time('TQ1', $j('#ele_SearchDetail_masterid').val() ); 
+                      setTimeout(function(){do_PrintMasterDetail($j('#ele_SearchDetail_masterid').val(), 'VW_TQ', '報價單2.rpx', $j('#ele_單號').val(), '登錄名稱,單號,總額,備註,幣別,匯率,交易日期,結帳日期,案件序號,機器號碼,稅額,發票編號,運費,發票型態,create_time,update_time,列印時間,總毛利,對象名稱,電話一,公司地址,送貨地址,開單人,業務員,統一編號,行動電話,店名,店號,代號,區域,attr' ); }, 500);
+                  }"
+                  class="button_class lock_control ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_label"
+                  id="btn_label"
+                  value="標籤"
+                  model_class="model_label"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  {
+                      var id_list = arr_Selected_List.join(',') ;
+                      do_label($j('#ele_SearchDetail_masterid').val(), '貨品標籤.rpx', 'VW_TQ_標籤專用', 'Label', '%零件號碼% %車種名稱% %車種規格% %年份% %品名名稱% %規格% %品牌名稱% %儲位%', id_list, 'DetailID'); 
+                      sys_update_print_time('TQ1', $j('#ele_SearchDetail_masterid').val() );
+                  }"
+                  class="button_class lock_control ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  name="btn_explorer"
+                  id="btn_explorer"
+                  value="總覽"
+                  model_class="model_explorer"
+                  onclick="
+                      if (CheckAuthorMap($j(this).attr('model_class')) == false)
+                          return(false);
+                      else {
+                          var $this = $j('#DataGridDetail tbody .ui-state-active');
+                          var str_零件主檔ID = '';   
+  
+                          if ($this.length > 0) {
+                              str_零件主檔ID = $this.attr('partsid');
+                          }
+                          
+                          $$SV('PartsID', str_零件主檔ID);                    
+                          $j('#frmExplorer').submit();
+                      }
+              "
+                  class="button_class ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+
+                <form
+                  id="frmExplorer"
+                  action="/car2009/Parts_Explorer/"
+                  method="post"
+                  target="_blank"
+                  style="display: none"
+                >
+                  <input type="text" name="PartsID" value="" />
+                </form>
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_sendout_detail"
+                  id="btn_sendout_detail"
+                  value="送出"
+                  model_class="model_sendout_detail"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                      SendOut_detail();"
+                  class="button_class lock_control hide_class ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_sendin_detail"
+                  id="btn_sendin_detail"
+                  value="匯入"
+                  model_class="model_sendin_detail"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                      SendIn_detail('請選定匯入內容');"
+                  class="button_class lock_control hide_class ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_儲位排序"
+                  id="btn_儲位排序"
+                  value="儲位排序"
+                  title="Alt + O"
+                  model_class="model_儲位排序"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                      set_element_value('radio_sort', '儲位'); do_排序_執行();"
+                  class="button_class lock_control ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_排序"
+                  id="btn_排序"
+                  value="排序"
+                  model_class="model_排序"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                      do_排序();"
+                  class="button_class lock_control ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_bom"
+                  id="btn_bom"
+                  value="BOM"
+                  model_class="model_bom"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                      view_bom();"
+                  class="button_class lock_control hide_class ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  title="Alt + V"
+                  name="btn_partkey"
+                  id="btn_partkey"
+                  value="適用-大"
+                  onclick="
+                  var $this = $j('#display_DataGridDetail tbody .ui-state-active');
+                  var i_row = '';
+  
+                  if ($this.length == 0)
+                  return;
+  
+                  i_row = $this.attr('row');
+  
+                  i_row = parseInt(i_row);
+  
+                  var detail_id = $this.attr('detail_id');
+  
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  open_dialog_partkey(detail_id, i_row);"
+                  class="button_class ui-button ui-widget ui-state-default ui-corner-all"
+                  model_class="model_partkey"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  title="Alt + C"
+                  name="btn_presell"
+                  id="btn_presell"
+                  value="客戶前價"
+                  onclick="
+                  var $this = $j('#display_DataGridDetail tbody .ui-state-active');
+                  var i_row = '';
+  
+                  if ($this.length == 0)
+                  return;
+  
+                  i_row = $this.attr('row');
+  
+                  i_row = parseInt(i_row);
+  
+                  var detail_id = $this.attr('detail_id');
+  
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  open_dialog_presell(detail_id, i_row);"
+                  class="button_class ui-button ui-widget ui-state-default ui-corner-all"
+                  model_class="model_presell"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  title="Alt + X"
+                  name="btn_prebuy"
+                  id="btn_prebuy"
+                  value="廠商前價"
+                  onclick="
+                  var $this = $j('#display_DataGridDetail tbody .ui-state-active');
+                  var i_row = '';
+  
+                  if ($this.length == 0)
+                  return;
+  
+                  i_row = $this.attr('row');
+  
+                  i_row = parseInt(i_row);
+  
+                  var detail_id = $this.attr('detail_id');
+  
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  open_dialog_prebuy(detail_id, i_row);"
+                  class="button_class ui-button ui-widget ui-state-default ui-corner-all"
+                  model_class="model_prebuy"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  name="btn_inquiry"
+                  id="btn_inquiry"
+                  value="詢價"
+                  title="登記廠商價格 Ctrl + Q"
+                  class="button_class ui-button ui-widget ui-state-default ui-corner-all"
+                  model_class="model_inquiry"
+                  onclick="
+                      if ($j('#inquiry_func').is(':visible') == false) {
+                          $j('#inquiry_func').show();
+                          $j('#ele_inquiry_廠商_name').focus();
+                          $j(this).val('關閉');
+                      }
+                      else {
+                          $j('#inquiry_func').hide();
+                          $j(this).val('詢價');
+                      }
+                  "
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+
+              <td>
+                <input
+                  type="button"
+                  title="Alt + U"
+                  style="width: 98%"
+                  name="btn_send_import_short"
+                  id="btn_send_import_short"
+                  value="欠貨"
+                  model_class="model_send_import_short"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                      send_import_short( 'chk_selected' , 'DataGridDetail' , send_import_short_finish, str_在地倉庫代號, dt_detail);"
+                  class="button_class lock_control ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_單據快遞"
+                  id="btn_單據快遞"
+                  value="單據快遞"
+                  model_class="model_單據快遞"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                  {
+                      var str_service_id = sys_do_find('VW_客戶', $j('#ele_對象ID').val(), 'service_id'); 
+                      do_單據快遞( 'MasterID', $j('#ele_SearchDetail_masterid').val(), 'VW_TQ', '報價單', '報價單_button', 'TQ.js', str_service_id, '報價:' + $j('#ele_單號').val(), '報價:' + $j('#ele_單號').val() );
+                  }"
+                  class="button_class lock_control hide_class ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_import_outside_data"
+                  id="btn_import_outside_data"
+                  value="外部匯入"
+                  model_class="model_import_outside_data"
+                  onclick="
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true)
+                      Open_dialog_outside_data();"
+                  class="button_class lock_control hide_class ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <script>
+                  allow_btn_轉銷貨 = true;
+                </script>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_轉銷貨"
+                  id="btn_轉銷貨"
+                  value="轉銷貨"
+                  model_class="model_轉銷貨"
+                  onclick="
+                  var $this = $j(this);
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true) {
+  
+                      if (allow_btn_轉銷貨 == true) {
+  
+                          $this.prop('disabled', true);
+                          allow_btn_轉銷貨 = false;
+  
+                          if ($$GV('ele_chk_儲位排序') == '1') {
+                              set_element_value('radio_sort', '儲位'); 
+                              do_排序_執行(false);
+                          }
+  
+                          open_轉銷貨_interface();
+  
+                          //do_轉銷貨('登錄名稱,單號,總額,備註,幣別,匯率,交易日期,結帳日期,案件序號,機器號碼,稅額,發票編號,運費,發票型態,create_time,update_time,列印時間,總毛利,對象名稱,電話一,公司地址,送貨地址,開單人,業務員,統一編號,行動電話,店名,店號,代號,區域,attr');
+  
+                          setTimeout(function () {
+                              allow_btn_轉銷貨 = true ;
+                              $this.prop('disabled', false);
+                          }, 5000);
+                      }
+  
+                      
+                  }
+              "
+                  class="button_class lock_control ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <script>
+                  allow_btn_轉報價 = true;
+                </script>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_轉報價"
+                  id="btn_轉報價"
+                  value="轉報價"
+                  model_class="model_轉報價"
+                  onclick="
+                  var $this = $j(this);
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true) {
+                      if (allow_btn_轉報價 == true) {
+                          $this.prop('disabled', true);
+                          allow_btn_轉報價 = false;
+  
+                          if ($$GV('ele_chk_儲位排序') == '1') {
+                              set_element_value('radio_sort', '儲位'); 
+                              do_排序_執行(false);
+                          }
+  
+                          do_轉報價();
+  
+                          setTimeout(function () {
+                              allow_btn_轉報價 = true ;
+                              $this.prop('disabled', false);
+                          }, 5000);
+                      }
+                  }
+              "
+                  class="button_class lock_control ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <script>
+                  allow_btn_轉訂單 = true;
+                </script>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  name="btn_轉訂單"
+                  id="Button1"
+                  value="轉訂單"
+                  model_class="model_轉訂單"
+                  onclick="
+                  var $this = $j(this);
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true) {
+                      if (allow_btn_轉訂單 == true) {
+                          $this.prop('disabled', true);
+                          allow_btn_轉訂單 = false;
+  
+                          if ($$GV('ele_chk_儲位排序') == '1') {
+                              set_element_value('radio_sort', '儲位'); 
+                              do_排序_執行(false);
+                          }
+  
+                          do_轉訂單();
+  
+                          setTimeout(function () {
+                              allow_btn_轉訂單 = true ;
+                              $this.prop('disabled', false);
+                          }, 5000);
+                      }
+                  }
+              "
+                  class="button_class lock_control ui-button ui-widget ui-state-default ui-corner-all"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                  itimeout="139"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  id="btn_history"
+                  value="交易歷史"
+                  class="button_class ui-button ui-widget ui-state-default ui-corner-all"
+                  model_class="model_history"
+                  onclick="
+                  var $this = $j('#display_DataGridDetail tbody .ui-state-active');
+  
+                  if ($this.length == 0) {                   
+                      alertify.error('必須有資料出現且停駐於上，交易歷史才能打開!!!');
+                      return;
+                  }   
+                                   
+                  var str_id = $this.attr('partsid');
+  
+                  if (str_id == '') {
+                      alertify.error('該商品列沒有零件識別碼，所以沒有交易歷史!!!');
+                      return;
+                  }
+  
+                  if (CheckAuthorMap($j(this).attr('model_class')) == true) {
+                      $j('#History_btn_control').show();
+                      $j('#Iframe_History').show();
+                      /*$j('.filter').val('');*/
+                      open_history(str_id);
+                  }
+                  
+                      "
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  title="Alt + F3"
+                  name="btn_product_info_detail"
+                  id="btn_product_info_detail"
+                  class="button_class product_info btn_seq_1 ui-button ui-widget ui-state-default ui-corner-all"
+                  attr_status="0"
+                  attr_name="明細"
+                  value="明細"
+                  attr_width="90%"
+                  attr_url="../api/product_info_detail/?partsID=%id%&amp;store_no=%store_no%"
+                  model_class="model_product_info_明細"
+                  attr_show_btn_detail="1"
+                  attr_show_btn_partkey="0"
+                  attr_show_btn_preprice="0"
+                  btn_seq="1"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  title="F4"
+                  name="btn_product_info_partkey"
+                  id="btn_product_info_partkey"
+                  class="button_class product_info btn_seq_2 ui-button ui-widget ui-state-default ui-corner-all"
+                  attr_status="0"
+                  attr_name="適用"
+                  value="適用"
+                  attr_width="90%"
+                  attr_url="../api/product_info_partkey/?partsID=%id%"
+                  model_class="model_product_info_適用"
+                  attr_show_btn_detail="0"
+                  attr_show_btn_partkey="1"
+                  attr_show_btn_preprice="0"
+                  btn_seq="2"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  title="F8"
+                  name="btn_product_info_preprice"
+                  id="btn_product_info_preprice"
+                  class="button_class product_info btn_seq_3 ui-button ui-widget ui-state-default ui-corner-all"
+                  attr_status="0"
+                  attr_name="前價"
+                  value="前價"
+                  attr_width="100%"
+                  attr_url="../api/product_info_preprice/Default.aspx?partsID=%id%&amp;top_num=%top_num%&amp;customer_flag=%customer_flag%&amp;supplier_flag=%supplier_flag%&amp;store_no=%store_no%&amp;module_name=tq"
+                  model_class="model_product_info_前價"
+                  attr_show_btn_detail="0"
+                  attr_show_btn_partkey="0"
+                  attr_show_btn_preprice="1"
+                  btn_seq="3"
+                  role="button"
+                  aria-disabled="false"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  title="→"
+                  name="btn_product_info_rarrow"
+                  id="btn_product_info_rarrow"
+                  value="→"
+                  btn_seq=""
+                  onclick="
+                  var $iframe = $j('#iframe_product_info');
+                  var seq_max = $j('.product_info').length;
+  
+                  if ($iframe.attr('attr_status') == '1') {
+                      var seq = parseInt($j(this).attr('btn_seq')) + 1; 
+                      if (seq <= seq_max) $j('.btn_seq_' + seq).click();
+                      else
+                          $j('.btn_seq_1').click();
+                  }"
+                  click_event="1"
+                />
+              </td>
+              <td>
+                <input
+                  type="button"
+                  style="width: 98%"
+                  title="←"
+                  name="btn_product_info_larrow"
+                  id="btn_product_info_larrow"
+                  value="←"
+                  btn_seq=""
+                  onclick="
+                  var $iframe = $j('#iframe_product_info');
+                  var seq_max = $j('.product_info').length;
+  
+                  if ($iframe.attr('attr_status') == '1') {                
+                      var seq = parseInt($j(this).attr('btn_seq')) - 1; 
+                      if (seq <= 0) {$j('.btn_seq_' + seq_max).click();}
+                      else
+                          $j('.btn_seq_' + seq).click();
+                  }"
+                  click_event="1"
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

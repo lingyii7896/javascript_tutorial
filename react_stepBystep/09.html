@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      crossorigin
+      src="https://unpkg.com/react@17/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.26.0/babel.min.js"></script>
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      #root {
+        & h1 {
+          font-size: 16px;
+          position: fixed;
+          top: 30px;
+          left: 30px;
+          padding: 10px;
+          border: 1px solid #ccc;
+          width: 60vw;
+        }
+        & article {
+          height: 1000vh;
+          background: linear-gradient(to bottom, #f0f0f0, #666);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useState, useEffect, useCallback } = React;
+
+      function ScrollComponent() {
+        const [scrollY, setScrollY] = useState(0);
+
+        // 使用 useCallback 來記憶化滾動事件的處理函數
+        const handleScroll = useCallback(() => {
+          setScrollY(window.scrollY);
+        }, []); // 依賴數組是空的，因為我們不依賴任何外部變量
+
+        // 使用 useEffect 來添加和移除事件監聽器
+        useEffect(() => {
+          window.addEventListener("scroll", handleScroll);
+
+          // 清除函數：當組件卸載或 useEffect 重新執行時，移除事件監聽器
+          return () => {
+            window.removeEventListener("scroll", handleScroll);
+          };
+        }, [handleScroll]); // 依賴於 memoized 的 handleScroll 函數
+
+        return (
+          <div>
+            <h1>Scroll Position: {scrollY}px</h1>
+            <article>Scroll down to see the effect! </article>
+          </div>
+        );
+      }
+
+      function App() {
+        return (
+          <div>
+            <ScrollComponent />
+          </div>
+        );
+      }
+      ReactDOM.render(<App />, document.getElementById("root"));
+    </script>
+  </body>
+</html>

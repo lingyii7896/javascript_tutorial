@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <todo-list></todo-list>
+    </main>
+    <script type="module">
+      import TodoList from "./components/TodoList.js";
+      import TodoItem from "./components/TodoItem.js";
+
+      customElements.define("todo-item", TodoItem);
+      customElements.define("todo-list", TodoList);
+    </script>
+  </body>
+</html>

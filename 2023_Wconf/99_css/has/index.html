@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=
+    , initial-scale=1.0"
+    />
+    <title>Document</title>
+    <style>
+      main {
+        padding: 15px;
+        & li {
+          font-size: 24px;
+        }
+      }
+
+      ul:has(.demo) {
+        border: 10px dashed teal;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Has Selector</h1>
+
+      <ul>
+        <li>one</li>
+        <li class="demo">two</li>
+        <li>three</li>
+      </ul>
+
+      <ul>
+        <li>one</li>
+        <li>two</li>
+        <li>three</li>
+      </ul>
+    </main>
+  </body>
+</html>

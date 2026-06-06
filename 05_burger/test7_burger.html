@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #333;
+        }
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        main {
+            width: 90vw;
+            height: 90vh;
+            margin: 5vh auto;
+            outline: 1px solid #fff;
+
+            position: relative;
+            overflow: hidden;
+        }
+        .burger {
+            width: 60px;
+            height: 60px;
+            outline: 1px solid #fff;
+
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 10;
+
+            cursor: pointer;
+        }
+
+        .burger .line1, .burger .line2, .burger .line3  {
+            display: block;
+            width: 85%;
+            height: 5px;
+            background-color: #fff;
+            margin: 0 auto;
+
+            position: absolute;
+            margin: auto;
+
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+
+            transition: all 0.5s ease
+        }
+        .burger .line1 {
+            transform: translateY(-10px);
+        }
+        .burger .line3 {
+            transform: translateY(10px);
+        }
+
+        .burger--turn-on .line1 {
+            transform: translateY(0px) rotate(45deg);
+        }
+        .burger--turn-on .line2 {
+            transform: scaleX(0.05);
+        }
+        .burger--turn-on .line3 {
+            transform: translateY(0px) rotate(-45deg);
+        }
+
+        .list {
+            list-style: none;
+            width: 100%;
+            height: 100%;
+            
+            transition: all 0.5s ease;
+            transform: translateX(100%);
+        }
+        .list--turn-on {
+            transform: translateX(0);
+        }
+
+        li {
+            text-align: center;
+            height: 20%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: bisque;
+            font-size: 30px;
+        }
+        li:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="burger" id="burger">
+            <b class="line1"></b>
+            <b class="line2"></b>
+            <b class="line3"></b>
+        </div>
+        <ul id="list" class="list">
+            <li>Home</li>
+            <li>About</li>
+            <li>Products</li>
+            <li>News</li>
+            <li>Stories</li>
+        </ul>
+    </main>
+    <script>
+        var burger = document.getElementById("burger")
+        var list = document.getElementById("list")
+        var isBurgerOn = false
+
+        burger.addEventListener("click", function() {
+            if(isBurgerOn === false) {
+                isBurgerOn = true
+                burger.classList.add("burger--turn-on")
+                list.classList.add("list--turn-on")
+            } else {
+                isBurgerOn = false
+                burger.classList.remove("burger--turn-on")
+                list.classList.remove("list--turn-on")
+            }
+        })
+    </script>
+</body>
+</html>

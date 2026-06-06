@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>key</p>
+    <input class="key" /><br />
+
+    <p>val</p>
+    <input class="val" />
+
+    <button class="add">add</button>
+
+    <br /><br />
+    <hr />
+
+    <script>
+      //------ obj operator 基本知識 ---------------
+
+      let abcObj = {
+        a: 1,
+        b: 2,
+        c: 3,
+      };
+      let x = { ...abcObj, d: 4, e: 5 };
+      console.log(x);
+
+      x = { ...x, f: 6 };
+      console.log(x);
+
+      //------ obj operator 動態增加 & 改變 ---------------
+
+      let key = document.querySelector(".key");
+      let val = document.querySelector(".val");
+      let add = document.querySelector(".add");
+
+      let y = {};
+
+      add.addEventListener("click", () => {
+        if (!key.value) return alert("請輸入 key值");
+        if (!val.value) return alert("請輸入 val值");
+
+        y = { ...y, [key.value]: val.value };
+        //console.log('--- y ---', y)
+
+        key.value = "";
+        val.value = "";
+      });
+
+      //------ 呈現至 dom -----------------  ///?
+      // let controllerY
+      // for(const key in y) {
+      // 	Object.defineProperty(y, key, {
+      // 		enumerable: true,
+      // 		configurable: true,
+      // 		get() {
+      // 			console.log(`--- ${key} ---`, y[key], y)
+      // 		},
+      // 		set(v) {
+      // 			console.log(`--- ${key} ---`, v)
+      // 		}
+      // 	})
+      // }
+
+      let xxxx = {
+        a: {
+          aa: {
+            aaa: 333,
+          },
+        },
+      };
+
+      let {
+        a: {
+          aa: { aaa: bbb },
+        },
+      } = xxxx;
+
+      console.log(bbb);
+    </script>
+  </body>
+</html>

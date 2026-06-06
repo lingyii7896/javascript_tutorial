@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>higher order function</main>
+    <script>
+      //一般 function compare with higher order function
+
+      //參數 & 返回值
+      //差在 function 的 input & output
+
+      /**
+       * function 的參數
+       * function 的參數: 這個函式之中的全域變數
+       */
+      //定義
+      function myAlert(x) {
+        console.log(`my function: ${x}`);
+        alert(`my function: ${x}`);
+      }
+      function myCustom(x) {
+        console.log("x: ", x);
+        x();
+      }
+
+      //呼叫
+      //myAlert();
+      //myAlert("測試名");
+
+      //補充
+      //我將 function 中的全域變數 x 交由呼叫時的當下來定義，
+      //如果沒有定義的話，就給預設值
+      // function testX(x = 123) {
+      //   console.log(x);
+      //   //...
+      //   //...
+      // }
+
+      // testX();
+
+      /////
+      /**
+       * function 的返回值
+       * function 的返回值: 讓我們可以得到 function 運作後的成果，拿來接著繼續使用
+       * 1. return 之後的所有程式都不會執行 (return 的當下，function 即結束)
+       * 2. 如果不寫 return ，實際上 function 仍然會有返回值，只是返回值為 undefined
+       */
+      //定義
+      function testAdd(a, b) {
+        console.log("運算的結果: ", a + b);
+        return a + b;
+
+        //接下去的事不會發生
+        console.log("接著繼續做其他事");
+        console.log(a * b);
+        console.log(a / b);
+        //...
+      }
+      function testAddAndThenDoNext(a, b) {
+        console.log("運算的結果: ", a + b);
+        return function () {
+          alert("我是 testAddAndThenDoNext fn 的返回值函式");
+          //...
+          //..
+        };
+      }
+      function testAddAndThenDivisionC(a, b) {
+        console.log("運算的結果: ", a + b);
+        return function (c) {
+          alert("test Add And Then");
+          console.log("(a + b) / c: ", (a + b) / c);
+        };
+      }
+
+      //呼叫
+      //testAdd(456, 879);
+      // var andThenFn = testAddAndThenDoNext(1651, 4564);
+      // andThenFn();
+
+      //testAddAndThenDoNext(456, 821)();
+      testAddAndThenDivisionC(7851, 595)(12);
+
+      //...
+      //console.log(testAdd(123, 789) + 100);
+    </script>
+  </body>
+</html>

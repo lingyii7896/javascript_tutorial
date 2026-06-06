@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let answer = "";
+      function getAnswer() {
+        let ansArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+        for (let i = 0; i < 4; i++) {
+          let x = Math.floor(Math.random() * ansArray.length);
+          answer += ansArray[x];
+          ansArray.splice(x, 1);
+
+          //console.log(answer, ansArray);
+        }
+      }
+      getAnswer();
+
+      let guess;
+
+      let a = 0;
+      let b = 0;
+
+      function checkGuess(ans, gus) {
+        answer = [...ans]; //1234
+        guess = [...gus]; //3839
+
+        for (let i = 0; i < 4; i++) {
+          for (let j = 0; j < 4; j++) {
+            if (guess[i] == answer[j] && i === j) {
+              a++;
+              answer[j] = 999;
+            }
+          }
+        }
+        for (let i = 0; i < 4; i++) {
+          for (let j = 0; j < 4; j++) {
+            if (guess[i] == answer[j]) {
+              b++;
+            }
+          }
+        }
+
+        console.log(answer, guess);
+
+        if (a == 4) {
+          alert("恭喜猜對了");
+        } else {
+          alert(`${a}A & ${b}B`);
+        }
+      }
+      checkGuess([8, 8, 3, 4], [3, 8, 8, 4]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      :root {
+        --topic-color: brown;
+        --x: 2px solid orange;
+      }
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      header {
+        min-height: 80px;
+        padding-top: 1px;
+      }
+      main {
+        /* calculator */
+        min-height: calc(100vh - 200px - 80px);
+        background-color: #f1f1f1;
+
+        color: var(--topic-color);
+
+        & fieldset {
+          width: calc(500px + 100px);
+          padding: calc(10px + 10px);
+          margin: 10px auto;
+          background-color: #e6e6e6;
+          /* box-shadow: 0px 0px calc(10px + 10px ) 0 #ccc;  */
+          border: var(--x);
+        }
+
+        .special {
+          color: deeppink;
+          padding: 20px;
+
+          & b {
+            color: red;
+            text-decoration: underline;
+          }
+
+          &:hover {
+            color: orange;
+            & b {
+              color: green;
+            }
+          }
+          &:active {
+            color: orangered;
+          }
+        }
+      }
+
+      footer {
+        box-sizing: border-box;
+        min-height: 200px;
+        text-align: center;
+        padding: 20px;
+
+        border-top: 1px solid var(--topic-color);
+        color: var(--topic-color);
+      }
+
+      .burger {
+        box-sizing: border-box;
+        width: 70px;
+        height: 70px;
+        border: 1px solid dodgerblue;
+        border-radius: 5px;
+        margin: 5px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+
+				transition: border-color 0.5s ease;
+      }
+      .burger p {
+        width: 90%;
+        height: 5px;
+        background-color: dodgerblue;
+        /* outline: 1px solid red; */
+        margin: 3px auto;
+        /* flex-shrink: 1; 預設會有壓縮 (壓縮語法) */
+				transition: transform 0.5s ease;
+      }
+
+			/* .burger:hover {
+				border-color: #111;
+			}
+			.burger:hover p {
+				background-color: #111;
+			}
+			.burger:hover p:first-child {
+				transform: rotate(30deg);
+				transform-origin: 10px 8px;
+			}
+			.burger:hover p:nth-child(2) {
+				transform: scaleX(0.1);
+				opacity: 0;
+			}
+			.burger:hover p:last-child {
+				transform: rotate(-30deg);
+				transform-origin: 11px -1px ;
+			} */
+
+			.active {
+				border-color: #111;
+			}
+			.active p {
+				background-color: #111;
+
+				&:first-child {
+					transform: rotate(30deg);
+					transform-origin: 10px 8px;
+				}
+				&:nth-child(2) {
+					transform: scaleX(0.1);
+					opacity: 0;
+				}
+				&:last-child {
+					transform: rotate(-30deg);
+					transform-origin: 11px -1px ;
+				}
+			}
+
+
+			.special > b > i {
+				outline: 1px solid yellowgreen;
+			}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="burger" >
+        <p></p>
+        <p></p>
+        <p></p>
+      </div>
+    </header>
+    <main>
+      <hr />
+      <section>主內容</section>
+      <article></article>
+      <fieldset >
+        <legend>spec topic</legend>
+        <p>
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Perspiciatis
+          assumenda ea recusandae, consequatur eaque libero ex neque at
+          aspernatur, eum excepturi! Ipsam mollitia adipisci voluptas placeat
+          nostrum, excepturi doloremque debitis.
+        </p>
+      </fieldset>
+      <p class="special">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Soluta, iste.
+        Necessitatibus eius illum officia aspernatur
+        <b id="point"><i>important</i> point</b>
+        tempore quod nam placeat similique autem pariatur, vel ipsam animi
+        cupiditate adipisci obcaecati magnam eaque?
+      </p>
+    </main>
+    <footer>
+      <p id="copyright" class="memo" >2023 copyright</p>
+    </footer>
+
+		<script>
+			//1. 抓到 html 元素 (綁定)
+			var x = document.getElementById("copyright")
+			var y = document.getElementById("point")
+
+			//1.5 透過 console 來確認
+			//console.log(x)
+			console.dir(x)
+			console.dir(y)
+
+			//2. 添加事件聆聽	(觸發事件, 調用函式)
+			x.addEventListener("click", function() {
+				alert("copy-right")
+			})
+
+
+			// === burger === //
+			//1.
+			var b = document.querySelector(".burger")
+			var isActive = false
+
+			//1.5
+			//console.log(b)
+
+			//2.
+			// b.addEventListener("click", function() {
+
+			// 	if (isActive === true) {
+			// 		b.classList.remove('active')
+			// 		isActive = false
+			// 	} else {
+			// 		b.classList.add('active')
+			// 		isActive = true
+			// 	}
+
+			// })
+			
+
+			// b.addEventListener("click", function() {
+			// 		if (b.classList.contains("active")) {
+			// 			b.classList.remove("active")
+			// 		} else {
+			// 			b.classList.add("active")
+			// 		}
+			// })
+
+			b.addEventListener("click", function() {
+				b.classList.toggle("active")
+		})
+
+
+
+			// b.onclick = function() {
+			// 	b.classList.add("active")
+			// }
+			// b.onclick = function() {
+			// 	alert("burger")
+			// }
+		</script>
+  </body>
+</html>

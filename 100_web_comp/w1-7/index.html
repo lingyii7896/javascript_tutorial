@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      body {
+        background-color: #f5f5f5;
+        background-image: radial-gradient(circle, #aaa 1px, transparent 1px),
+          radial-gradient(circle, #aaa 1px, transparent 1px);
+        background-size: 10px 10px;
+        background-position: 0 0, 5px 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- <my-counter style="--bg: dodgerblue; --shinning-delay: 0.5s">99</my-counter>
+      <my-counter style="--bg: deeppink">66</my-counter> -->
+      <my-counter-maker>
+        <my-counter style="--bg: deeppink">66</my-counter>
+        <my-counter style="--bg: dodgerblue; --shinning-delay: 0.5s"
+          >99</my-counter
+        >
+        <my-counter style="--bg: green">70</my-counter>
+        <my-counter style="--bg: cornflowerblue">33</my-counter>
+      </my-counter-maker>
+    </main>
+    <script type="module">
+      //import myCounter from "./components/my_counter.js";
+      import myCounterMaker from "./components/my_counter_maker.js";
+      //customElements.define("my-counter", myCounter);
+      customElements.define("my-counter-maker", myCounterMaker);
+    </script>
+  </body>
+</html>

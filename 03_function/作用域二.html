@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    作用域
+    <script>
+			//變數
+			var A = 1000
+
+			//判斷式
+			if (1 === 1) {
+				A = A + 1
+			}
+
+			//函式
+			function funcX() {
+				A = A + 1
+			}
+			funcX()
+
+
+
+			//迴圈
+			for (var i = 0; i < 3; i++) {
+				console.log('開始跑回圈')
+				A = A + 1
+      }
+		
+
+			//全域變數 A，可以在子作用域裡被改變
+			console.log(A)
+      
+
+		</script>
+  </body>
+</html>

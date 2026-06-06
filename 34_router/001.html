@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        text-decoration: none;
+        font-family: Arial, Helvetica, sans-serif;
+        box-sizing: border-box;
+      }
+
+      .header {
+        padding: 15px 20px;
+        border-bottom: 1px solid #ccc;
+        height: 50px;
+      }
+      .footer {
+        padding: 15px 20px;
+        border-top: 1px solid #ccc;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 120px;
+
+        & * {
+          font-weight: normal;
+        }
+      }
+      .page {
+        min-height: calc(100vh - 170px);
+        background-color: dodgerblue;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 10vh;
+        position: relative;
+      }
+      .page_nav {
+        position: absolute;
+        margin: auto;
+        bottom: 15px;
+        left: 0;
+        right: 0;
+
+        font-size: 16px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        & * {
+          font-weight: normal;
+          display: block;
+          color: white;
+        }
+      }
+      .btn,
+      .direction,
+      .page_link {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid white;
+        border-radius: 50px;
+        line-height: 1;
+        height: 30px;
+        aspect-ratio: 1/1;
+        cursor: pointer;
+
+        &:hover {
+          background-image: linear-gradient(
+            to top,
+            rgba(255, 255, 255, 0.15),
+            rgba(255, 255, 255, 0.15)
+          );
+        }
+        &:active {
+          background-image: linear-gradient(
+            to top,
+            rgba(255, 255, 255, 0.3),
+            rgba(255, 255, 255, 0.3)
+          );
+        }
+      }
+      .btn {
+        aspect-ratio: 3.5/1;
+      }
+      .page_link--active {
+        background-color: deeppink;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="header">
+        <p>Website</p>
+      </header>
+      <article class="page">
+        <p>1</p>
+        <div class="page_nav">
+          <b class="btn btn--first-page">first page</b>
+          <b class="direction direction--backward">◀</b>
+          <b class="page_link page_link--active">1</b>
+          <b class="page_link">2</b>
+          <b class="page_link">3</b>
+          <b class="page_link">4</b>
+          <b class="page_link">5</b>
+          <b class="direction direction--forward">▶</b>
+          <b class="btn btn--last-page">last page</b>
+        </div>
+      </article>
+      <footer class="footer">
+        <p>
+          © 2025 Company. All rights reserved. |
+          <b class="underline">Privacy Policy</b> |
+          <b class="underline">Terms of Service</b>
+        </p>
+      </footer>
+    </main>
+    <script></script>
+  </body>
+</html>

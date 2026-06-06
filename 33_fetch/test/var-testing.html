@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main></main>
+    <script>
+      var person = {
+        age: 18,
+        name: "Ben",
+        cars: ["benz", "bmw", "toyota"],
+        school: {
+          name: "台大",
+          grade: 2,
+          major: {
+            name: "生命科學",
+            details: "生命科學是一門...",
+          },
+        },
+      };
+
+      //方法1. 一路點下去
+      //console.log(person.school.major);
+
+      //方法2. 用變數裝起來
+      var school = person.school;
+      //console.log(school);
+
+      //方法3. 解構
+      var { name, age } = person;
+      console.log(name);
+      console.log(age);
+
+      //   var {
+      //     school: {
+      //       major: { name },
+      //     },
+      //   } = person;
+      //   console.log(name);
+
+      //方法3.1 解構後重新命名
+      //   let { name: personName } = person;
+      //   console.log(personName);
+
+      //方法3.2 解構多層級
+      //   let {
+      //     school: { name: schoolName },
+      //   } = person;
+      //   console.log(schoolName);
+    </script>
+  </body>
+</html>

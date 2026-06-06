@@ -1,0 +1,52 @@
+* {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+main {
+    min-height: 100vh;
+    background-color: dodgerblue;
+}
+
+ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: cneter;
+
+    width: 100%;
+    min-height: 10vh;
+    padding: 5vw 0;
+}
+
+li {
+    width: 15vw;
+    height: 15vw;
+    margin: 0.2vh;
+    background-color: #fff;
+    border-radius: 5px;
+    text-align: center;
+    line-height: 15vw;
+    cursor: pointer;
+}
+
+li:hover {
+    background-color: #eee;
+}
+
+li:active {
+    background-color: #ddd;
+}
+
+p {
+    padding: 15px;
+    background-color: #fff;
+    width: 90%;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+p b {
+    color: dodgerblue;
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <my-button></my-button>
+    </main>
+    <script>
+      class MyButton extends HTMLElement {
+        constructor() {
+          super();
+          this.innerHTML = `
+						<button>123</button>
+					`;
+        }
+      }
+      customElements.define("my-button", MyButton);
+    </script>
+    <script>
+      /**
+       * 2. 誰 new ?
+       * 1. 這裡的 this 指的是誰 ?
+       */
+    </script>
+  </body>
+</html>

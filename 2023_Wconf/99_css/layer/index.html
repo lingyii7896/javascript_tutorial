@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      @layer reset, focusd-on-title, focusd-on-list, base;
+
+      @import "./reset_by_self.css" layer(reset);
+
+      @layer base {
+        * {
+          margin: 0;
+          padding: 10px;
+        }
+        .first-title {
+          font-size: 30px;
+          font-weight: normal;
+        }
+        .secound-title {
+          font-size: 20px;
+          font-weight: normal;
+        }
+        li {
+          font-size: 16px;
+          font-weight: normal;
+        }
+      }
+      @layer focusd-on-title {
+        #title {
+          font-size: 50px;
+          font-weight: bolder;
+        }
+        h3 {
+          font-size: 40px;
+          font-weight: bold;
+        }
+        li {
+          font-size: 16px;
+          font-weight: normal;
+        }
+      }
+      @layer focusd-on-list {
+        h1 {
+          font-size: 16px;
+          font-weight: 200;
+        }
+        h3 {
+          font-size: 16px;
+          font-weight: 200;
+        }
+        li {
+          font-size: 22px;
+          font-weight: bold;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 class="first-title" id="title">CSS @layer 級聯層</h1>
+      <h3 class="secound-title">CSS 定義權重的新方法</h3>
+      <p>
+        在 CSS
+        的發展過程中，隨著功能的增加和複雜性的提高，有必要提供一種更組織化的方式來管理和組織樣式。CSS
+        Layers 是一種新的方法，用於組織和管理 CSS 規則，使其更加模組化和可維護。
+      </p>
+      <p>以下是一些關於 CSS Layers 的基本概念：</p>
+      <ul>
+        <li>
+          目的：<br />
+          CSS Layers 的主要目的是提供一種組織化的方式來管理
+          CSS，特別是在大型專案中。這可以幫助開發者確保樣式不會互相衝突，並使得樣式的維護和更新更加容易。
+        </li>
+        <li>
+          層的定義：<br />
+          你可以使用 @layer
+          規則來定義一個新的層。每個層都有一個名稱，並且可以包含一組 CSS 規則。
+        </li>
+        <li>
+          層的順序：<br />
+          層的順序很重要，因為它決定了哪些樣式會覆蓋其他樣式。你可以使用 @import
+          規則來指定層的順序。
+        </li>
+      </ul>
+    </main>
+    <script>
+      /**
+       * 1. 設定層
+       *      - 外部
+       *      - 內部
+       *
+       * 2. 給層排序
+       *
+       * 3. 層的權重最大 (差 important 一點)
+       */
+    </script>
+  </body>
+</html>

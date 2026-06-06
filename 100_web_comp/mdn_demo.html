@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <popup-info
+        img="https://health.udn.com/images/svg/26.svg"
+        text="Your card validation code (CVC)
+					is an extra security feature — it is the last 3 or 4 numbers on the
+					back of your card."
+      ></popup-info>
+    </main>
+    <script>
+      class PopUpInfo extends HTMLElement {
+        constructor() {
+          super();
+
+          // 创建一个 shadow root
+          var shadow = this.attachShadow({ mode: "open" });
+
+          // 创建一个 div
+          var wrapper = document.createElement("div");
+          wrapper.setAttribute("class", "wrapper");
+
+          var icon = document.createElement("span");
+          icon.setAttribute("class", "icon");
+          icon.setAttribute("tabindex", 0);
+
+          var info = document.createElement("p");
+          info.setAttribute("class", "info");
+
+          // 获取 text 属性上的内容，并添加到一个 p 标签 (info)内
+          var text = this.getAttribute("text");
+          info.textContent = text;
+
+          // 插入 icon
+          var imgUrl = this.hasAttribute("img")
+            ? this.getAttribute("img")
+            : "img/default.png";
+          var img = document.createElement("img");
+          img.src = imgUrl;
+
+          icon.appendChild(img);
+
+          // 创建一些 CSS，并应用到 shadow dom 上
+          var style = document.createElement("style");
+
+          style.textContent = `.wrapper {
+						background-color: darkgreen;
+						color: white;
+					}`;
+
+          // 将创建的元素附加到 shadow dom
+          shadow.appendChild(style);
+          shadow.appendChild(wrapper);
+          wrapper.appendChild(icon);
+          wrapper.appendChild(info);
+        }
+
+        connectedCallback() {
+          console.log("Custom element added to page.");
+        }
+      }
+
+      //
+      customElements.define("popup-info", PopUpInfo);
+    </script>
+  </body>
+</html>

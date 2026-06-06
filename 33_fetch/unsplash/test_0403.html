@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      main {
+        padding: 10px;
+      }
+      div {
+        padding: 10px;
+        border: 1px solid #ccc;
+        margin: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <button id="myBtn">click</button>
+      <div id="myArea"></div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+      var myBtn = document.getElementById("myBtn");
+      myBtn.addEventListener("click", function () {
+        axios
+          .get("https://api.unsplash.com/photos/random", {
+            headers: {
+              Authorization:
+                "Client-ID s6ASaedUlkwamivThZ6N0UaWYjOp-GWeFeOimRI9BRA",
+            },
+          })
+          .then((res) => {
+            console.log("res: ", res);
+          })
+          .catch((err) => {
+            console.log("err: ", err);
+          });
+      });
+    </script>
+  </body>
+</html>

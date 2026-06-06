@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        <button id="clickBtn">按我</button>
+    </main>
+    <script>
+        // function doSetTimeOut() {
+        //     setTimeout(() => {
+        //         console.log("setTimeOut")
+        //     }, 1000)
+        // }
+        // doSetTimeOut()
+
+        // function doSetInterVal() {
+        //     setInterval(() => {
+        //         console.log("setInterval")
+        //     }, 1000)
+        // }
+        // doSetInterVal()
+
+        function testA(fn) {
+            //原本自己 func 該做的事
+            alert("A")
+            console.log("A")
+
+            //呼叫來自外部的 func
+            fn()
+        }
+        //testA()
+
+        function testB() {
+            alert("B")
+            console.log("B")
+        }
+
+
+        function SetSomethingAdd1000 (x = 0, y = 0, z = 0) {
+
+            //參數的型別判斷
+
+            //OK
+            console.log("the value is : ")
+            console.log(x + y + z + 1000)
+
+            //false
+            //...
+        }
+
+        // SetSomethingAdd1000(600)
+
+        // SetSomethingAdd1000(5000)
+
+        // SetSomethingAdd1000("test")
+
+
+        // let x = 1
+        // function addX(callback = addX) {
+            
+        //     if (x <= 10) {
+        //         x = x + 1
+        //         console.log(x)
+        //         callback()
+        //     } else {
+        //         console.log("x > 10 !!")
+        //     }            
+        // }
+        // //addX()
+
+        // function addX_1time() {
+        //     x = x + 1
+        //     console.log(x)
+        // }
+        // addX(addX_1time)
+
+        // let m = Math.random()  //隨機數
+        // console.log(m)
+
+        var time = 0
+
+        function isWin(fn = isWin) {
+            //
+            time++
+            console.log(`第 ${time} 次玩`)
+
+            //
+            let m = Math.random()
+            console.log("數字是: ", m)
+
+            if (m > 0.8) {
+                console.log("you win")
+                return 
+            } else {
+                console.log("you lose")
+                fn()
+            }
+
+        }
+
+        var clickBtn = document.getElementById("clickBtn")
+
+        clickBtn.addEventListener("click", function() {
+            alert("go go")
+            isWin()
+        })
+
+
+
+        //如何使用 setTimeout 做到 setInterval
+
+        var n = 0
+
+        function arrangeSetTimeOut(func = arrangeSetTimeOut) {
+            //
+            if (n > 5) return
+            //
+            setTimeout(() => {
+                n++
+                console.log("setTimeout " + n)
+
+                // 1.
+                //func()  //放在這裡    //自己打開來看看
+            }, 5000)
+
+            // 2.
+            //func()    //千萬注意， "不是" 放在這個位置 !!
+        }
+
+        // function abc() {
+        //     console.log("testFn")
+        // }
+
+        arrangeSetTimeOut()
+
+
+    </script>
+</body>
+</html>

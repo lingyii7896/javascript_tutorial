@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+<body>
+	<script>
+		let posts = [
+			{title: 'This is title 1', body: 'first talking'},
+			{title: 'This is title 2', body: 'secound talking'}]
+
+		let postDom = ''
+
+		function showPosts() {
+			setTimeout(() => {
+				posts.forEach(el => {
+					postDom += `<li> ${el.title}, ${el.body} </li>`
+				})
+				document.body.innerHTML = postDom
+			}, 1000)
+		}
+		
+		function addPost(post) {
+			return new Promise((resolve) => {
+				setTimeout(() => {
+					posts = [...posts, post]
+					resolve('done')
+				}, 2000)
+			})
+		}
+
+
+		async function init() {
+			let a = await addPost({title: 'This is title 3', body: 'third talking'})
+			let b = await addPost({title: 'This is title 4', body: 'forth talking'})
+			console.log(a, b)
+			showPosts() 
+		}
+		init()
+	</script>
+</body>
+</html>

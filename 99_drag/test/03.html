@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main></main>
+    <script>
+      var person = `{name: "小明",age: 15,isStudent: true,}`;
+
+      //localStorage.setItem("myPerson", person);
+
+      // localStorage.setItem("x", 100);
+      // localStorage.setItem("y", 20);
+
+      var myPerson = localStorage.getItem("myPerson");
+      console.log(myPerson);
+
+      var myPersonArrange1 = myPerson.replace(/\s+/g, "").slice(1, -1);
+      console.log(myPersonArrange1);
+
+      var myPersonArrangeArray = myPersonArrange1
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      console.log(myPersonArrangeArray);
+
+      //debugger;
+
+      var myPersonObj = {};
+
+      for (let i = 0; i < myPersonArrangeArray.length; i++) {
+        let keyAndValue = myPersonArrangeArray[i].split(":");
+        console.log(i, keyAndValue);
+        myPersonObj[keyAndValue[0]] = keyAndValue[1];
+      }
+      console.log(myPersonObj);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<main>
+
+</main>
+<script>
+//ES5
+//初始化 class -> 手機 (父類)
+    function Phone(brand, price) {
+
+        //定義建構子
+        this.brand = brand;
+        this.price = price;
+    }
+    
+    //為該 class 添加共用方法 
+    Phone.prototype.doCalling = () => {
+        console.log('可以打電話');
+    }
+
+
+//初始化 class -> 智慧型手機 (子類)
+    function SmartPhone(brand, price, screenSize, cameraPX ) {
+
+        //定義建構子
+        //繼承手機
+        Phone.call(this, brand, price);
+        this.screenSize = screenSize;
+        this.cameraPX = cameraPX;
+    }
+
+    //設置子級構造函數的原型(prototype) [裡面有函式]
+                                                    //此案例為了 .doCalling() 用
+    SmartPhone.prototype = new Phone;               //綁定 Phone.prototype 至 SmartPhone.prototype 中   
+    SmartPhone.prototype.constructor = SmartPhone;  //校正 //可不做
+
+    //為該 class 繼續添加其他共用方法 
+    SmartPhone.prototype.doPhoto = () => {
+        console.log('可以拍照');
+    }
+
+
+//實例化對象
+    let iPhone13 = new SmartPhone('Apple', 35000, 6.5, 3000000000);
+    console.log(iPhone13);
+    iPhone13.doPhoto();
+    iPhone13.doCalling();
+
+
+//---------
+//ES6
+
+//初始化 class -> 汽車 (父類)
+    class Car {
+
+        //定義建構子
+        constructor (brand, price) {
+            this.brand = brand;
+            this.price = price;
+        }
+
+        //為該 class 添加共用方法
+        showData () {
+            console.log(`廠牌: ${this.brand}。 價錢: ${this.price}`);
+        }
+    }
+
+//初始化 class -> 智慧型汽車 (子類)
+    //繼承汽車
+    class SmartCar extends Car {
+
+        //定義建構子
+        constructor (brand, price, CPUspeed) {
+
+            //繼承汽車
+            super(brand, price);
+            this.CPUspeed = CPUspeed;
+        }
+
+        //為該 class 繼續添加其他共用方法 
+        autoDrive () {
+            console.log('可以自動駕駛')
+        }
+    }
+
+//實例化對象
+    let BMW2025 = new SmartCar('BMW', 3600000, 1000);
+    console.log(BMW2025);
+    BMW2025.autoDrive();
+    BMW2025.showData();
+
+
+
+
+
+</script>
+</body>
+</html>

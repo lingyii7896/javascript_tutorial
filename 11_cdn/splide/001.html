@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/reset-css@5.0.2/reset.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <style>
+      .splide {
+        width: 1000px;
+        /* height: 400px; */
+        margin: 50px auto;
+        background-color: #f4f4f4;
+        outline: 2px solid orange;
+        position: relative;
+      }
+      .splide__slide {
+        background-color: lightgreen;
+        width: 600px;
+        /* height: 400px; */
+
+        & p {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          color: #fff;
+          font-size: 30px;
+          padding: 10px 0;
+        }
+      }
+      picture {
+        display: block;
+        aspect-ratio: 3/2;
+      }
+
+      .x {
+        background-color: transparent;
+        width: 100px;
+      }
+
+      .x-pre {
+        position: absolute;
+        left: 0;
+        top: -30px;
+        color: orange;
+        font-size: 30px;
+      }
+      .x-next {
+        position: absolute;
+        right: 0;
+        top: -30px;
+        color: orange;
+        font-size: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="splide">
+        <div class="splide__track">
+          <ul class="splide__list">
+            <li class="splide__slide">
+              <div>
+                <picture>
+                  <img src="https://picsum.photos/600/400?x" alt="Slide" />
+                </picture>
+                <p>這是一段文字 A</p>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div>
+                <picture>
+                  <img src="https://picsum.photos/600/400?1" alt="Slide" />
+                </picture>
+                <p>這是一段文字 B</p>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div>
+                <picture>
+                  <img src="https://picsum.photos/600/400?2" alt="Slide" />
+                </picture>
+                <p>這是一段文字 C</p>
+              </div>
+            </li>
+            <li class="splide__slide">
+              <div>
+                <picture>
+                  <img src="https://picsum.photos/600/400?3" alt="Slide" />
+                </picture>
+                <p>這是一段文字 D</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="splide__arrows">
+          <button class="splide__arrow splide__arrow--prev x x-pre">
+            前一頁
+          </button>
+          <button class="splide__arrow splide__arrow--next x x-next">
+            後一頁
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      //new Splide(".splide").mount();
+
+      console.log(new Date());
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var x = new Splide(".splide", {
+          type: "loop",
+          //padding: "5rem",
+          autoWidth: true,
+          gap: "50px",
+          autoplay: true,
+          interval: 6000,
+          //   arrows: false,
+          //   pagination: false,
+        });
+        x.mount();
+
+        x.on("move", () => {
+          console.log("@@@@@@");
+        });
+      });
+    </script>
+  </body>
+</html>

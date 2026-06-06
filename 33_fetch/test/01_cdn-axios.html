@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #foodGroup {
+        width: 80%;
+        padding: 30px;
+        border: 1px solid #aaa;
+        margin: 20px auto;
+      }
+      .food-item {
+        margin-bottom: 20px;
+
+        & p {
+          margin: -3px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>fetch data with axios-cdn~~~~</p>
+      <hr />
+      <button id="fetchBtn">click to fetch</button>
+      <ul id="foodGroup"></ul>
+    </main>
+
+    <script src="./download-axios.js"></script>
+    <script>
+      //console.log(axios);
+
+      var fetchBtn = document.getElementById("fetchBtn");
+      var foodGroup = document.getElementById("foodGroup");
+
+      //
+      fetchBtn.addEventListener("click", function () {
+        axios
+          //.get("https://www.themealdb.com/api/json/v1/1/filter.php?a=Canadian")
+          .get("https://www.themealdb.com/api/json/v1/1/filter.php", {
+            params: {
+              a: "Canadian",
+              bbb: "dsvs",
+            },
+          })
+          .then(function ({ data }) {
+            console.log(data);
+          })
+          .catch(function (error) {
+            console.log("error: ", error);
+          });
+      });
+
+      //
+      function handleData(data) {
+        //
+        for (var i = 0; i < data.length; i++) {
+          //console.log("第 " + i + " 個 data: ", data[i]);
+          foodGroup.insertAdjacentHTML(
+            "beforeend",
+            `
+            <li class="food-item" >
+                <a href="https://health.udn.com${data[i].link}">
+                    <p>每 100 克，卡路里： ${data[i].calorie}</p>
+                    <p>${data[i].class} - ${data[i].item}</p>
+                </a>
+            </li>
+          `
+          );
+        }
+
+        console.log("render done");
+        alert("渲染結束");
+      }
+      //
+    </script>
+  </body>
+</html>

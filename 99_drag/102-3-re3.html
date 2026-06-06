@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box {
+        width: 98px;
+        height: 98px;
+        background-color: dodgerblue;
+        border-radius: 3px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        zoom: 0.75;
+      }
+      .box-b {
+        background-color: green;
+      }
+      .box-c {
+        background-color: deeppink;
+      }
+      .box-d {
+        background-color: cadetblue;
+      }
+      section {
+        width: 98px;
+        height: 98px;
+        border: 2px dotted lightblue;
+        border-radius: 3px;
+      }
+      main {
+        display: flex;
+        justify-content: flex-start;
+        align-content: flex-start;
+        flex-wrap: wrap;
+      }
+      main * {
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <article id="savedData"></article>
+    </header>
+    <main>
+      <section class="drap-container">
+        <div class="box box-a" draggable="true" id="A">box A</div>
+      </section>
+      <section class="drap-container">
+        <div class="box box-b" draggable="true" id="B">box B</div>
+      </section>
+      <section class="drap-container">
+        <div class="box box-c" draggable="true" id="C">box C</div>
+      </section>
+      <section class="drap-container">
+        <div class="box box-d" draggable="true" id="D">box D</div>
+      </section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+    </main>
+    <script>
+      let savedData = document.getElementById("savedData");
+
+      //let box = document.getElementById("box");
+      let boxs = document.querySelectorAll(".box");
+      let containers = document.querySelectorAll(".drap-container");
+
+      let movingBox = null;
+
+      // boxs 的事件
+      for (let i = 0; i < boxs.length; i++) {
+        boxs[i].addEventListener("dragstart", function () {
+          movingBox = this;
+        });
+        boxs[i].addEventListener("dragend", function () {
+          movingBox = null;
+        });
+      }
+
+      // containers 的操作
+      for (let i = 0; i < containers.length; i++) {
+        containers[i].addEventListener("dragover", function (e) {
+          //console.log("@@@");
+          if (this.querySelector(".box")) {
+            console.log("裡面有 box，所以不給 drop");
+          } else {
+            console.log("裡面是空的，開放 drop");
+            e.preventDefault();
+          }
+        });
+        containers[i].addEventListener("drop", function () {
+          console.log("+++");
+          //this.appendChild(box);
+          this.appendChild(movingBox);
+
+          //嘗試取得 localStorage 中的 boxOrder
+          let boxOrder = localStorage.getItem("boxOrder");
+
+          //如果有 boxOrder 的話，要更新
+          if (boxOrder) {
+            let parsedBoxOrder = JSON.parse(boxOrder);
+            console.log(boxOrder, parsedBoxOrder);
+
+            let boxContainer = movingBox.closest(".drap-container");
+
+            for (let j = 0; j < containers.length; j++) {
+              if (containers[j] === boxContainer) {
+                parsedBoxOrder[movingBox.id] = j;
+              }
+            }
+            localStorage.setItem("boxOrder", JSON.stringify(parsedBoxOrder));
+          }
+
+          //如果沒 boxOrder 的話，要新增
+          if (!boxOrder) {
+            let newBoxOrder = {
+              A: null,
+              B: null,
+              C: null,
+              D: null,
+            };
+
+            //#region
+            // let boxA = document.getElementById("A");
+
+            // let boxAContainer = boxA.closest(".drap-container");
+            // console.log(boxAContainer);
+
+            // let boxAContainerIndex = null;
+            // for (let i = 0; i < containers.length; i++) {
+            //   if (containers[i] === boxAContainer) {
+            //     console.log("i: ", i);
+            //     boxAContainerIndex = i
+            //   }
+            // }
+            //#endregion
+
+            for (let i = 0; i < boxs.length; i++) {
+              let boxContainer = boxs[i].closest(".drap-container");
+
+              for (let j = 0; j < containers.length; j++) {
+                if (containers[j] === boxContainer) {
+                  newBoxOrder[boxs[i].id] = j;
+                }
+              }
+            }
+            console.log("newBoxOrder: ", newBoxOrder);
+            localStorage.setItem("boxOrder", JSON.stringify(newBoxOrder));
+          }
+        });
+      }
+
+      //文件初始化的時候，可以呼叫
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("文件載入完成");
+        //
+        // var memberData = localStorage.getItem("member");
+        // savedData.innerText = memberData;
+
+        //
+        let boxOrder = localStorage.getItem("boxOrder");
+        if (!boxOrder) return;
+
+        let parsedBoxOrder = JSON.parse(boxOrder);
+        console.log(parsedBoxOrder);
+
+        //物件跑迴圈的語法
+        for (let k in parsedBoxOrder) {
+          console.log(k, parsedBoxOrder.k, parsedBoxOrder[k]); //object.k 與 object[k] 的差別
+
+          for (let i = 0; i < containers.length; i++) {
+            //分別在 i = 儲存到的數字時，要做事情
+            if (i === parsedBoxOrder[k]) {
+              let box = document.getElementById(k);
+              //console.log(box);
+
+              containers[i].appendChild(box);
+            }
+          }
+        }
+      });
+    </script>
+    <script>
+      //
+      //const savedBoxOrder1 = [2, 6, 11, 18]
+      //不知道這些數字對應的 box 是誰
+
+      //
+      /**
+       * 這筆資料是為了存取 box 的順序所用
+       * id: 代表對應的 box 是誰
+       * order: 代表此 box 在第幾個 container 上
+       */
+      const savedBoxOrder2 = [
+        {
+          id: "A",
+          order: 11,
+        },
+        {
+          id: "B",
+          order: 6,
+        },
+        {
+          id: "C",
+          order: 2,
+        },
+        {
+          id: "D",
+          order: 7,
+        },
+      ];
+
+      //
+      const savedBoxOrder3 = [
+        {},
+        {},
+        {
+          box: "C",
+        },
+        {},
+        {},
+        {
+          box: "B",
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          box: "A",
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          box: "D",
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+      ];
+
+      //
+      /**
+       * 這筆資料是為了存取 box 的順序所用
+       * 此 obj 的 key 代表一個對應的 box id
+       * 此 obj 的 value 代表對應 box 在第幾個 container 上
+       */
+      const savedBoxOrder4 = {
+        A: 11,
+        B: 6,
+        C: 18,
+        D: 7,
+      };
+
+      //
+      /**
+       * 這筆資料是為了存取 box 的順序所用
+       * 此 array 代表 a, b, c, b... 一路往下的 box 分別存在在第幾個 container 上
+       * 其中 array[0] = a, array[1] = b, array[2] = c... 以此類推
+       */
+      const savedBoxOrder5 = [11, 6, 18, 7];
+    </script>
+  </body>
+</html>

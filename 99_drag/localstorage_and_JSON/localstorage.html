@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <h1>localstorage</h1>
+      <p>localstorage vs cookie</p>
+      <p>cookie 硬限制 4KB</p>
+      <p>cookie 應限制原因：預設他會帶著 cookie 去打 api 請求</p>
+
+      <hr />
+      <p>localstorage 好處</p>
+      <ul>
+        <li>1. 容量很大 5MB</li>
+        <li>2. 資料室永遠儲存</li>
+      </ul>
+    </main>
+    <script>
+      //// 一、 localstorage ////
+      //存資料
+      //localStorage.setItem("user", "Alan");
+
+      //取資料
+      //var data = localStorage.getItem("user");
+      //console.log("data: ", data);
+
+      //刪除資料
+      //localStorage.removeItem("user");
+
+      //如果想存一筆複雜的資料呢?
+      var member = {
+        name: "Emma",
+        age: 30,
+        career: "Teacher",
+        isMarried: false,
+        phoneNumbers: [
+          {
+            type: "home",
+            number: "1561-1569",
+          },
+          {
+            type: "office",
+            number: "0359-9866",
+          },
+        ],
+      };
+
+      //資料一複雜，無法直接存入 localstorage
+      //只能儲存基本型別的資料
+      //localStorage.setItem("member", member);
+
+      //// 二、透過 JSON 儲存 ////
+      //甚麼是 JSON ?
+      //JSON -> 存的是 JSON 的字符串 (一種特殊的 string)
+      // var storedMember = JSON.stringify(member);
+      // localStorage.setItem("member", storedMember);
+
+      var getMemberData = localStorage.getItem("member");
+      //console.log("getMemberData", getMemberData);
+
+      var arrangedMemberData = JSON.parse(getMemberData);
+      //console.log("轉型", arrangedMemberData);
+    </script>
+  </body>
+</html>

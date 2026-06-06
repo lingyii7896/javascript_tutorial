@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p {
+            padding: 10px 30px;
+        }
+        button {
+            padding: 10px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+        }
+        li {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            width: 300px;
+            cursor: pointer;
+
+            &:hover {
+                background-color: #eee;
+            }
+        }
+        ul {
+            padding: 20px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            width: max-content;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <p>
+            <input type="text">
+            <button>add</button>
+        </p>
+        <ul>
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Orange</li>
+            <li>Papaya</li>
+            <li>Berry</li>
+        </ul>
+    </main>
+    <script>
+        const liArray = document.querySelectorAll("li")
+        const ul = document.querySelector("ul")
+        const addBtn = document.querySelector("button")
+        const inputer = document.querySelector("input")
+        
+        for (let i = 0; i < liArray.length; i++) {
+            //
+            liArray[i].addEventListener("click", function() {
+                alert(this.innerText)
+            })
+        }
+
+        addBtn.addEventListener("click", function() {
+            //
+            let myFruit = inputer.value  //input 不一樣，不是用 innerText
+            console.log("myFruit value: ", myFruit)
+
+             //
+             if(!myFruit.trim()) {
+                alert("input 需要輸入值")
+                return
+            }
+
+            //
+            //ul.innerHTML = ul.innerHTML + `<li>${myFruit}</li>`
+            ul.insertAdjacentHTML("beforeend", `<li>${myFruit}</li>`)
+
+            //
+            inputer.value = ''
+        })
+
+    </script>
+</body>
+</html>

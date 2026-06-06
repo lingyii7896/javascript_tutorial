@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #foodGroup {
+        width: 80%;
+        padding: 30px;
+        border: 1px solid #aaa;
+        margin: 20px auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>first api fetch test</h1>
+      <button id="btn">click to fetch</button>
+      <hr />
+      <ul id="foodGroup"></ul>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.4/axios.min.js"></script>
+    <script>
+      var btn = document.getElementById("btn");
+      var foodGroup = document.getElementById("foodGroup");
+
+      btn.addEventListener("click", function () {
+        //
+        axios
+          .get("https://health.udn.com/api/foodlists")
+          .then((response) => {
+            console.log("response: ", response);
+            console.log("@@@ 1.");
+          })
+          .catch((error) => {
+            console.log("error: ", error);
+            console.log("@@@ 2.");
+          });
+
+        console.log("@@@ 3.");
+      });
+    </script>
+  </body>
+</html>

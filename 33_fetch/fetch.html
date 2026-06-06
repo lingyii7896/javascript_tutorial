@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Fetch GET Request Example</h1>
+    <button id="fetchData">Fetch Data</button>
+
+    <script>
+      const fetchBtn = document.getElementById("fetchData");
+
+      fetchBtn.addEventListener("click", function () {
+        fetch("https://www.themealdb.com/api/json/v1/1/filter.php?a=Canadian")
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(
+                "Network response was not ok " + response.statusText
+              );
+            }
+            return response.json();
+          })
+          .then((data) => {
+            console.log(data);
+          })
+          .catch((error) => {
+            console.error("Fetch error:", error);
+          });
+      });
+
+      /**
+       * 發送請求：
+            使用 fetch 發送 GET 請求到指定的 URL。
+            處理響應：
+
+            使用 .then(response => { ... }) 來處理響應。檢查 response.ok 來確保響應成功，如果不成功則拋出錯誤。
+            使用 response.json() 將響應解析為 JSON。
+            處理數據：
+
+            在第二個 .then(data => { ... }) 中處理解析後的 JSON 數據。
+            捕獲錯誤：
+
+            使用 .catch(error => { ... }) 來捕獲和處理請求過程中的錯誤。
+      */
+    </script>
+  </body>
+</html>

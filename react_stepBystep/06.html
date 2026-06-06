@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      crossorigin
+      src="https://unpkg.com/react@17/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.26.0/babel.min.js"></script>
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      #root {
+        width: 100vw;
+        height: 100vh;
+        font-size: 40px;
+        text-align: center;
+
+        & p {
+          margin: 40px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      function App() {
+        const [switcher, setSwitcher] = useState(true);
+
+        useEffect(() => {
+          console.log("useEffect");
+          //改變 return 的東西，並不會觸發 useEffect
+          //意味著 整個函式不會被重新執行
+        }, []);
+
+        if (switcher) {
+          return (
+            <div>
+              true{" "}
+              <button onClick={() => setSwitcher(!switcher)}>change</button>
+            </div>
+          );
+        } else {
+          return (
+            <div>
+              false{" "}
+              <button onClick={() => setSwitcher(!switcher)}>change</button>
+            </div>
+          );
+        }
+      }
+
+      /**
+       * 改變 switcher 會導致 App 組件重新渲染，但不會導致組件重新掛載（mount）。在 React 中，重新渲染和重新掛載是兩個不同的概念：
+       * 
+       * 重新渲染（Re-render）：當組件的狀態（state）或道具（props）改變時，組件會重新渲染。
+       * 這意味著 React 會執行組件函數（在這個例子中是 App 函數）以獲取新的 JSX，然後更新 DOM。但這並不會觸發組件的掛載（mount）或卸載（unmount）生命週期。
+       * 
+       * 重新掛載（Re-mount）：當組件從 DOM 中移除，然後再次添加時，會觸發重新掛載。
+       * 重新掛載會執行所有的生命週期方法，包括 useEffect（如果依賴數組是空的或者包含了改變的變量）。
+       * 
+       * 在您的例子中，點擊按鈕會改變 switcher 的值，
+       * 這會導致 App 組件重新渲染，但不會重新掛載。
+       * 因此，useEffect（由於其空的依賴數組）不會重新執行。
+
+       * 簡而言之，改變 switcher 會使 App 組件重新渲染，但不會使其重新掛載。因此，useEffect 不會重新執行。
+      */
+
+      ReactDOM.render(<App />, document.getElementById("root"));
+    </script>
+  </body>
+</html>

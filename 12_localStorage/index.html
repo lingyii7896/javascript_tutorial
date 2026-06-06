@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      div {
+        padding: 15px 10px 25px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      localStorage
+      <hr />
+
+      <!-- 新增 -->
+      <div class="insert_wrapper">
+        <p>key: <br /><input type="text" class="insert_key" /></p>
+        <p>value: <br /><input type="text" class="insert_val" /></p>
+
+        <button class="insert_btn">新增進 localStorage</button>
+      </div>
+      <hr />
+
+      <!-- 顯示 -->
+      <div class="show_wrapper">
+        <p>key: <br /><input type="text" class="show_key" /></p>
+        <button class="show_btn">顯示 localStorage</button>
+      </div>
+      <hr />
+
+      <!-- 顯示全部 -->
+      <div class="show_all_wrapper">
+        <button class="show_all_btn">顯示全部 localStorage</button>
+      </div>
+      <hr />
+
+      <!-- 刪除 -->
+      <div class="delete_wrapper">
+        <p>key: <br /><input type="text" class="delete_key" /></p>
+        <button class="delete_btn">刪除 localStorage</button>
+      </div>
+      <hr />
+
+      <!-- 清除全部 -->
+      <div class="clear_all_wrapper">
+        <button class="clear_all_btn">清除全部 localStorage</button>
+      </div>
+    </main>
+    <script>
+      //新增
+      document
+        .querySelector(".insert_btn")
+        .addEventListener("click", function () {
+          // 1.
+          let key = document.querySelector(".insert_key").value;
+          let val = document.querySelector(".insert_val").value;
+          localStorage.setItem(key, val);
+
+          // 2.
+          //   localStorage.setItem("testArray", ["a", "b", "c"]);
+          //   localStorage.setItem("testObject", { a: 1, b: 2, c: 3 });
+
+          // 3.
+          // localStorage.setItem("testArray", JSON.stringify(["a", "b", "c"]));
+          // localStorage.setItem(
+          //   "testObject",
+          //   JSON.stringify({ a: 1, b: 2, c: 3 })
+          // );
+
+          // 3.5
+          // const x = localStorage.getItem("testObject");
+          // console.log(x, JSON.parse(x));
+          // //甚麼是 json --> 一種檔案格式 --> 一種字串格式 --> 手動編輯看看
+        });
+
+      //顯示
+      document
+        .querySelector(".show_btn")
+        .addEventListener("click", function () {
+          let key = document.querySelector(".show_key").value;
+          let val = localStorage.getItem(key);
+          alert(val);
+        });
+
+      //顯示全部
+      document
+        .querySelector(".show_all_btn")
+        .addEventListener("click", function () {
+          //
+          let len = localStorage.length;
+          let str = "";
+
+          for (let i = 0; i < len; i++) {
+            let key = localStorage.key(i);
+            let val = localStorage.getItem(key);
+            //str += `${key}: ${val}\n`;
+            str = str + `${key}: ${val}\n`;
+          }
+          alert(str);
+
+          //
+          console.log(localStorage);
+        });
+
+      //刪除
+      document
+        .querySelector(".delete_btn")
+        .addEventListener("click", function () {
+          let key = document.querySelector(".delete_key").value;
+          localStorage.removeItem(key);
+        });
+
+      //清除全部
+      document
+        .querySelector(".clear_all_btn")
+        .addEventListener("click", function () {
+          localStorage.clear();
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* body .my-button {
+				background-color: orange;
+			} */
+    </style>
+  </head>
+  <body>
+    <header>
+      <button class="my-button">click me</button>
+      <hr />
+    </header>
+    <main>
+      <!-- comp -->
+      <my-button text="ABC"></my-button>
+      <my-button text="testing"></my-button>
+      <my-button>gogo</my-button>
+
+      <!-- temp -->
+      <template>
+        <style>
+          .my-button {
+            display: inline-block;
+            border-radius: 5px;
+            outline: 0;
+            border: 0;
+            cursor: pointer;
+            background-color: slateblue;
+            color: #fff;
+            padding: 8px 10px;
+            &:hover {
+              background-color: darkslateblue;
+            }
+            &:active {
+              background-color: darkblue;
+            }
+          }
+        </style>
+        <button class="my-button">hello world</button>
+      </template>
+    </main>
+    <script>
+      class MyButton extends HTMLElement {
+        constructor() {
+          super();
+          //
+          console.log(this.textContent || this.getAttribute("text"));
+          let text = this.textContent || this.getAttribute("text");
+          this.textContent = "";
+
+          //
+          const template = document.querySelector("template");
+          //this.appendChild(template.content.cloneNode(true));
+
+          //
+          this.attachShadow({ mode: "open" });
+          this.shadowRoot.appendChild(template.content.cloneNode(true));
+
+          //
+          text && (this.shadowRoot.querySelector("button").innerText = text);
+        }
+      }
+      customElements.define("my-button", MyButton);
+
+      console.log(document.querySelectorAll("button"));
+    </script>
+    <script>
+      /**
+       * shadowDOM
+       *
+       * 是 Web 组件技术中的一个关键概念，而 shadowRoot 是访问和交互与 Shadow DOM 关联的接口。
+       * Shadow DOM 提供了封装和隔离性，确保组件内部的结构、样式和行为与页面的其他部分相互独立。
+       * 以下是 shadowRoot 和 Shadow DOM 的一些主要功能和优点：
+       *
+       * 1. 封装：
+       *    通过 Shadow DOM，可以隐藏组件的内部结构和实现细节。
+       *    这有助于保持组件内部的内容和逻辑的清晰度，并避免意外的外部访问。
+       *
+       * 2. 样式隔离：
+       *    在 Shadow DOM 中定义的样式不会影响到外部的页面，反之亦然。
+       *    这意味着您可以确保组件的样式不会被页面上的其他样式污染，也不会无意中影响页面上的其他元素。
+       *
+       * 3. 结构隔离：
+       *    使用 querySelector 或其他 DOM 查询方法在主文档中是无法访问 Shadow DOM 内部的。
+       *    这提供了另一层的封装和隔离。
+       *
+       * 4. 插槽技术 (<slot>)：
+       *    Shadow DOM 提供了 <slot> 元素，使得外部内容可以被投影（或传递）到组件的内部，而不破坏封装。
+       *
+       * 5. 更简洁的选择器：
+       *    由于 Shadow DOM 的封装性，开发者可以在组件内部使用简单的 CSS 选择器，而不必担心全局命名冲突。
+       *
+       */
+    </script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub API Example</title>
+  </head>
+  <body>
+    <h1>Create GitHub Repo Example</h1>
+    <button id="createRepoBtn">Create Repo</button>
+    <script>
+      document
+        .getElementById("createRepoBtn")
+        .addEventListener("click", function () {
+          const token = "YOUR_GITHUB_TOKEN_HERE"; // 請替換成你的 GitHub Personal Access Token
+          const repoName = "new-repo-test";
+
+          fetch("https://api.github.com/user/repos", {
+            method: "POST",
+            headers: {
+              Authorization: `token ${token}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              name: repoName,
+              description: "This is your new repo",
+              private: false,
+            }),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              console.log("Repository created successfully:", data);
+            })
+            .catch((error) => {
+              console.error("Error creating repository:", error);
+            });
+        });
+    </script>
+  </body>
+</html>

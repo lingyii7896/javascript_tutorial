@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p {
+            padding: 10px 30px;
+        }
+        button {
+            padding: 10px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+        }
+        li {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            width: 300px;
+            cursor: pointer;
+
+            &:hover {
+                background-color: #eee;
+            }
+        }
+        ul {
+            padding: 20px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            width: max-content;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <p>
+            <input type="text">
+            <button>add</button>
+        </p>
+        <ul>
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Orange</li>
+            <li>Papaya</li>
+            <li>Berry</li>
+        </ul>
+    </main>
+    <script>
+        const liArray = document.querySelectorAll("li")
+        const ul = document.querySelector("ul")
+        
+        for (let i = 0; i < liArray.length; i++) {
+            //console.log(i)
+            liArray[i].addEventListener("click", function(event) {
+
+                //三種方法去呼叫指定的 li
+
+                //1.
+                //alert(liArray[i].innerText)       //使用 liArray[i] 變數
+
+                //2.
+                //alert(event.target.innerText)
+                //console.dir(event.target)     //使用 event.target --> 此時 event.target 指的是 li 
+
+                //3.
+                //alert(this.innerText)
+                //console.dir(this)     //使用 this --> 此時 this 指的是 li 
+            })
+        }
+
+        ul.addEventListener("click", function(event) {
+             //console.dir(event.target)     //event.target --> 此時 event.target 指的是 li
+        })
+
+        ul.addEventListener("click", function() {
+            //console.dir(this)     //this --> 此時 this 指的是 ul 
+        })
+
+
+        // function test(event) {
+        //     console.log("event", event)
+        // }
+        // test(???)
+    </script>
+</body>
+</html>

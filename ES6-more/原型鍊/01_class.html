@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<main>
+    介紹ES6 class:
+
+    class 聲明類
+        constructor 定義構造函數初始化
+        extends 繼承父類
+        super 調用父級構造方法
+        static 定義靜態方法與屬性
+        父類方法可重寫
+
+    
+    比較ES5:
+
+    比起ES5，
+    class可看作語法糖，class的絕大部分功能 ES5 都可以做到
+    目的只是讓對象原型的寫法更加清晰、更像面相對象編成的語法 (物件導向)（object-oriented programming） 而已
+</main>
+<script>
+//ES5
+    //初始化 class
+    function Phone (brand, price) {
+
+        //定義建構子
+        this.brand = brand;
+        this.price = price;
+    }
+
+    //為該 class 添加共用方法 
+    Phone.prototype.showMyInfo = function () {
+        console.log(`廠牌: ${this.brand}。 價錢: ${this.price}`);
+        console.log('支援5G');
+    }
+
+    //實例化對象
+    let iPhone13 = new Phone('Apple', 35000);
+    console.log(iPhone13);
+    iPhone13.showMyInfo();
+
+//ES6
+    //初始化 class
+    class car {
+
+        //定義建構子，固定語法
+        constructor (brand, price) {
+            this.brand = brand;
+            this.price = price;
+        }
+
+        //為該 class 添加共用方法 ，固定語法
+        basicUsing () {
+            console.log(`廠牌: ${this.brand}。 價錢: ${this.price}`);
+            console.log('支援自動駕駛');
+        }
+    }
+
+    //實例化對象
+    let c_class = new car('Benz', 3000000);
+    console.log(c_class);
+    c_class.basicUsing();
+</script>
+</body>
+</html>

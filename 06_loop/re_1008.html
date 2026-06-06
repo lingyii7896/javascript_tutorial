@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <script>
+        let xArray = ["蘋果", "香蕉", "芭樂", "葡萄", "西瓜", "草莓"]
+
+
+        for (let i = 0; i < xArray.length; i++) {
+            console.log(`執行了 ${i + 1} 次任務`)
+            console.log("此時的水果是:" + xArray[i])
+        }
+    </script> -->
+    <style>
+        li {
+            width: fit-content;
+            outline: 1px solid #ccc;
+            padding: 5px 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            &:hover {
+                background-color: #e6e6e6;
+            }
+        }
+        /* li:first-child {
+            outline: 1px solid orange;
+        } */
+        /* li:nth-child(even) {
+            outline: 1px solid orange;
+        } */
+    </style>
+</head>
+<body>
+    <main>
+        <ul>
+            <li>蘋果</li>
+            <li>香蕉</li>
+            <li>芭樂</li>
+            <li>葡萄</li>
+            <li>西瓜</li>
+            <li>草莓</li>
+        </ul>
+    </main>
+    <!-- <script>
+        const x = document.querySelector("li:first-child")
+        x.addEventListener("click", function() {
+            let word = x.innerText
+            alert("點擊了水果：" + word)
+        })
+
+        const y = document.querySelector("li:nth-child(4)")
+        y.addEventListener("click", function() {
+            let word = y.innerText
+            alert("點擊了水果：" + word)
+        })
+
+        const b = document.querySelector("li:nth-child(2)")
+        b.addEventListener("click", function() {
+            let word = b.innerText+
+            alert("點擊了水果：" + word)
+        })
+
+        const g = document.querySelector("li:nth-child(3)")
+        g.addEventListener("click", function() {
+            let word = g.innerText
+            alert("點擊了水果：" + word)
+        })
+
+        const w = document.querySelector("li:nth-child(5)")
+        w.addEventListener("click", function() {
+            let word = w.innerText
+            alert("點擊了水果：" + word)
+        })
+
+        const s = document.querySelector("li:last-child")
+        s.addEventListener("click", function() {
+            let word = s.innerText
+            alert("點擊了水果：" + word)
+        })
+    </script> -->
+
+    <script>
+        const fArray = document.querySelectorAll("li")
+
+        console.log(fArray)
+
+        // fArray[4].addEventListener('click', function() {
+        //     alert("touch")
+        // })
+        
+        for(let i = 0; i < fArray.length; i++) {
+            fArray[i].addEventListener('click', function() {
+                alert('點擊了水果：' + fArray[i].innerText)
+            })
+        }
+    </script>
+</body>
+</html>

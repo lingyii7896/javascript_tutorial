@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        main {
+            box-sizing: border-box;
+            width: 90vw;
+            height: 90vh;
+            padding: 50px;
+            background-color: #ccc;
+            margin: 5vh auto 0;
+        }
+        .burger {
+            box-sizing: border-box;
+            width: 120px;
+            height: 120px;
+            background-color: #fff;
+            border-radius: 10px;
+            border: 1px solid deeppink;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .burger p {
+            width: 100%;
+            height: 5px;
+            background-color: deeppink;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        .burger p:first-child {
+            /* background-color: orange; */
+            margin-top: calc((100% - 15px - 20px)/2);
+        }
+
+        .burger:hover {
+            background-color: pink;
+        }
+
+        /* .burger:active p:first-child {
+            transform: rotate(30deg) translate(7px , 12px);
+        }
+        .burger:active p:nth-child(2) {
+            transform: scaleX(0.05)
+        }
+        .burger:active p:last-child {
+            transform: rotate(-30deg) translate(7px , -12px);
+        } */
+        .burger.active p:first-child {
+            transform: rotate(30deg) translate(7px , 12px);
+        }
+        .burger.active p:nth-child(2) {
+            transform: scaleX(0.05)
+        }
+        .burger.active p:last-child {
+            transform: rotate(-30deg) translate(7px , -12px);
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div id="burger" class="burger">
+            <p></p>
+            <p></p>
+            <p></p>
+        </div>
+    </main>
+    <script>
+        var burger = document.getElementById("burger")
+        var isBurgerActive = false;
+
+        burger.addEventListener("click", function() {
+            console.dir(burger)
+
+            if (isBurgerActive) {
+                //有 actvie
+                alert("if")
+                burger.classList.remove("active")
+                isBurgerActive = false
+            } else {
+                //沒有 active
+                alert("else")
+                burger.classList.add("active")
+                isBurgerActive = true
+            }
+        })
+    </script>
+</body>
+</html>

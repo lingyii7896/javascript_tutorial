@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      *:not(hr) {
+        margin: 0;
+        padding: 10px;
+      }
+      .div-1,
+      .div-2 {
+        border: 1px solid #ccc;
+        margin: 20px 0;
+        max-width: 800px;
+      }
+
+      /* 原始作法 */
+      /* p::first-letter {
+        float: left;
+        font-size: 3em;
+        line-height: 1;
+        margin-right: 0.1em;
+      } */
+
+      /* initial-letter */
+      .div-1 p::first-letter {
+        initial-letter: 3;
+      }
+
+      .div-2 p::first-letter {
+        initial-letter: 3 5;
+        margin-right: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>initial-letter</h1>
+      <h3>
+        initial-letter 是一個 CSS
+        屬性，用於控制塊級元素中的第一個字母或第一個詞的大小和位置，使其成為一個初始字母或初始詞。這在排版中常用於裝飾文章的開頭，特別是在雜誌和報紙中。
+      </h3>
+      <hr />
+      <div class="div-1">
+        <p>
+          維基百科最早是在吉米·威爾斯與賴瑞·桑格兩人的合作下於2001年1月13日在網際網路上推出的網站服務，並於1月15日正式展開網路百科全書計畫[13]。
+          其中桑格結合了維基百科網站合作核心之「Wiki」以及具有百科全書之意的「encyclopedia」創造出新混成詞「Wikipedia」。在創立之初，維基百科的
+          目標是向全人類提供自由的百科全書，並希望各地民眾能夠使用自己選擇的語言來參與編輯條目。其他書面印刷的百科全書多是由專家主導編輯，之後再
+          由出版商印刷並加以銷售。維基百科在性質上一如其號稱般屬於可自由訪問和編輯的全球知識體，這也意味著除傳統百科全書所收錄的資訊外，維基百科
+          也能夠收錄非學術但仍具有一定媒體關注度的動態事件。2006年《時代》雜誌所評選的時代年度風雲人物「你」中，便提到了全球上百萬人於線上以協作
+          方式促進了維基百科的快速成長，同年提及的其他重要網站還有YouTube、MySpace和Facebook[14]。
+        </p>
+        <p>
+          Wikipedia has been praised for its enablement of the democratization
+          of knowledge, extent of coverage, unique structure, and culture. It
+          has been criticized for exhibiting systemic bias, particularly gender
+          bias against women and geographical bias against the Global
+          South.[8][9] While the reliability of Wikipedia was frequently
+          criticized in the 2000s, it has improved over time, receiving greater
+          praise in the late 2010s and early 2020s,[3][8][10][note 4] having
+          become an important fact-checking site.[11][12] It has been censored
+          by world governments, ranging from specific pages to the entire
+          site.[13][14] Articles on breaking news are often accessed as a source
+          of frequently updated information about those events.[15][16]
+        </p>
+      </div>
+      <div class="div-2">
+        <p>
+          維基百科最早是在吉米·威爾斯與賴瑞·桑格兩人的合作下於2001年1月13日在網際網路上推出的網站服務，並於1月15日正式展開網路百科全書計畫[13]。
+          其中桑格結合了維基百科網站合作核心之「Wiki」以及具有百科全書之意的「encyclopedia」創造出新混成詞「Wikipedia」。在創立之初，維基百科的
+          目標是向全人類提供自由的百科全書，並希望各地民眾能夠使用自己選擇的語言來參與編輯條目。其他書面印刷的百科全書多是由專家主導編輯，之後再
+          由出版商印刷並加以銷售。維基百科在性質上一如其號稱般屬於可自由訪問和編輯的全球知識體，這也意味著除傳統百科全書所收錄的資訊外，維基百科
+          也能夠收錄非學術但仍具有一定媒體關注度的動態事件。2006年《時代》雜誌所評選的時代年度風雲人物「你」中，便提到了全球上百萬人於線上以協作
+          方式促進了維基百科的快速成長，同年提及的其他重要網站還有YouTube、MySpace和Facebook[14]。
+        </p>
+        <p>
+          Wikipedia has been praised for its enablement of the democratization
+          of knowledge, extent of coverage, unique structure, and culture. It
+          has been criticized for exhibiting systemic bias, particularly gender
+          bias against women and geographical bias against the Global
+          South.[8][9] While the reliability of Wikipedia was frequently
+          criticized in the 2000s, it has improved over time, receiving greater
+          praise in the late 2010s and early 2020s,[3][8][10][note 4] having
+          become an important fact-checking site.[11][12] It has been censored
+          by world governments, ranging from specific pages to the entire
+          site.[13][14] Articles on breaking news are often accessed as a source
+          of frequently updated information about those events.[15][16]
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

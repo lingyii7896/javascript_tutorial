@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+			閉包是什麼?
+
+			閉包是一個函式，它可以記住並訪問它所在的語彙環境中的變量。
+			在其他語言中，閉包經常被用作封裝 （encapsulation） 和實現數據隱藏 （data hiding） 的手段。
+
+			簡單來說，閉包就是呼叫函式裡面的函式，裡面的函式可以存取外面函式的變數。
+			
+
+		</main>
+		<script>
+			const cashCard = function () {
+				let balance = 0;
+				return {
+					getBalance: function () { // 查詢餘額
+						return balance;
+					},
+					deposit: function (amount) { // 存款
+						balance += amount;
+					},
+					withdraw: function (amount) { // 提款
+						balance -= amount;
+					},
+				};
+			};
+
+			let cashCardOfJohn = cashCard();
+			let cashCardOfMary = cashCard();
+
+			cashCardOfJohn.deposit(100);
+			cashCardOfJohn.withdraw(50);
+			cashCardOfJohn.withdraw(30);
+
+			cashCardOfMary.deposit(200);
+			cashCardOfMary.withdraw(20);
+
+			console.log(cashCardOfJohn.getBalance()); //20
+			console.log(cashCardOfMary.getBalance()); //180
+
+
+			// 這裡的 balance 就是閉包的變數
+			// 這裡的 getBalance, deposit, withdraw 就是閉包的函式
+			// 這裡的 cashCard 就是閉包
+
+
+			const cashCard2 = function (number) {
+				let balance = number || 0;
+				return {
+					getBalance: function () { // 查詢餘額
+						return balance;
+					},
+					deposit: function (amount) { // 存款
+						balance += amount;
+					},
+					withdraw: function (amount) { // 提款
+						balance -= amount;
+					},
+				};
+			};
+
+			let cashCardOfJohn2 = cashCard2(100);
+			let cashCardOfMary2 = cashCard2(200);
+
+			cashCardOfJohn2.deposit(100);
+			cashCardOfJohn2.withdraw(50);
+
+			cashCardOfMary2.deposit(200);
+			cashCardOfMary2.withdraw(20);
+
+			console.log(cashCardOfJohn2.getBalance()); //150
+			console.log(cashCardOfMary2.getBalance()); //380
+
+			// 這裡的 balance 就是閉包的變數
+			// 這裡的 getBalance, deposit, withdraw 就是閉包的函式
+			// 這裡的 cashCard 就是閉包
+
+
+
+		</script>
+  </body>
+</html>

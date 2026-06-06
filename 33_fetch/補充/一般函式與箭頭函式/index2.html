@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      function
+      <button id="btn">click</button>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+      //
+      var btn = document.getElementById("btn");
+      //
+      function testDoSomething() {
+        console.log("@@@@");
+      }
+
+      var a = 1;
+      var b = "sdfsdg";
+      var c = true;
+      var arr = [1, 2, 3];
+
+      var funcA = function () {
+        console.log("@@@@");
+      };
+      var funcB = () => {
+        console.log("++++");
+      };
+
+      funcA();
+      funcB();
+
+      //
+      btn.addEventListener("click", function () {
+        console.log("btn: ", btn);
+        console.log("this: ", this);
+      });
+
+      setTimeout(() => {
+        console.log(" 3 second later");
+      }, 3000);
+
+      axios
+        .get("https://www.themealdb.com/api/json/v1/1/list.php?a=list")
+        .then((res) => {
+          console.log("res: ", res);
+        })
+        .catch((err) => {
+          console.log("err: ", err);
+        });
+
+      /**
+       * callback function 的定義
+       * 1. 他被定義在別人的 function 裡面
+       * 2. 他是由別人調用的
+       * 3. 通常 callback function 都會寫成箭頭函式 (除了 addeventlistener)
+       * 4. 箭頭函式沒有 this，因此如果需要用到 this，則不用箭頭函式
+       */
+    </script>
+  </body>
+</html>

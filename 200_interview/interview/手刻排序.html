@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>冒泡排序</main>
+    <script>
+      //給我10個數字 in array
+      var arr = [8, 3, 10, 7, 6, 2, 4, 9, 1, 5];
+
+      //======================
+      //冒泡排序 - 1.
+      // function arrangeSort(paramArr) {
+      //   const arr = [...paramArr];
+      //   var last = arr.length - 1;
+
+      //   //
+      //   for (let i = 0; i < arr.length - 1; i++) {
+      //     //倆倆比較，調換位置
+      //     if (arr[i] > arr[i + 1]) {
+      //       //
+      //       const x = arr[i];
+      //       arr[i] = arr[i + 1];
+      //       arr[i + 1] = x;
+      //     }
+      //     console.log(arr);
+      //   }
+
+      //   last--;
+      //   console.log("====");
+
+      //   //
+      //   for (let i = 0; i < last; i++) {
+      //     //倆倆比較，調換位置
+      //     if (arr[i] > arr[i + 1]) {
+      //       //
+      //       const x = arr[i];
+      //       arr[i] = arr[i + 1];
+      //       arr[i + 1] = x;
+      //     }
+      //     console.log(arr);
+      //   }
+
+      //   last--;
+      //   console.log("====");
+
+      //   //
+      //   for (let i = 0; i < last; i++) {
+      //     //倆倆比較，調換位置
+      //     if (arr[i] > arr[i + 1]) {
+      //       //
+      //       const x = arr[i];
+      //       arr[i] = arr[i + 1];
+      //       arr[i + 1] = x;
+      //     }
+      //     console.log(arr);
+      //   }
+      // }
+
+      //======================
+      // //冒泡排序 - 2.
+      // function arrangeSort(paramArr) {
+      //   const arr = [...paramArr];
+      //   let last = arr.length - 1;
+
+      //   function arrangeArr(callback = arrangeArr) {
+      //     //
+      //     if (last <= 0) return;
+
+      //     for (let i = 0; i < last; i++) {
+      //       console.log(i);
+      //     }
+
+      //     console.log("======");
+      //     last--;
+
+      //     callback();
+      //   }
+      //   arrangeArr();
+      // }
+
+      // arrangeSort(arr);
+
+      //======================
+      //冒泡排序 - 3.
+      function arrangeSort(paramArr) {
+        const arr = [...paramArr];
+        let last = arr.length - 1;
+
+        function arrangeArr(callback = arrangeArr) {
+          //
+          if (last <= 0) return;
+
+          for (let i = 0; i < last; i++) {
+            if (arr[i] > arr[i + 1]) {
+              const x = arr[i];
+              arr[i] = arr[i + 1];
+              arr[i + 1] = x;
+            }
+          }
+
+          console.log("======", arr);
+          last--;
+
+          callback();
+        }
+        arrangeArr();
+
+        return arr;
+      }
+
+      const ans = arrangeSort(arr);
+
+      console.log(ans);
+    </script>
+  </body>
+</html>

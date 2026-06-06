@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <button id="goBtn">go</button>
+    </main>
+    <script>
+      const accessKey = "s6ASaedUlkwamivThZ6N0UaWYjOp-GWeFeOimRI9BRA";
+      const goBtn = document.getElementById("goBtn");
+      goBtn.addEventListener("click", function () {
+        fetch("https://api.unsplash.com/collections", {
+          method: "POST",
+          headers: {
+            Authorization: "Client-ID " + accessKey,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            title: "Seafood",
+            description: "A collection of my favorite seafoods.",
+            private: false,
+          }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            console.log("Collection created:", data);
+          })
+          .catch((error) => {
+            console.error("Error creating collection:", error);
+          });
+      });
+    </script>
+  </body>
+</html>

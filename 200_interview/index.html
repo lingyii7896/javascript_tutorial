@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const x = {
+        bar: "bar",
+        do: function () {
+          let self = this;
+          console.log("1, ", this.bar);
+          console.log("2, ", self.bar);
+          (function () {
+            console.log("3, ", this.bar);
+            console.log("4, ", self.bar);
+          })();
+        },
+      };
+
+      x.do();
+    </script>
+  </body>
+</html>

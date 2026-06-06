@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+<body>
+<script>
+	// func to use
+		function lg(log, ...vars) {
+			console.log(`---- ${log} ----`, ...vars)
+		}
+
+		function promiseFn(num, time = 500) {
+			//
+			return new Promise((resolve, reject) => {
+				//
+				setTimeout(() => {	num ? resolve(`${num} 成功`) : reject(`${num} 失敗`) 
+				}, 
+				time);
+			});
+		}
+
+
+	// promise
+	/*
+			promise 函式呼叫時可以使用 then 來接收 resolve 的結果，
+			當要串接兩個 promise 函式時可以使用 return 來做 "鏈接"。
+	*/
+
+	//--- 基本測試
+	//-
+		promiseFn(1).then(res => {
+			lg(res)
+		})
+
+	//-
+		promiseFn(2)		//鏈接 then
+		.then(res => {
+				lg(res)
+				return promiseFn(3)
+		})
+		.then(res => {
+				lg(res)
+		})
+
+	//--- 如果想同時 log ?
+	//-
+	let xx
+	let yy
+
+		promiseFn(2)
+		.then(res => {
+				xx = res
+				return promiseFn(3)
+		})
+		.then(res => {
+				yy = res
+
+				lg('xx & yy', xx , yy)		//try  //good
+	
+				lgCall()									//try  //good
+		})
+		.finally(() => 
+			{
+				lg('xx & yy', xx , yy)		//try  //good
+		})
+
+		lg('xx & yy', xx , yy)				//try  //fail
+
+		//define
+		function lgCall() {
+			lg('xx & yy', xx , yy)
+		}
+	
+
+	//--- async await 寫法
+	//-
+		async function usePromiseFn() {
+			let xx = await promiseFn(10)
+			let yy = await promiseFn(20)
+
+			lg('xx & yy in async', xx , yy)		//try  //good
+		}
+		usePromiseFn()
+
+	/*
+		async 
+				可以用來定義一個 "非同步函式"
+				讓這個函式本體是屬於非同步 (promise)
+				但其內部以 "同步的方式運行非同步" 
+
+		await 
+				則是可以 "暫停" 非同步函式的運行（中止 Promise 的運行），
+				直到非同步進入 resolve 或 reject，
+				當接收完回傳值後繼續非同步函式的運行。
+	*/
+
+	// Async / Await 語法解析
+	/*
+		目的
+			Async / Await 目的是讓程式碼的結構變得更加簡潔、易懂，
+			所以運用上也如上述一樣 "單純"
+		 （如果沒有 “錯誤”，它確實很單純）
+	*/
+
+</script>
+</body>
+</html>

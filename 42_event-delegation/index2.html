@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .my-list {
+        border: 1px solid #ccc;
+        padding: 10px;
+        width: 75%;
+        margin: 0 auto;
+        list-style: circle inside;
+      }
+
+      .my-list > li {
+        background-color: gray;
+        padding: 10px;
+        margin-bottom: 5px;
+        color: #ccc;
+        cursor: pointer;
+      }
+      .my-list > li:hover {
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="box">
+      <br /><br />
+      <input type="text" id="list-input" placeholder="input li value" />
+      <input type="button" value="add" id="list-input-btn" />
+      <hr />
+      <ul id="my-list" class="my-list">
+        <li>做家事</li>
+        <li>洗衣服</li>
+        <li>買菜做飯</li>
+      </ul>
+    </div>
+    <p>
+      說說使用事件委派的好處：
+      <br />
+      1.讓語法更簡潔，減少建立多個且繁瑣的監聽事件。 <br />
+      2.可以方便地些改元素，不需因元素的更動，還需而外修改監聽事件。 <br />
+      3.使增進擷取元素的效能，且減少內存的佔用。
+    </p>
+    <script>
+      //https://ithelp.ithome.com.tw/articles/10269563
+      //https://zh.javascript.info/event-delegation
+      //https://zhuanlan.zhihu.com/p/26536815
+
+      let listInput = document.getElementById("list-input");
+      let listInputBtn = document.getElementById("list-input-btn");
+      let myList = document.getElementById("my-list");
+
+      listInputBtn.addEventListener("click", function () {
+        myList.insertAdjacentHTML("beforeend", `<li>${listInput.value}</li>`);
+      });
+
+      // 改讓外層 myList 來監聽 click 事件
+      myList.addEventListener(
+        "click",
+        function (e) {
+          // 判斷目標元素若是 li 則執行 console.log
+          if (e.target.tagName.toLowerCase() === "li") {
+            alert(e.target.textContent);
+            //console.log(e.target.tagName)
+          } else {
+            alert("no catch li tag");
+          }
+        },
+        false
+      );
+    </script>
+  </body>
+</html>

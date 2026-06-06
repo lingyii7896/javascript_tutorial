@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class Persion {
+        constructor(name, age) {
+          this.name = name;
+          this.age = age;
+        }
+        sayHello() {
+          console.log(
+            "hello, my name is " + this.name + ",and my age is " + this.age
+          );
+        }
+        whatIsThis() {
+          console.log("this：", this);
+        }
+      }
+      const p1 = new Persion("jack", 18);
+      const p2 = new Persion("rose", 20);
+
+      p1.whatIsThis();
+
+      independentWhatIsThis = p1.whatIsThis;
+      independentWhatIsThis();    //屬於直接調用
+
+      /**
+       * independentWhatIsThis => 直接調用堆內存裡面的函數
+       * 
+       * 但是為什麼 this 不會指向 window 呢？
+       * 那是因為：
+       * "類" 中的方法默認都是局部開啟嚴格模式的，所以 this 不能指向 window
+       */
+    </script>
+  </body>
+</html>

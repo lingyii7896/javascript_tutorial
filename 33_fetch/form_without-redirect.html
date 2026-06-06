@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XMLHttpRequest Example</title>
+  </head>
+  <body>
+    <h1>Form GET Request Example</h1>
+    <!-- <b>https://www.themealdb.com/api/json/v1/1/filter.php?a=Canadian</b> -->
+
+    <form
+      id="myForm"
+      action="https://www.themealdb.com/api/json/v1/1/filter.php"
+      method="GET"
+    >
+      <label for="area">area: </label>
+      <input type="text" id="area" name="a" />
+
+      <button type="submit">Submit</button>
+    </form>
+    <script>
+      document
+        .getElementById("myForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault(); // Prevent the form from submitting the traditional way
+
+          var form = event.target;
+          console.log(form);
+          console.log(form.action);
+          console.log(form.method);
+          console.log(form.a.value);
+
+          //1.
+          var url = form.action + "?" + "a=" + form.a.value;
+
+          //2.
+          // var formData = new FormData(form);
+          // var params = new URLSearchParams(formData).toString();
+          // var url = form.action + "?" + params;
+
+          fetch(url, {
+            method: "GET",
+          })
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error(
+                  "Network response was not ok " + response.statusText
+                );
+              }
+              return response.json();
+            })
+            .then((data) => {
+              console.log(data);
+            })
+            .catch((error) => {
+              console.error("Fetch error:", error);
+            });
+        });
+    </script>
+  </body>
+</html>

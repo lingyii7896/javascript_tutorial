@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+		<style>
+			/* body .my-button {
+				background-color: orange;
+			} */
+		</style>
+  </head>
+  <body>
+		<header>
+			<button class="my-button">click me</button>
+			<hr>
+		</header>
+		<main>
+			<!-- comp -->
+			<my-button text="ABC"></my-button>
+			<my-button text="testing"></my-button>
+			<my-button >gogo</my-button>
+
+			<!-- temp -->
+			<template>
+				<style>
+					.my-button {
+						display: inline-block;
+						border-radius: 5px;
+						outline: 0;
+						border: 0;
+						cursor: pointer;
+						background-color: slateblue;
+						color: #fff;
+						padding: 8px 10px;
+						&:hover {
+							background-color: darkslateblue;
+						}
+						&:active {
+							background-color: darkblue;
+						}
+					}
+				</style>
+				<button class="my-button">hello world</button>
+				<script>
+					(() => console.log("~~~ hello world ~~~"))()
+				</script>
+			</template>
+
+		</main>
+		<script>
+			class MyButton extends HTMLElement {
+				constructor() {
+					super();
+
+					//
+					console.log(this.textContent || this.getAttribute("text"));
+					let text = this.textContent || this.getAttribute("text");
+					this.textContent = "";
+
+					//
+					const template = document.querySelector("template");
+					//this.appendChild(template.content.cloneNode(true));
+					
+					//
+					this.attachShadow({ mode: "open" });
+					this.shadowRoot.appendChild(template.content.cloneNode(true));
+
+					//
+					text && (this.shadowRoot.querySelector("button").innerText = text);
+				}
+			}
+			customElements.define("my-button", MyButton);
+
+			console.log(document.querySelectorAll("button"));
+		</script>
+		<script>
+			/**
+			 * shadowDOM
+			*/
+		</script>
+	</body>
+</html>

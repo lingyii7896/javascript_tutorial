@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        <p>30% be done</p>
+        <button id="btn01">點擊抽獎</button>  <!-- 一般作法 -->
+        
+        <br><hr>
+        <button id="btn02">點擊抽獎</button>  <!-- 透過 promise -->
+    </main>
+    <script>
+        const btn1 = document.querySelector('#btn01')
+        const btn2 = document.querySelector('#btn02')
+
+        function randomDone (m, n) {
+            return Math.ceil(Math.random() * (n-m+1)) + m -1;
+        }
+        function doAchieve () {
+            alert('do achieve ans')
+        }
+        function noAchieve () {
+            alert('no achieve ans')
+        }
+
+        // 一般作法
+        btn1.addEventListener('click', function() {
+
+            if(randomDone (0, 100) > 30 ) {
+                doAchieve()
+            } else {
+                noAchieve()
+            }
+        })
+
+        // 透過 promise
+        btn2.addEventListener('click', function() {
+
+            const p = new Promise((rsolve, reject) => {
+
+                if(randomDone (0, 100) > 30 ) {
+                    rsolve()
+                } else {
+                    reject()
+                }
+            })
+            p.then( 
+              () => {
+                doAchieve()
+            }, 
+              () => {
+                noAchieve()
+            } )
+        })
+        
+    </script>
+</body>
+</html>

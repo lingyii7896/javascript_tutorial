@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      canvas {
+        display: block;
+        margin: 50px auto;
+        outline: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <script src="./00_nums.js"></script>
+    <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d"); // context
+
+      //
+      canvas.width = 2000; //no px
+      canvas.height = 1800; //線多畫，會隱藏， OK的
+
+      //
+      (() => {
+        ctx.beginPath(); //
+
+        for (let i = 0; i < 40; i++) {
+          let pos = i * 50; // 24*50 = 1200
+
+          //y line
+          ctx.moveTo(pos, 0);
+          ctx.lineTo(pos, 1800);
+
+          ctx.fillText(pos, pos + 5, 10);
+
+          //x line
+          ctx.moveTo(0, pos);
+          ctx.lineTo(2000, pos);
+
+          ctx.fillText(pos, 5, pos + 10);
+        }
+        ctx.closePath(); //
+
+        ctx.strokeStyle = "#ddd";
+        ctx.stroke();
+      })();
+
+      //正式開始
+      //
+
+      function setNum(x, y, num) {
+        //
+        nums[num].forEach((l, li) => {
+          //[0,0,1,1,0], [0,0,1,1,1]
+
+          l.forEach((t, ti) => {
+            //0,0,1
+
+            ctx.beginPath(); //
+            t &&
+              ctx.arc(25 + ti * 50 + x, 25 + li * 50 + y, 20, 0, 2 * Math.PI);
+            ctx.closePath(); //
+            ctx.strokeStyle = "#999";
+            ctx.fillStyle = "#ccc";
+            ctx.fill();
+            ctx.stroke();
+          });
+        });
+      }
+      setNum(100, 100, 1);
+      setNum(500, 100, 4);
+      setNum(850, 100, 10);
+      setNum(1050, 100, 0);
+      setNum(1450, 100, 7);
+    </script>
+  </body>
+</html>

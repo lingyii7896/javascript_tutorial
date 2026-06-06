@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        main {
+            width: 90%;
+            margin: 30px auto;
+        }
+    </style>
+    <title>Document</title>
+</head>
+<body>
+<main>
+    <p>promise 初體驗</p>
+    <hr>
+
+    <p>30% be done</p>
+    <button id="btn01">點擊抽獎</button>  <!-- 一般作法 -->
+    
+    <br><br>
+
+    <p>30% be done</p>
+    <button id="btn02">點擊抽獎</button>  <!-- 透過 promise -->
+
+</main>
+<script>
+
+    function randomDone (m, n) {
+        return Math.ceil(Math.random() * (n-m+1)) + m -1;
+    }
+
+//-- 一般作法
+    const btn01 = document.getElementById('btn01');
+
+    btn01.addEventListener('click', () => {
+        
+        setTimeout(() => {
+            let n = randomDone(1, 100);
+            if (n < 31) {
+                alert('Done to get ~~ !')
+            } else {
+                alert('Fail to get ~~ !')
+            }
+        }, 1000)
+    })
+
+//-- 透過 promise
+    const btn02 = document.getElementById('btn02');
+
+    btn02.addEventListener('click', () => {
+
+        // new 一個 Promise 且定義成功 & 失敗
+        const p = new Promise((rsolve, reject) => {
+
+            setTimeout(() => {
+                let n = randomDone(1, 100); // n 模擬為異步任務後的結果值
+                if (n < 31) {
+                    rsolve(n)   //alert('Done to get ~~ !')   //定義成功
+                } else {
+                    reject(n)   //alert('Fail to get ~~ !')   //定義失敗
+                }
+            }, 1000)
+        })
+
+        // 撰寫成功與失敗的下一步 ==> p.then(()=>{}, ()=>{})
+        p.then((n)=>{
+            alert( n + '% Done to get ~~ !')   //成功時的回調
+            }, (n)=>{
+            alert( n + '% Fail to get ~~ !')   //失敗時的回調
+            })
+
+            //成功與失敗帶入的參數通常不為 n
+            //通常為 value (成功) 與 reason (失敗)
+
+    })
+
+//-- 筆記
+/**
+    01.
+    const p = new Promise((rsolve, reject) => {})
+
+        Promise為一構造函數。因為構造函數的緣故，因此可以實例化對象 (new 一個什麼)
+        Promise在實例化對象時需要帶一個參數，且參數必須為function 且再帶 2個值 (行參)
+
+        rsolve & reject 皆為函數 (function) 類型的參數
+        異步任務成功時調 rsolve ; 異步任務失敗時調 reject
+
+    02.
+    定義異步任務成功 & 失敗
+
+        何種情況下呼叫 rsolve() //成功
+        何種情況下呼叫 reject() //失敗
+
+    03.
+    撰寫成功與失敗後的下一步
+
+        p.then(()=>{}, ()=>{})
+
+        then 的第一個回調函數為 -> 成功時的回調
+               第二個回調函數為 -> 失敗時的回調
+*/    
+</script>
+</body>
+</html>

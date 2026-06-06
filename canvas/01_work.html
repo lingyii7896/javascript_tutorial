@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      canvas {
+        display: block;
+        margin: 50px auto;
+        outline: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d"); // context
+
+      //
+      canvas.width = 1200; //no px
+      canvas.height = 900; //線多畫，會隱藏， OK的
+
+      //
+      (() => {
+        ctx.beginPath(); //
+
+        for (let i = 0; i < 30; i++) {
+          let pos = i * 50; // 24*50 = 1200
+
+          //y line
+          ctx.moveTo(pos, 0);
+          ctx.lineTo(pos, 1500);
+
+          ctx.fillText(pos, pos + 5, 10);
+
+          //x line
+          ctx.moveTo(0, pos);
+          ctx.lineTo(1200, pos);
+
+          ctx.fillText(pos, 5, pos + 10);
+        }
+        ctx.closePath(); //
+
+        ctx.strokeStyle = "#ddd";
+        ctx.stroke();
+      })();
+
+
+      // Start
+      let storkeR = () => {
+        ctx.beginPath
+        ctx.strokeStyle = "pink"
+        ctx.strokeRect(250, 100, 700, 700)
+        ctx.closePath
+
+      }
+
+      let fillR = () => {
+        ctx.beginPath
+        ctx.fillStyle = "deepPink"
+        ctx.fillRect(350, 200, 250, 250)
+        ctx.closePath
+
+        ctx.beginPath
+        ctx.fillStyle = "deepSkyblue"
+        ctx.fillRect(600, 450, 250, 250)
+        ctx.closePath
+      }
+
+      storkeR()
+      fillR()
+
+    </script>
+  </body>
+</html>

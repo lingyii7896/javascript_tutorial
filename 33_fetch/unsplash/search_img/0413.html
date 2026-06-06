@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unsplash</title>
+    <style>
+      main {
+        padding: 10px;
+      }
+
+      .search,
+      .picArea {
+        margin-bottom: 20px;
+      }
+
+      input {
+        padding: 5px;
+      }
+
+      button {
+        padding: 5px 10px;
+        margin: 2px;
+        cursor: pointer;
+      }
+
+      .picArea {
+        display: flex;
+        list-style: none;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .picArea img {
+        height: 200px;
+        display: block;
+      }
+
+      .pageSection {
+        display: flex;
+        list-style: none;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="search" class="search">
+        <input type="text" id="searchInput" />
+        <button id="searchBtn">搜尋</button>
+      </div>
+
+      <div id="picArea" class="picArea"></div>
+
+      <ul id="pageSection" class="pageSection"></ul>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+      var picArea = document.getElementById("picArea");
+      var searchBtn = document.getElementById("searchBtn");
+      var searchInput = document.getElementById("searchInput");
+      var pageSection = document.getElementById("pageSection");
+      var keyword = "";
+
+      searchBtn.addEventListener("click", function () {
+        picArea.innerHTML = "";
+        pageSection.innerHTML = "";
+        keyword = searchInput.value;
+        axios
+          .get("https://api.unsplash.com/search/photos", {
+            params: {
+              query: keyword,
+              per_page: 30,
+              page: 1,
+            },
+
+            headers: {
+              Authorization:
+                "Client-ID JJVkTTEve9j5vNL7GUA_NUmB9X9wGEYP7fHuOz_NONc",
+            },
+          })
+          .then(function (response) {
+            var results = response.data.results;
+            var totalPages = response.data.total_pages;
+
+            renderPic(results);
+            PageButtons(totalPages);
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
+      });
+
+      function renderPic(results) {
+        for (var i = 0; i < results.length; i++) {
+          var imgUrl = results[i].urls.small;
+          picArea.insertAdjacentHTML(
+            "beforeend",
+            `<li class="each"><img src="${imgUrl}"></li>`
+          );
+        }
+      }
+
+      // function PageButtons(totalPages){
+      //     for(let i =1; i <= totalPages; i++) {
+      //       pageSection.insertAdjacentHTML(
+      //         "beforeend",
+      //         `
+      //             <li class="pageBtn">
+      //               <button id="button${i}">${i}</button>
+      //             </li>
+      //         `
+      //       );
+      //     }
+
+      //     var allBtns = document.querySelectorAll(".pageBtn button");
+      //     for (let i = 0; i < allBtns.length; i++) {
+      //         allBtns[i].addEventListener("click", function () {
+      //             var page = Number(this.innerText);
+      //             picArea.innerHTML = "";
+
+      //             axios
+      //             .get("https://api.unsplash.com/search/photos", {
+      //                 params: {
+      //                     query: keyword,
+      //                     per_page: 30,
+      //                     page: page,
+      //                 },
+      //                 headers: {
+      //                     Authorization:
+      //                         "Client-ID JJVkTTEve9j5vNL7GUA_NUmB9X9wGEYP7fHuOz_NONc",
+      //                 },
+      //             })
+      //             .then(function (response) {
+      //                 var results = response.data.results;
+      //                 renderPic(results);
+      //             });
+      //         });
+      //     }
+      // }
+    </script>
+  </body>
+</html>

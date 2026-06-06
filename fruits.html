@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p {
+            padding: 10px 30px;
+        }
+        button {
+            padding: 10px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+        }
+        li {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            width: 300px;
+            cursor: pointer;
+
+            &:hover {
+                background-color: #eee;
+            }
+        }
+    </style>
+</head>
+<body>
+    <p>
+        <input type="text">
+        <button>add</button>
+    </p>
+    <ul>
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Orange</li>
+        <li>Papaya</li>
+    </ul>
+
+    <script>
+        const fruits = document.querySelectorAll("li")
+        const btn = document.querySelector("button")
+        const input = document.querySelector("input")
+        
+        fruits.forEach(item => {
+            item.addEventListener(
+                "click", function(e) {
+                    //alert(this.innerText)
+                    alert(e.target.innerText)
+                }
+            )
+        })
+
+        btn.addEventListener("click", function() {
+            document.querySelector("ul").insertAdjacentHTML("beforeend", `
+            <li>${input.value}</li>
+            `)
+        })
+    </script>
+</body>
+</html>

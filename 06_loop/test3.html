@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //demo
+        // for (let i = 1; i <= 5; i++) {
+            
+        //     //
+        //     console.log(`This is ${i} times`)
+        //     console.log('Hello World')
+        // }
+
+        // console.log('outer loop')
+
+        //practice 
+        //我有一個重複值的陣列
+        //我想要取得陣列裡的每一個值，不重複
+
+        // * 陣列裡的值是浮動的，因此寫出來的程式，須符合所有情況
+
+        let myArray = [
+            "apple",
+            "banana",
+            "orange",
+            "papaya",
+            "banana",
+            "banana",
+            "mango",
+            "apple",
+            "lemon",
+            "papaya"
+        ]
+        console.log(myArray.length)
+        
+
+        for( let i = 0; i < 10; i++) {
+        //  console.log(myArray[i])
+         let newArray = myArray
+        //  console.log(newArray)
+         console.log(newArray[i])
+
+        }
+
+        /** 會用到的東西
+         * includes()
+         * push()
+         * 
+         * length
+        */
+
+        
+    </script>
+</body>
+</html>

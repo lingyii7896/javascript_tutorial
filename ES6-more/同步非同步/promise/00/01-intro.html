@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        resource: 02 promise 介紹
+
+        一、
+        JS 異步編成有哪些呢
+        主要例子 (全部不只這些)
+
+            1. fs 文件操作、數據庫操作
+            2. AJAX
+            3. 定時器
+
+        二、
+        沒有 promise前，如何編寫 -> 透過迴調函數 (呼叫function)
+        見下例
+
+    </main>
+
+    <script>
+    /**
+    1. fs 文件操作
+        i.e.
+        require('fs').readFile('./index.html', (err, data) => {} )    
+                                               [ 迴調函數 ]
+    2. AJAX
+        $.get('/server', (data) =>{} )
+                          [ 迴調函數 ]
+
+    3. 定時器
+        setTimeout( () => {}, 3000)
+                    [ 迴調函數 ]
+
+
+    */
+    </script>
+</body>
+</html>

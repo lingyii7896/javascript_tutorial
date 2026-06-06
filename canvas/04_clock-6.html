@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      canvas {
+        display: block;
+        margin: 50px auto;
+        outline: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <script src="./00_nums.js"></script>
+    <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d"); // context
+
+      //
+      canvas.width = 2400; //no px
+      canvas.height = 1800; //線多畫，會隱藏， OK的
+
+      function setGrid() {
+        ctx.beginPath(); //
+
+        for (let i = 0; i < 60; i++) {
+          let pos = i * 40; // 24*50 = 1200
+
+          //y line
+          ctx.moveTo(pos, 0);
+          ctx.lineTo(pos, 1800);
+
+          ctx.fillText(pos, pos + 5, 10);
+
+          //x line
+          ctx.moveTo(0, pos);
+          ctx.lineTo(2400, pos);
+
+          ctx.fillText(pos, 5, pos + 10);
+        }
+        ctx.closePath(); //
+
+        ctx.strokeStyle = "#ddd";
+        ctx.stroke();
+      }
+      setGrid()
+
+      //
+      //
+      //正式開始
+      //
+      function getRandomInt(max, min=0) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      let hh = new Date().getHours().toString().padStart(2, '0')
+      let mm = new Date().getMinutes().toString().padStart(2, '0')
+      let ss = new Date().getSeconds().toString().padStart(2, '0')
+      let hhN = hh
+      let mmN = mm
+      let ssN = ss
+
+      let balls = []
+      let colors = ['deepSkyblue', 'dodgerBlue' ,'#C71585', 'deepPink', '#FF69B4']
+
+      function setNum(x, y, num, isBalls = false) {
+        //
+        nums[num].forEach((l, l_i) => {  //list list_index
+          //[0,0,1,1,0], [0,0,1,1,1]
+
+          l.forEach((t, t_i) => {  //it it_index
+            //0,0,1
+
+            ctx.beginPath();
+            t &&
+              ctx.arc(x + 20 + t_i * 40, y + 20 + l_i * 40, 16, 0, 2 * Math.PI);
+            
+            ctx.closePath();
+            ctx.strokeStyle = "#999";
+            ctx.fillStyle = "#777";
+            ctx.fill();
+            ctx.stroke();
+
+            if (t && isBalls) {
+              balls = [...balls, {
+                x: x + 20 + t_i * 40, 
+                y: y + 20 + l_i * 40, 
+                ox: 0, 
+                oy: 0,  
+                r: 16,  //r = 半徑
+                g: 2,   //g = 重力
+                vx: getRandomInt(2, -6) * 2,  //-4 
+                vy: getRandomInt(-4, -18),  //-4, 
+                color: colors[getRandomInt(colors.length)]
+              }]
+            }
+          });
+        });
+      }
+
+      function update(ball) {  //球的運動公式
+        ball.ox = ball.x
+        ball.oy = ball.y
+
+        ball.x += ball.vx
+        ball.y += ball.vy
+        ball.vy += ball.g
+
+        if(ball.y >= 1800 - ball.r ) {  //ball.y - ball.r = 1800 //碰底了
+          ball.vy = - Math.floor(ball.vy * 4 /5)
+        }
+      }
+
+      function render(ball) {
+        //ctx.clearRect( ball.ox-20 , ball.oy-20, 40, 40)
+
+        ctx.fillStyle = ball.color
+        ctx.beginPath()
+        ctx.arc( ball.x, ball.y, ball.r, 0, 2*Math.PI)
+        ctx.closePath()
+
+        ctx.fill()
+      }
+
+      //
+      //
+      function setTime() {
+        setInterval(() => {
+          hh = new Date().getHours().toString().padStart(2, '0')
+          mm = new Date().getMinutes().toString().padStart(2, '0')
+          ss = new Date().getSeconds().toString().padStart(2, '0')
+
+          ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)  //清空是第一步，且清空不再迴圈內做
+          setGrid()
+
+          balls.forEach(item => {
+            render(item)
+            update(item)
+          })
+
+          //h
+          setNum(80, 80, hh.split('')[0] * 1, hh.split('')[0] !== hhN.split('')[0]);
+          setNum(400, 80, hh.split('')[1] * 1,  hh.split('')[1] !==  hhN.split('')[1]);
+          setNum(680, 80, 10);
+
+          //m
+          setNum(840, 80, mm.split('')[0] * 1, mm.split('')[0] !== mmN.split('')[0]);
+          setNum(1160, 80, mm.split('')[1] * 1, mm.split('')[1] !== mmN.split('')[1]);
+          setNum(1440, 80, 10);
+
+          //s
+          setNum(1600, 80, ss.split('')[0] * 1, ss.split('')[0] !== ssN.split('')[0]);
+          setNum(1920, 80, ss.split('')[1] * 1, ss.split('')[1] !== ssN.split('')[1]);
+
+          hhN = hh
+          mmN = mm
+          ssN = ss
+
+          balls = balls.filter((el, i) => el.x * 1 < 2300 && el.x * 1 > 80)
+          //balls = balls.filter((el, i) => !(i < 400 && el.y * 1 <= 20))
+          console.log('balls number', balls.length)
+
+        }, 50)
+
+        setInterval(() => {
+          if(balls.length > 300) balls = balls.filter((el, i) => i > (balls.length - 600))
+        }, 10000)
+      }
+      setTime()
+
+      
+    </script>
+  </body>
+</html>

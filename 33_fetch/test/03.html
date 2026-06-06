@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #group {
+        width: 80%;
+        padding: 10px;
+        padding-left: 40px;
+        border: 1px solid #ccc;
+      }
+      #group li {
+        padding: 10px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Fetch data</p>
+      <button id="btn">click me</button>
+      <ul id="group">
+        <!-- <li></li> -->
+      </ul>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+      const btn = document.getElementById("btn");
+
+      btn.addEventListener("click", function () {
+        axios.get("https://health.udn.com/api/foodlist").then((res) => {
+          console.log("res: ", res);
+          var data = res.data;
+
+          //
+          for (let i = 0; i < data.length; i++) {
+            group.insertAdjacentHTML(
+              "beforeend",
+              `
+          <li>
+            <p>卡路里： ${data[i].calorie}</p>
+            <p>${data[i].class} - ${data[i].item}</p>
+          </li>`
+            );
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

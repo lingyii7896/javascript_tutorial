@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            color: #ddd;
+        }
+        body {
+            background-color: #333;
+        }
+        main {
+            width: 90%;
+            max-width: 1280px;
+            margin: 50px auto;
+        }
+        ul {
+            width: 80%;
+            margin: 50px auto;
+
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-content: flex-start;
+        }
+        li {
+            width: 50%;
+            aspect-ratio: 1/1;
+            outline: 1px dashed #ddd;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        li > div {
+            width: 90%;
+            aspect-ratio: 1/1;
+            border-radius: 5px;
+            background-color: dodgerblue;
+            color: #ddd;
+            font-size: 30px;
+
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div>
+            <h1>介紹</h1>
+            <a href="https://ossian.tw/%E6%9C%80%E7%B0%A1%E5%96%AE%E7%9A%84-scroll-%E9%A0%81%E9%9D%A2%E5%8B%95%E7%95%AB%EF%BC%9Aaos-animate-on-scroll-library/">連結一</a>
+        </div>
+        <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li>
+                <div></div>
+            </li>
+            <li>
+                <div></div>
+            </li>
+            <li>
+                <div></div>
+            </li>
+            <li>
+                <div></div>
+            </li>
+            <li>
+                <div data-aos="fade-right"></div>
+            </li>
+            <li>
+                <div data-aos="fade-right"></div>
+            </li>
+            <li>
+                <div data-aos="fade-right"></div>
+            </li>
+            <li>
+                <div data-aos="fade-right"></div>
+            </li>
+            <li>
+                <div></div>
+            </li>
+            <li>
+                <div></div>
+            </li>
+        </ul>
+    </main>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+</body>
+</html>

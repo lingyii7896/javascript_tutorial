@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .list-item {
+        width: 500px;
+        padding: 5px;
+        margin-bottom: 12px;
+        background-color: #eee;
+        border-radius: 3px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #ddd;
+        }
+        &:active {
+          background-color: #ccc;
+        }
+      }
+      .list-item:last-child {
+        outline: 1px solid #666;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <input type="text" id="myInput" />
+        <button id="add">add</button>
+      </p>
+      <ul class="list-group">
+        <!-- <li class="list-item">this is a testing</li> -->
+      </ul>
+    </main>
+    <script>
+      var myInput = document.getElementById("myInput");
+      var addBtn = document.getElementById("add");
+      var listGroup = document.querySelector(".list-group");
+      var listItems = document.querySelectorAll(".list-item");
+
+      addBtn.addEventListener("click", function () {
+        //
+        if (!myInput.value) {
+          alert("請輸入資料");
+          return;
+        }
+
+        //
+        listGroup.insertAdjacentHTML(
+          "beforeend",
+          `
+          <li class="list-item">${myInput.value}</li>
+        `
+        );
+
+        //
+        myInput.value = "";
+
+        //為新出現的 li 添加點擊事件
+        var newListItem = document.querySelector(".list-item:last-child");
+        newListItem.addEventListener("click", function () {
+          alert(`${newListItem.innerText}`);
+        });
+      });
+
+      //
+      // for (let i = 0; i < listItems.length; i++) {
+      //   listItems[i].addEventListener("click", function () {
+      //     alert(`${this.innerText}`);
+      //   });
+      // }
+    </script>
+  </body>
+</html>

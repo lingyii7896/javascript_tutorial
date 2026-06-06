@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="
+https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
+"
+      rel="stylesheet"
+    />
+    <style>
+      .custom-splide {
+        width: 600px;
+        height: 400px;
+        margin: 80px auto;
+        background-color: #ddd;
+        outline: 1px solid orange;
+      }
+      .custom-slide {
+        width: 600px;
+        height: 400px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        &:nth-child(4n + 1) {
+          background-color: gold;
+        }
+        &:nth-child(4n + 2) {
+          background-color: rgb(17, 157, 17);
+        }
+        &:nth-child(4n + 3) {
+          background-color: deeppink;
+        }
+        &:nth-child(4n) {
+          background-color: dodgerblue;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- <div class="box">01</div>
+      <div class="box">02</div>
+      <div class="box">03</div>
+      <div class="box">04</div>
+      <div class="box">05</div>
+      <div class="box">06</div>
+      <div class="box">07</div>
+      <div class="box">08</div>
+      <div class="box">09</div>
+      <div class="box">10</div>
+      <div class="box">11</div>
+      <div class="box">12</div>
+      <div class="box">13</div>
+      <div class="box">14</div>
+      <div class="box">15</div>
+      <div class="box">16</div>
+      <div class="box">17</div>
+      <div class="box">18</div>
+      <div class="box">19</div>
+      <div class="box">20</div> -->
+
+      <section class="splide custom-splide">
+        <div class="splide__track">
+          <ul class="splide__list">
+            <li class="splide__slide custom-slide">Slide 01</li>
+            <li class="splide__slide custom-slide">Slide 02</li>
+            <li class="splide__slide custom-slide">Slide 03</li>
+            <li class="splide__slide custom-slide">Slide 04</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <script src="
+https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js
+"></script>
+    <script>
+      new Splide(".splide", {
+        type: "loop",
+        autoplay: true,
+        //interval: 300,
+      }).mount();
+    </script>
+  </body>
+</html>

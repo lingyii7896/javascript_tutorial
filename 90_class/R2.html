@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 引入React 16.8核心庫 -->
+    <script src="https://unpkg.com/react@16.8.6/umd/react.development.js"></script>
+    <!-- 引入React DOM 16.8庫 -->
+    <script src="https://unpkg.com/react-dom@16.8.6/umd/react-dom.development.js"></script>
+    <!-- 引入Babel編譯器，把JSX語法轉為JS語法 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.26.0/babel.min.js"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      //
+      class MyComponet extends React.Component {
+        //
+        render() {
+          console.log("this in render", this)
+          return <h1>hello world</h1>;
+        }
+        // render 怎用? 是寫在類理，供 new 實例使用
+        // 但是 實例呢?
+      }
+
+      ReactDOM.render(<MyComponet />, document.getElementById("root"));
+    
+      /**
+       * new MyComponet() 是 React 做的事情
+       * 
+       * this in render MyComponet {}
+       * MyComponet {
+       *   props: {},
+       *   state: null,
+       *   context: {},
+       *   refs: {}
+       * }
+       * 
+       * this 是誰? 是 MyComponet 的實例對象
+       * 又稱為 MyComponet 的組件實例對象
+      */
+    </script>
+  </body>
+</html>

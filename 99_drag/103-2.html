@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .Box {
+        width: 150px;
+        height: 150px;
+        background-color: dodgerblue;
+        border-radius: 10px;
+        margin: 10px;
+      }
+      .Circle {
+        width: 150px;
+        height: 150px;
+        background-color: deeppink;
+        border-radius: 50%;
+        margin: 10px;
+      }
+      .Triangle {
+        width: 150px;
+        height: 130px; /* 正三角形的高：邊長 * sqrt(3) / 2 */
+        background: linear-gradient(
+              -60deg,
+              yellowgreen 50%,
+              rgba(0, 0, 0, 0) 50%
+            )
+            top left,
+          linear-gradient(60deg, yellowgreen 50%, rgba(0, 0, 0, 0) 50%) top
+            right;
+        background-size: 50% 100%;
+        background-repeat: no-repeat;
+        margin: 10px;
+      }
+      .container {
+        width: 250px;
+        height: 250px;
+        border: 5px dotted blue;
+        margin: 10px;
+      }
+      /* .container:hover {
+        background-color: lightblue;
+      } */
+      main {
+        min-height: 100vh;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-content: center;
+      }
+      .container--hovering {
+        background-color: lightblue;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <div class="shape Box" id="box" draggable="true"></div>
+      </div>
+      <div class="container">
+        <div class="shape Circle" id="circle" draggable="true"></div>
+      </div>
+      <div class="container">
+        <div class="shape Triangle" id="triangle" draggable="true"></div>
+      </div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+    </main>
+
+    <script>
+      // let box = document.getElementById("box");
+      // let circle = document.getElementById("circle");
+      // let triangle = document.getElementById("triangle");
+      let shapes = document.querySelectorAll(".shape");
+
+      let x = null;
+
+      for (let i = 0; i < shapes.length; i++) {
+        shapes[i].addEventListener("dragstart", function () {
+          x = shapes[i];
+        });
+        circle.addEventListener("dragend", function () {
+          console.log("dragend, clear x");
+          x = null;
+        });
+      }
+
+      // circle.addEventListener("dragstart", function () {
+      //   console.log("dragstart, x -> circle");
+      //   x = circle;
+      // });
+      // box.addEventListener("dragstart", function () {
+      //   console.log("dragstart, x -> box");
+      //   x = box;
+      // });
+      // triangle.addEventListener("dragstart", function () {
+      //   console.log("dragstart, x -> triangle");
+      //   x = triangle;
+      // });
+      // circle.addEventListener("dragend", function () {
+      //   console.log("dragend, clear x");
+      //   x = null;
+      // });
+      // box.addEventListener("dragend", function () {
+      //   console.log("dragend, clear x");
+      //   x = null;
+      // });
+      // triangle.addEventListener("dragend", function () {
+      //   console.log("dragend, clear x");
+      //   x = null;
+      // });
+
+      let containers = document.querySelectorAll(".container");
+      for (let i = 0; i < containers.length; i++) {
+        containers[i].addEventListener("dragenter", function () {
+          containers[i].classList.add("container--hovering");
+        });
+        containers[i].addEventListener("dragover", function (e) {
+          let originShape = containers[i].querySelector(".shape");
+          if (originShape === null) {
+            e.preventDefault();
+          }
+        });
+        containers[i].addEventListener("dragleave", function () {
+          containers[i].classList.remove("container--hovering");
+        });
+        containers[i].addEventListener("drop", function (e) {
+          e.preventDefault();
+          containers[i].classList.remove("container--hovering");
+          containers[i].appendChild(x);
+        });
+      }
+    </script>
+  </body>
+</html>

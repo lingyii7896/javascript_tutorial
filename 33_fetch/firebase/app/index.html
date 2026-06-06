@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./reset.css" />
+    <link rel="stylesheet" href="./index.css" />
+    <title>todos</title>
+  </head>
+  <body>
+    <header class="todo-header">
+      <div class="todo-header__field" data-field="title">
+        <p class="todo-header__label">title</p>
+        <input
+          type="text"
+          class="todo-header__input"
+          data-role="input-title"
+          placeholder="todo title"
+        />
+      </div>
+      <div class="todo-header__field" data-field="detail">
+        <p class="todo-header__label">detail</p>
+        <textarea
+          class="todo-header__textarea"
+          data-role="input-detail"
+          placeholder="todo detail"
+        ></textarea>
+      </div>
+      <div class="todo-header__actions">
+        <button class="todo-header__add-btn" data-action="add-task"></button>
+      </div>
+    </header>
+
+    <main class="todo-main">
+      <section class="todo-section todo-section--pending">
+        <p class="todo-section__title">未完成</p>
+        <ul class="todo-list" data-status="pending">
+          <!-- <li class="todo-item" data-task-id="123">
+            <nav class="todo-item__actions">
+              <button
+                class="todo-item__btn"
+                data-action="toggle-expand"
+              ></button>
+              <button class="todo-item__btn" data-action="edit-task"></button>
+              <button class="todo-item__btn" data-action="delete-task"></button>
+              <button
+                class="todo-item__btn"
+                data-action="mark-complete"
+              ></button>
+            </nav>
+            <div class="todo-item__content">
+              <p class="todo-item__title">我的標題</p>
+              <article class="todo-item__detail">
+                我的細節與內容 <br />
+                細節與內容 <br />
+              </article>
+            </div>
+          </li> -->
+        </ul>
+      </section>
+
+      <section class="todo-section todo-section--completed">
+        <p class="todo-section__title">已完成</p>
+        <ul class="todo-list" data-status="completed">
+          <!-- <li class="todo-item" data-task-id="124">
+            <nav class="todo-item__actions">
+              <button
+                class="todo-item__btn"
+                data-action="toggle-expand"
+              ></button>
+              <button class="todo-item__btn" data-action="edit-task"></button>
+              <button class="todo-item__btn" data-action="delete-task"></button>
+              <button
+                class="todo-item__btn"
+                data-action="mark-incomplete"
+              ></button>
+            </nav>
+            <div class="todo-item__content">
+              <p class="todo-item__title">我的標題</p>
+              <article class="todo-item__detail">
+                我的細節與內容 <br />
+                細節與內容 <br />
+              </article>
+            </div>
+          </li> -->
+        </ul>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./index.js"></script>
+  </body>
+</html>

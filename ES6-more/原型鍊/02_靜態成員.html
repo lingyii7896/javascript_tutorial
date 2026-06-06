@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<main>
+
+    靜態成員觀念: 父層 class 與子層不連通的屬性 & 方法
+
+    ES6靜態成員寫法
+</main>
+<script>
+//ES5
+//初始化 class
+    function Phone (brand) {
+
+        //定義建構子
+        this.brand = brand;
+    }
+
+//添加新的屬性
+    Phone.minPrice = 6000;                              // ->只有父層 class能用，與子不通 -> 稱為:靜態成員
+    Phone.basicUse = () => {console.log('可以打電話')}  // ->只有父層 class能用，與子不通 -> 稱為:靜態成員
+
+    Phone.prototype.minWidth = 300;
+
+
+//實例化對象
+    let iPhone13 = new Phone('Apple');
+
+    //test
+    console.log(Phone.minPrice);            //6000
+    console.log(iPhone13.minPrice);         //undefined
+    Phone.basicUse();                       //console '可以打電話'
+  //iPhone13.basicUse();                    //basicUse is not a function
+
+    console.log(Phone.minWidth);            //undefined
+    console.log(Phone.prototype.minWidth);  //300
+    console.log(iPhone13.minWidth);         //300
+
+
+//ES5
+//初始化 class
+    class Car {
+
+        //定義建構子，固定語法
+        constructor (brand) {
+            this.brand = brand;
+        }
+
+        //添加靜態屬性
+        static minPrice = 600000;
+        static basicUse () {
+            console.log('內建行車紀錄');
+        }
+    }
+
+    let c_class = new Car('Benz');
+    console.log(Car.minPrice)       //600000
+    console.log(c_class.minPrice)   //undefined
+    Car.basicUse()                  //console '內建行車紀錄'
+  //c_class.basicUse()              //basicUse is not a function
+
+</script>
+</body>
+</html>

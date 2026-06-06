@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>隨機打亂陣列</main>
+    <script>
+      var xArr = [111, 222, 333, 444, 555, 666, 777, 888, 999];
+
+      function getRandomArr(arr) {
+        const newArr = [...arr];
+
+        newArr.forEach((el, index) => {
+          //
+          let randomIndex = Math.floor(Math.random() * newArr.length);
+
+          //
+          [newArr[index], newArr[randomIndex]] = [
+            newArr[randomIndex],
+            newArr[index],
+          ];
+
+          //
+          console.log(newArr);
+        });
+
+        return newArr;
+      }
+
+      const x = getRandomArr(xArr);
+      console.log("x: ", x);
+    </script>
+  </body>
+</html>

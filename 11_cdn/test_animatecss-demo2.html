@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animate.css Example</title>
+    <!-- 加载 Animate.css -->
+    <!-- <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    /> -->
+    <link rel="stylesheet" href="./x.css" />
+    <style>
+      .animated-box {
+        width: 100px;
+        height: 100px;
+        background-color: #4caf50;
+        margin: 20px;
+      }
+      .demo {
+        width: fit-content;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        margin: 20px 20px 40px;
+      }
+      .animated-demo-x {
+        animation: swing; /* referring directly to the animation's @keyframe declaration */
+        animation-duration: 5s; /* don't forget to set a duration! */
+
+        animation-iteration-count: infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Demo</h1>
+    <div class="animated-box animate__animated animate__bounce">
+      Bounce Animation
+    </div>
+    <div class="animated-box animate__animated animate__backInRight">
+      Flash Animation
+    </div>
+    <div class="animated-box animate__animated animate__rubberBand">
+      Rubber Band Animation
+    </div>
+
+    <hr />
+    <h1>Usage</h1>
+    <div class="demo animate__animated animate__swing">
+      Rubber Band Animation
+    </div>
+    <div class="demo animated-demo-x">Rubber Band Animation</div>
+  </body>
+</html>

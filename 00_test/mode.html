@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="mode">Light Mode</button>
+    <script>
+        document.getElementById('mode').onclick = function(){
+            this.innerText = this.innerText === 'Light Mode' ? 'Dark Mode' : 'Light Mode'
+        }
+    </script>
+</body>
+</html>

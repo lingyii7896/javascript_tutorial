@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main></main>
+    <script>
+      var data = null;
+
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", "./myData.json", false);
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          data = JSON.parse(xhr.responseText);
+        } else {
+          console.error("error: \n", xhr.statusText);
+        }
+      };
+      xhr.onerror = function (err) {
+        console.error("Network Error: ", err);
+      };
+      xhr.send();
+
+      console.log("data: ", data);
+    </script>
+  </body>
+</html>

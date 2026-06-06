@@ -1,0 +1,6 @@
+{
+  "name": "Alex",
+  "age": 40,
+  "isBoy": true,
+  "hobbies": ["吃飯", "洗澡", "睡覺"]
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    作用域
+    <script>
+			//只要 {} 出現，即作用域
+
+			var A = 1000
+
+			//判斷式
+			if (1 === 1) {
+				var B = 999
+				console.log('B', B)
+			}
+
+			//函式
+			function funcX() {
+				var C = 666
+				console.log('C', C)
+			}
+			funcX()
+
+			//迴圈
+			for (var i = 0; i < 3; i++) {
+				console.log('開始跑回圈')
+				var D = 12345;
+				console.log('D', D)
+      }
+			
+			
+			//在全域  --> 確認 '變數是否活者'
+			console.log('B', B)
+			console.log('D', D)
+			//console.log('C', C)
+
+      
+
+		</script>
+  </body>
+</html>

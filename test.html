@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+            --color-Pink: lightpink;
+        }
+        body {
+            padding: 10px;
+        }
+        a {
+            text-decoration: none;
+            margin: 0 10px;
+            color: var(--color-Pink);
+        }
+        .nav_home {
+            color: deepskyblue;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <nav>
+            <a href="#" class="nav_item nav_home">home</a>
+            <a href="#" class="nav_item nav_about">about</a>
+            <a href="#" class="nav_item nav_products">products</a>
+            <a href="#" class="nav_item nav_qa">Q&A</a>
+        </nav>
+        <hr>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+            Veniam provident reprehenderit sit, reiciendis perspiciatis 
+            eos nemo commodi odit, voluptas minima dolorem officiis 
+            voluptatibus esse quo quam corporis inventore! Explicabo, fugit.
+        </p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+            Veniam provident reprehenderit sit, reiciendis perspiciatis 
+            eos nemo commodi odit, voluptas minima dolorem officiis 
+            voluptatibus esse quo quam corporis inventore! Explicabo, fugit.
+        </p>
+    </main>
+
+    <script>
+    //varible
+        console.log('---- js 變數 ----')
+        //基本
+        console.log(99)
+        console.log('字串')
+        console.log(false)
+        console.log(null)
+        console.log(undefined)
+
+        //複合
+        console.log(['a', 'b', 'c', 1, 2, 3, {}, [], null])
+        console.log({
+            a: 1,
+            b: 2,
+            c: 3
+        })
+        console.log(function(){})
+
+
+    //varible 宣告
+    var x = 10
+    console.log('x 為:', x)
+    
+    var navHome = document.querySelector('.nav_home')
+
+    navHome.addEventListener('click', function() {
+
+        console.log('你點擊了我', navHome)
+        console.log('你點擊了' + navHome.innerText)
+    })
+
+    var navItems = document.querySelectorAll('.nav_item')
+    
+    navItems.forEach(item => {
+
+        item.addEventListener('click', function() {
+            // console.log('你點擊了 nav item')
+
+            alert('你點擊了 ' + item.innerText)
+        })
+    })
+    </script>
+</body>
+</html>

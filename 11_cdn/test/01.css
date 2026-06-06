@@ -1,0 +1,90 @@
+* {
+  text-decoration: none;
+}
+
+.sensor {
+  outline: 1px solid orange;
+  position: absolute;
+  top: 102vh;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+header {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* background-color: rgba(0, 0, 0, 0.25); */
+  padding: 40px 30px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+
+  transition: all 0.5s linear;
+}
+.sensor.aos-animate + header {
+  padding: 20px 30px;
+  height: 60px;
+}
+
+header + main {
+  margin-top: 100px;
+}
+
+header > h1 {
+  order: 1;
+}
+header > .jpen {
+  order: 3;
+}
+header > .global {
+  order: 2;
+}
+
+.global ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 45px;
+}
+
+/* -- */
+.major {
+  height: calc(100vh - 100px);
+  background-color: #abb8c3;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.major > div {
+  flex-shrink: 0;
+  width: 650px;
+}
+.major img {
+  display: block;
+  width: 100%;
+}
+.major .title {
+  text-align: center;
+  margin-top: 30px;
+  padding: 30px;
+}
+
+.major-splide {
+  aspect-ratio: 1330/572;
+}
+.major-splide picture {
+  display: block;
+  aspect-ratio: 1330/572;
+}
+.major-splide picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

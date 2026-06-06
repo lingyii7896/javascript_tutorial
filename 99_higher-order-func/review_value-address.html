@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main></main>
+    <script>
+      var a = [1, 2, 3];
+      var b = [1, 2, 3];
+      console.log(a === b);
+
+      var x = 10;
+      var y = x;
+      y++;
+      console.log(x === y);
+
+      var h = [1, 2, 3];
+      var k = h;
+      console.log(h === k);
+
+      b = h;
+      console.log(b === k);
+
+      /**
+       * 1. 瀏覽器內存
+       * 2. 瀏覽器程式引擎：v8
+       * 3. 內存洩漏 memory leak
+       * 4. 瀏覽器垃圾回收機制
+       * 5. js 事件輪循 event loop
+       * 6. 傳值傳址 (by value, by reference)
+       * 7. 淺拷貝、深拷貝
+       * 8. 高階函式 higher order function
+       */
+    </script>
+  </body>
+</html>

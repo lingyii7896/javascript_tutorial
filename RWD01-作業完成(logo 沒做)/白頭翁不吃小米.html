@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- saved from url=(0023)http://127.0.0.1:5500/# -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>白頭翁不吃小米</title>
+    <link rel="stylesheet" href="./白頭翁不吃小米_files/reset.css">
+    <link rel="stylesheet" href="./白頭翁不吃小米_files/style.css">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="burger">
+                <div class="burgerBtn"></div>
+            </div>
+            <nav>
+                <div></div>
+                <h1>白頭翁不吃小米</h1>
+                <!-- <a href="#" class="logo">CSS logo</a> -->
+                <ul class="nav-list">
+                    <li><a href="http://127.0.0.1:5500/#">白頭翁的特性</a></li>
+                    <li><a href="http://127.0.0.1:5500/#">白頭翁的故事</a></li>
+                    <li><a href="http://127.0.0.1:5500/#">白頭翁的美照</a></li>
+                    <li><a href="http://127.0.0.1:5500/#">白頭翁的危機</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <div class="banner">
+                <!-- <img src="https://www.srsdo.cuhk.edu.hk/images/New-Birds/light-vented-bulbul-3.jpg" alt="test"> -->
+                <h2>白頭翁 (Chinese bulbul)</h2>
+                <p>又名白頭鵯。以果實、昆蟲為主食，無法消化小米、穀類。平均壽命約 8~10 年。</p>
+                
+            </div>
+            <section>
+                <article class="introduce">
+                    <h3>外觀</h3>
+                    <p>白頭鵯體長約17到22公分，額至頭頂純黑色而富有光澤，兩眼上方至後枕白色，形成一白色枕環。耳羽後部有一白斑，此白環與白斑在黑色的頭部均極為醒目，老鳥的枕羽(後頭部)更潔白，所以又叫「白頭翁」。</p>
+                </article>
+                <article class="introduce">
+                    <h3>棲地</h3>
+                    <p>白頭翁和麻雀、綠繡眼合稱「城市三寶」，常成群出現在平原區灌木叢、丘陵樹林地帶，以及校園、公園、庭院、行道中的各種高高的電線與樹上。</p>
+                </article>
+                <article class="introduce">
+                    <h3>食性</h3>
+                    <p>以果樹的漿果和種子為主食，並時常飛入果園偷吃果實，還會吃嫩葉嫩芽，尤其是胡蝶蘭的嫩葉嫩芽葉，偶爾啄食昆蟲。</p>
+                </article>
+            </section>
+        </main>
+    </div>  
+    <script>
+        let burger = document.getElementsByClassName('burger')[0];
+        let burgerBtn = document.getElementsByClassName('burgerBtn')[0];
+        let listController = document.querySelector('.nav-list')
+        let controller = false;
+
+        burger.addEventListener('click', function(el) {   
+            console.log(`點擊burger`);
+
+            if (controller === false) {
+                listController.classList.add("burger-list");
+                burgerBtn.classList.add("burger-click");
+                controller = true;
+                console.log(`1，controller = ${controller}，顯示表單`);
+            }else if (controller === true) {
+                controller = false;
+                listController.classList.remove("burger-list")
+                burgerBtn.classList.remove("burger-click");
+                console.log(`2，${controller}，burger 移除表單`);
+            }
+
+        })
+        
+
+        // // 運用刪去法，那些時候、那些元素，被點擊時不去刪除 list
+        // document.addEventListener('click', function(e) {
+        //     console.log('點到了節點名稱', e.target.nodeName); 
+        //     // 條件1：避免表單未顯示，執行後續程式碼
+        //     if (!controller) {
+        //         console.log(`表單未顯示，點到了：${e.target.nodeName}` );
+        //         // console.log(controller, e, e.target);
+        //         return false;
+        //     }
+            
+        //     // 條件2：避免點到漢堡條後執行後續程式碼，移除表單
+        //     // 將漢堡條本身也排除點擊時，移除表單
+        //     if (e.target.className === 'burger' || e.target.className.includes('burgerBtn')) {
+        //         console.log('點到 burger 了', e.target);    
+        //         return false;
+        //     }
+
+        //     // 條件3：避免點擊到表單區域執行後續程式碼，移除表單
+        //     if (e.target.className.includes('nav-list')) {
+        //         console.log('點到 list 了');  
+        //         return false;
+        //     }
+
+        //     // 原本設定要讓指點到 a 才會移除表單
+        //     // 避免整個 li，但發現似乎會繼承？
+        //     // 結果是 nodeName 是要大寫 'LI'、'DIV' 來表達
+        //     // 條件4：避免點擊到表單區域時，移除表單
+        //     if (e.target.nodeName === 'LI')  {                
+        //         console.log('點到 li 了');  
+        //         return false;
+        //     }
+
+        //     listController.classList.remove("burger-list")
+        //     burgerBtn.classList.remove("burger-click");
+        //     controller = false;
+        //     console.log(`3，${controller} 視窗點擊，移除表單`, e);
+
+        // })
+
+       
+
+
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>

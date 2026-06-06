@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <h1>隨機文字生成測試</h1>
+      <p class="text"></p>
+      <p class="text"></p>
+      <p class="text"></p>
+    </main>
+    <script>
+      //
+      function generateRandomChineseText(minLength, maxLength) {
+        const length =
+          Math.floor(Math.random() * (maxLength - minLength + 1)) + minLength;
+        let result = "";
+        for (let i = 0; i < length; i++) {
+          const unicode =
+            Math.floor(Math.random() * (0x9fff - 0x4e00 + 1)) + 0x4e00;
+          result += String.fromCharCode(unicode);
+        }
+        return result;
+      }
+
+      const texts = document.querySelectorAll(".text")
+
+      for (let i = 0; i < texts.length; i++) {
+        texts[i].innerText = generateRandomChineseText(5, 30)
+      }
+
+      // 使用示例
+      //console.log(generateRandomChineseText(5, 15)); // 生成長度在5到15之間的隨機中文文字
+    </script>
+  </body>
+</html>

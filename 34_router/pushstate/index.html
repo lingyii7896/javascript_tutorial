@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <p><button id="pushBtn">push</button></p>
+      <p><button id="replaceBtn">replace</button></p>
+    </main>
+    <script>
+      const pushBtn = document.getElementById("pushBtn");
+      const replaceBtn = document.getElementById("replaceBtn");
+
+      pushBtn.addEventListener("click", function () {
+        history.pushState({}, "", "/new-path?key=value");
+      });
+
+      replaceBtn.addEventListener("click", function () {
+        history.replaceState({}, "", "/another-path?foo=bar");
+      });
+    </script>
+  </body>
+</html>

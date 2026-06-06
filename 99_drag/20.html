@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+			* {
+				padding: 0;
+				margin: 0;
+			}
+      #sortableList {
+				outline: 1px solid #ccc;
+        width: 200px;
+        list-style-type: none;
+				padding: 50px;
+				margin: 50px;
+      }
+
+      .sortable-item {
+        padding: 10px;
+        border: 1px solid black;
+        margin: 5px;
+        cursor: grab;
+				background-color: #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Drag and Drop Sorting Sample</h1>
+
+    <ul id="sortableList">
+      <li id="item1" class="sortable-item" draggable="true">Item 1</li>
+      <li id="item2" class="sortable-item" draggable="true">Item 2</li>
+      <li id="item3" class="sortable-item" draggable="true">Item 3</li>
+      <li id="item4" class="sortable-item" draggable="true">Item 4</li>
+    </ul>
+
+    <script>
+      const list = document.getElementById("sortableList");
+      let draggedItem = null;
+
+      list.addEventListener("dragstart", function (event) {
+				console.log("dragstart")
+        draggedItem = event.target;
+        event.dataTransfer.setData("text/plain", event.target.id);
+        event.target.style.opacity = 0.5;
+      });
+
+      list.addEventListener("dragend", function (event) {
+				console.log("dragend")
+        event.target.style.opacity = "";
+      });
+
+      list.addEventListener("dragover", function (event) {
+				// console.log("dragover")
+        event.preventDefault();
+      });
+
+      list.addEventListener("dragenter", function (event) {
+				console.log("dragenter")
+        if (event.target.className === "sortable-item") {
+          event.target.style["border-top"] = "solid 4px black";
+        }
+      });
+
+      list.addEventListener("dragleave", function (event) {
+				console.log("dragleave")
+        event.target.style["border-top"] = "";
+      });
+
+      list.addEventListener("drop", function (event) {
+				console.log("drop")
+        event.preventDefault();
+        if (event.target.className === "sortable-item") {
+          event.target.style["border-top"] = "";
+          list.insertBefore(draggedItem, event.target);
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    繁資料型別，都有屬於自己的內建屬性與內建函式可以使用。
+
+    我們要如何判斷型別呢?
+
+    要查看变量的类型，可以使用 `typeof` 运算符。
+    它是 JavaScript 中用于确定变量类型的一种常用方式。以下是使用 `typeof` 的示例：
+
+    ```
+    const num = 42;
+    const str = "Hello";
+    const bool = true;
+    const obj = { name: "John" };
+    const arr = [1, 2, 3];
+
+    console.log(typeof num); // 输出："number"
+    console.log(typeof str); // 输出："string"
+    console.log(typeof bool); // 输出："boolean"
+    console.log(typeof obj); // 输出："object"
+    console.log(typeof arr); // 输出："object"
+    ```
+
+    `typeof` 运算符返回一个表示变量类型的字符串。
+    可能的返回值有 
+        `"number"`、`"string"`、`"boolean"`、`"object"`、`"function"`、`"undefined"`。
+
+    需要注意的是，
+
+    `typeof null` 返回 `"object"`
+    这是由于历史原因导致的 JavaScript 的行为特性。
+    若要检测一个值是否为 `null`，建议使用严格相等运算符 `===` 进行判断。
+
+
+    `typeof arr` 返回 `"object"`
+    这是由于历史原因导致的 JavaScript 的行为特性。
+    若要检测一个值是否为 `arr`，建议使用 Array.isArray(arr) 进行判断。
+
+
+    <script>
+
+    </script>
+</body>
+</html>

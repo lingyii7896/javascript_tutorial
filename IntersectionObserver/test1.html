@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .nav_list {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: gray;
+
+            position: sticky;
+            top: 0;
+        }
+        .nav_list-active {
+            background-color: rgba(255,255,255,0.7);
+        }
+        .nav_list > a {
+            height: 60px;
+            line-height: 60px;
+            flex-basis: 150px;
+            font-size: 20px;
+            text-decoration: none;
+            text-align: center;
+            border-left: 1px solid #F0F0F0;
+            color: aliceblue;
+        }
+        .nav_list > a:last-child {
+            border-right:  1px solid #F0F0F0;
+        }
+
+        section {
+            height: 100vh;
+            background-color: var(--bg-color);
+        }
+
+        section > p {
+            text-align: center;
+            color: white;
+            padding-top: 50px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav_list">
+        <a href="#home">Home</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="base" style="--bg-color: #263238"
+    ><p>目前 <b>0</b>% 區域在可視區</p></section>
+    
+    <section id="home" style="--bg-color: #D9006C"
+    ><p>目前 <b>0</b>% 區域在可視區</p></section>
+
+    <section id="work" style="--bg-color: lightcoral"
+    ><p>目前 <b>0</b>% 區域在可視區</p></section>
+    
+    <section id="about" style="--bg-color: #0066CC"
+    ><p>目前 <b>0</b>% 區域在可視區</p></section>
+
+    <section id="contact" style="--bg-color: #019858"
+    ><p>目前 <b>0</b>% 區域在可視區</p></section>
+
+<script>
+    const nav = document.querySelector('.nav_list')
+    const sections = document.querySelectorAll('section')
+
+    const opt = {
+
+        }
+    const io = new IntersectionObserver( entries => {
+
+        let navActive = false
+
+        entries.forEach( item => {
+            // if (item.isIntersecting === true) {
+            //     console.log('正在 可視', item.target, item);
+
+            //     if (item.target.id !== 'base') {
+            //         navActive = true
+            //     } else {
+            //         navActive = false
+            //     }
+            // }
+            // if (item.isIntersecting === false) {
+            //     console.log('不在 可視', item.target);
+
+            //     if (item.target.id === 'base') {
+            //         navActive = false
+            //     } else {
+            //         navActive = true
+            //     }
+            // }
+            console.log(item.target.id, item.target, item);
+            document.querySelector(`#${item.target.id} b`).innerText = item.intersectionRatio
+        })
+
+        if (navActive) {
+            nav.classList.add('nav_list-active')
+        } else {
+            nav.classList.remove('nav_list-active')
+        }
+
+    }, opt)
+
+    sections.forEach(sect => {
+        io.observe(sect)
+    })
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.11/dayjs.min.js"
+      integrity="sha512-FwNWaxyfy2XlEINoSnZh1JQ5TRRtGow0D6XcmAWmYCRgvqOUTnzCxPc9uF35u5ZEpirk1uhlPVA19tflhvnW1g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <main>Dayjs</main>
+    <script>
+      const now = dayjs();
+
+      const formattedDate = now.format("YYYY-MM-DD HH:mm:ss");
+      console.log(formattedDate);
+
+      const addDays = now.add(5, "day").format("YYYY-MM-DD");
+      console.log(addDays);
+
+      const subtractDays = now.subtract(3, "day").format("YYYY-MM-DD");
+      console.log(subtractDays);
+
+      const startOfMonth = now.startOf("month").format("YYYY-MM-DD");
+      console.log(startOfMonth);
+
+      const endOfMonth = now.endOf("month").format("YYYY-MM-DD");
+      console.log(endOfMonth);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+		html {
+			scroll-behavior: smooth;
+		}
+		body{
+			font-family: Arial, Helvetica, sans-serif;
+			padding-bottom: 70vh;
+		}
+	
+		.btn__group {
+			position: fixed;
+			z-index: 1; 
+			top: 20px;
+			right: 20px;
+			width: 150px;
+			
+			display:flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+		}
+		.btn__item {
+			display: block;
+			width: 100%;
+			padding: 20px 0;
+			text-align: center;
+			text-decoration: none;
+			background-color: darkslategray;
+			color: white;
+			margin-bottom: 15px;
+			font-size: 24px;
+			border-radius: 5px;
+		}
+		.btn__item:hover {
+			background-color: darkcyan;
+		}
+		.btn__item:active {
+			background-color: darkseagreen;
+		}
+
+
+		.full-page {
+			box-sizing: border-box;
+			width: 80%;
+			height: 70vh;
+			margin: 10px auto;
+			border-radius: 3px;
+			padding: 10px;
+			font-size: 30px;
+			line-height: 1.5;
+			border: 1px solid transparent;
+			transition: all 0.6s linear;
+			filter: opacity(0.5);
+			cursor: pointer;
+		}
+
+		.page--home {
+			background-color: lightskyblue;
+			height: 60vh;
+		}
+		.page--about {
+			background-color: lightpink;
+			height: 20vh;
+		}
+		.page--shop {
+			background-color: lightyellow;
+			height: 50vh;
+		}
+		.page--qa {
+			background-color: lightsalmon;
+			height: 30vh;
+		}
+		.page--detail {
+			background-color: lightgreen;
+			height: 70vh;
+		}
+		.page--contact {
+			background-color: lightcoral;
+			height: 40vh;
+		}
+		
+		.page--active {
+			border: 1px solid darkcyan;
+			color: darkcyan;
+			text-decoration: underline;
+			filter: opacity(1);
+
+			transition: all 0.6s linear;
+		}
+
+    </style>
+</head>
+<body>
+	<nav class="btn__group" >
+        <a href="#home" class="btn__item" data-id="home">home</a>
+        <a href="#about" class="btn__item" data-id="about">about</a>
+        <a href="#shop" class="btn__item" data-id="shop">shop</a>
+        <a href="#qa" class="btn__item" data-id="qa">Q&A</a>
+		<a href="#detail" class="btn__item" data-id="detail">details</a>
+        <a href="#contact" class="btn__item" data-id="contact">contact</a>
+    </nav>
+    <main>
+        <div class="full-page  page--home  page--active" id="home">
+            Home
+        </div>
+        <div class="full-page  page--about" id="about">
+            About
+        </div>
+        <div class="full-page  page--shop" id="shop">
+            Shop
+        </div>
+        <div class="full-page  page--qa" id="qa">
+            Q&A
+        </div>
+		<div class="full-page  page--detail" id="detail">
+            Details
+        </div>
+		<div class="full-page  page--contact" id="contact">
+            Contact
+        </div>
+    </main>
+
+    <script>
+        //--- common useing  ---
+        let imgSrc = [
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtkvSk.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f&x=1680&y=1384',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfapD.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMbVO.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfE1B.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsLSK4.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f&x=1245&y=1406',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAqnFS5.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsM6rw.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfnvx.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsLXOw.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMhvs.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f&x=1874&y=1238',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMeqd.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsM6no.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsLSQl.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f&x=2468&y=1522',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAqnKcj.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAqnB4V.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f&x=1297&y=726',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAqnNAe.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsLQhO.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f&x=2117&y=1255',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsM0ag.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsLVkf.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f&x=2115&y=1513',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMgRj.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMjOd.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMjE3.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f&x=2126&y=1593',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMhmw.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f&x=2138&y=701',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMctK.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f&x=3292&y=1245',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsM8gG.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMf2D.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f&x=1788&y=1531',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMmah.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsM5T3.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMcPu.img?h=416&w=799&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMazx.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMd2o.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMmBa.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMia5.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMozL.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMkUr.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtCAlu.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=3062&y=996',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMtou.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMoR9.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=1770&y=2356',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMrvc.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMiDp.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMlr6.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=1290&y=1360',
+			//'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMDQv.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=2180&y=1567',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMBjT.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMuo2.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMo5Q.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=2073&y=1636',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMq2I.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=2103&y=1044',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAsMLX0.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfcfj.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfnYl.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfjgw.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfevs.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtnZVF.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfhci.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfazr.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=2508&y=1686',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfoYC.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfphi.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=1949&y=1577',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtftPx.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfpOo.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfutL.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfDI7.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=1393&y=1342',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtfx0M.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtktdV.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtkj4q.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtklGF.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtkodw.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=1955&y=1570',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtktw1.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtkw8H.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtkosm.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=2047&y=1970',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtkr2l.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f',
+			'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AAtkwei.img?h=416&w=624&m=6&q=60&u=t&o=f&l=f&x=1540&y=1739'
+		]
+        function generateRandom(max){
+			return Math.floor( Math.random() * max );
+		}
+
+        
+        //--- varible ---
+		const pages = document.querySelectorAll('.full-page')
+		const pagesArr = Array.prototype.slice.call(pages)
+
+
+        //--- Intersection Observer ---
+
+        const options = {
+            root: null,
+            rootMargin: '0px 0px -90% 0px',
+            //threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1],
+			threshold: [0],
+        };
+
+		const observer = new IntersectionObserver( function(entries, observer) {
+            entries.forEach(entry => {
+
+				//console.log(entry);
+
+                if (entry.intersectionRatio > 0) {
+					entry.target.classList.add('page--active')
+                } else {
+					entry.target.classList.remove('page--active')
+				}
+            });
+        }, options);
+
+        pages.forEach(page => {
+
+			observer.observe(page)
+
+			page.addEventListener('click', function() {
+				document.querySelector(`a[data-id="${page.id}"]`).click()
+			})
+		})
+        
+    </script>
+</body>
+</html>

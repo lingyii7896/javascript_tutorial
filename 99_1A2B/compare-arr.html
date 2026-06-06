@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const a1 = [5, 8, 8, 5];
+      const b1 = [8, 4, 4, 8]; //2b
+
+      const a2 = [5, 8, 0, 5];
+      const b2 = [8, 4, 4, 8]; //1b
+
+      const a3 = [5, 8, 0, 5];
+      const b3 = [1, 5, 3, 5]; //1a 1b
+
+      const a4 = [8, 8, 0, 8];
+      const b4 = [8, 1, 8, 8]; //2a 1b
+
+      const a5 = [8, 6, 6, 8];
+      const b5 = [6, 8, 8, 6]; //4b
+
+      const a6 = [8, 8, 6, 8];
+      const b6 = [8, 6, 8, 6]; //1a 2b
+
+      //--------------
+
+      let answer;
+      let guess;
+
+      let answerB;
+      let guessB;
+
+      let a = 0;
+      let b = 0;
+
+      function checkGuess(ans, gus) {
+        answer = ans;
+        guess = gus;
+
+        answerB = [...ans];
+        guessB = [...gus];
+
+        for (let i = 0; i < 4; i++) {
+          for (let j = 0; j < 4; j++) {
+            if (guess[i] == answer[j] && i == j) {
+              a++;
+              answerB[j] = 999;
+              guessB[i] = 999;
+            }
+          }
+        }
+
+        answerB = answerB.filter((el) => el !== 999);
+        guessB = guessB.filter((el) => el !== 999);
+        //console.log(answerB, guessB);
+
+        guessB.forEach((gus) => {
+          if (answerB.findIndex((ans) => ans == gus) !== -1) {
+            //indexOf
+            b++;
+            answerB[answerB.findIndex((ans) => ans == gus)] = 999;
+          }
+        });
+
+        if (a == 4) {
+          alert("恭喜猜對了");
+        } else {
+          alert(`${a}A & ${b}B`);
+        }
+      }
+
+      checkGuess([6, 6, 9, 6], [6, 6, 9, 6]);
+    </script>
+  </body>
+</html>

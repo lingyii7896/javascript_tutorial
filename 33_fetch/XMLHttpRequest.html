@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XMLHttpRequest Example</title>
+  </head>
+  <body>
+    <h1>XMLHttpRequest Example</h1>
+    <button id="fetchData">Fetch Data</button>
+
+    <script>
+      const fetchBtn = document.getElementById("fetchData");
+
+      fetchBtn.addEventListener("click", function () {
+        //
+        // 1. Create a new XMLHttpRequest object
+        var xhr = new XMLHttpRequest();
+
+        // 2. Configure it: GET-request for the URL /article/.../load
+        xhr.open(
+          "GET",
+          "https://www.themealdb.com/api/json/v1/1/filter.php?a=Canadian",
+          true
+        ); //true: 異步, false: 同步
+
+        // 3. Set up the callback function to handle the response
+        xhr.onload = function () {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            //
+            // Parse the JSON response and display it
+            // console.log(xhr.responseText);
+            // console.log(typeof xhr.responseText);
+            var data = JSON.parse(xhr.responseText);
+            console.log("data: \n", data);
+          } else {
+            //
+
+            // Handle errors
+            console.error("error: \n", xhr.statusText);
+          }
+        };
+        // 4. Set up the callback function to handle network errors
+        xhr.onerror = function (err) {
+          console.error("Network Error: ", err);
+        };
+
+        // 5. Send the request
+        xhr.send();
+
+        //
+        console.log("send gogo");
+      });
+
+      /**
+       * 1. 介紹網址 url 的組成
+       * 2. 介紹 DDos 攻擊
+       */
+
+      /**
+       * intro
+       * 1. origin
+       * 2. npm
+       * 3. try- catch
+       * 4. npm try- catch
+       * 5. async
+       * 6. with query (more example)
+       * 7. form 表單
+       */
+    </script>
+  </body>
+</html>

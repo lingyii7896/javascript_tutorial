@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      ul {
+        width: 360px;
+        padding: 10px;
+        outline: 1px solid #ccc;
+        margin: 0 auto;
+      }
+      li {
+        padding: 0px 10px;
+        margin-left: 20px;
+        outline: 1px solid #ccc;
+        margin-bottom: 10px;
+        background-color: #f3f3f3;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        &:hover {
+          background-color: #ddd;
+        }
+        &:active {
+          background-color: #bbb;
+        }
+      }
+      li p {
+        /* flex-grow: 1; */
+        flex-grow: 1;
+        outline: 1px solid #ccc;
+      }
+      li button {
+        flex-grow: 0;
+      }
+      .input_wrapper {
+        width: 380px;
+        margin: 50px auto 30px;
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <p class="input_wrapper">
+        <input type="text" />
+        <button>新增</button>
+      </p>
+      <ul>
+        <li>
+          <p>蘋果</p>
+          <button>X</button>
+        </li>
+        <li>
+          <p>香蕉</p>
+          <button>X</button>
+        </li>
+        <li>
+          <p>西瓜</p>
+          <button>X</button>
+        </li>
+        <li>
+          <p>葡萄</p>
+          <button>X</button>
+        </li>
+      </ul>
+    </main>
+    <!-- <script>
+			//1. 設變數 > html & js 交互
+			var ul = document.querySelector("ul")
+			var appleLi = document.querySelector("ul > li:nth-child(1)")
+			var appleLiDeleter = appleLi.querySelector("button")
+			var x = 666
+
+			//2. 檢查變數
+			console.log(appleLi)
+			console.log(appleLiDeleter)
+
+			//3. 為變數添加事件聆聽
+			// appleLi.addEventListener( "click" , function() {
+			// 	alert("clicked")
+			// })
+
+			// ul.addEventListener("click", function() {
+			// 	alert("clicked ul")
+			// })
+
+			appleLi.addEventListener( "click" , function() {
+				//
+				const p = appleLi.querySelector("p")
+				alert(p.innerText)
+			})
+
+			appleLiDeleter.addEventListener("click", function(e) {
+				//
+				e.stopPropagation()	//停止事件冒泡
+
+				//
+				alert("刪除")
+				appleLi.remove()
+			})
+
+
+
+			
+
+			//---- setTimeout ---- //
+			//setTimeout( function() {} , )
+			// setTimeout(()=>{
+			// 	alert("做了一些甚麼事")
+			// }, 3000)
+
+
+			//---- arrow function ---- //
+			//
+			//完整寫法
+			var testX = function() {
+				alert("testX")
+			}
+			var y = "777"
+
+			//縮寫
+			function test() {
+				alert("test")
+			}
+
+			//箭頭函式	//縮寫
+			var testY = () => {
+				alert("testY")
+			}
+
+			//callback		//在 callback 的情況時，縮寫發揮最大的效益
+
+			//甚麼是 callback
+			//答案是 call function which in parameter
+			
+			//遞迴 vs 回調
+			//call self vs call others func (in parameter)
+
+			var myTest = function(x) {
+				alert("start my Test")
+				console.log("do something")
+				alert("complete my Test")
+
+				//console.log("x:", x)
+				x()
+			}
+
+			//myTest(function Q() {alert("this is Q")})
+			//myTest(()=>{alert("this is Q")})
+
+		</script> 
+	-->
+    <script>
+      //1. 設變數
+      var foodList = document.querySelectorAll("li");
+      var addBtn = document.querySelector(".input_wrapper button");
+      var inputer = document.querySelector(".input_wrapper input");
+      var listGroup = document.querySelector("ul");
+
+      // listGroup.addEventListener("click", function () {
+      //   //
+      //   alert("clicked ul");
+      // });
+
+      // //
+      // addBtn.addEventListener("click", function () {
+      //   //
+      //   var fruit = inputer.value; //inputer.value 已經被我們存起來了，因此下面的程式可以隨時清空 inputer.value
+      //   if (fruit === "") {
+      //     alert("請輸入水果名稱");
+      //     return;
+      //   }
+      //   inputer.value = ""; //
+
+      //   document.querySelector("ul").insertAdjacentHTML(
+      //     "beforeend",
+      //     `
+      //     <li>
+      //       <p>${fruit}</p>
+      //       <button>X</button>
+      //     </li>
+      // 	`
+      //   );
+
+      //   // //
+      //   // foodList = document.querySelectorAll("li");
+      //   // console.log(foodList[foodList.length - 1]);
+
+      //   // //li 的事件
+      //   // foodList[foodList.length - 1].addEventListener("click", function () {
+      //   //   //
+      //   //   var fruit =
+      //   //     foodList[foodList.length - 1].querySelector("p").innerText;
+      //   //   alert(fruit);
+      //   // });
+
+      //   // //li btn 的事件
+      //   // foodList[foodList.length - 1]
+      //   //   .querySelector("button")
+      //   //   .addEventListener("click", function (e) {
+      //   //     //
+      //   //     e.stopPropagation();
+      //   //     foodList[foodList.length - 1].remove();
+      //   //   });
+      // });
+
+      //2. 確認變數的內容
+      for (let i = 0; i < foodList.length; i++) {
+        //0, 1, 2, 3,
+        //
+        foodList[i].addEventListener("click", function () {
+          //
+          var fruit = foodList[i].querySelector("p").innerText;
+          alert(fruit);
+        });
+
+        //
+        foodList[i]
+          .querySelector("button")
+          .addEventListener("click", function (e) {
+            //
+            e.stopPropagation();
+            foodList[i].remove();
+          });
+      }
+
+      addBtn.addEventListener("click", function () {
+        //* 1. 取得 inputer 的值，並且裝進變數裡
+        var fruit = inputer.value;
+
+        console.log(fruit);
+
+        if (fruit === "") {
+          alert("請輸入水果名稱");
+          return;
+        }
+
+        inputer.value = "";
+
+        //* 2. 新增一個 li
+        listGroup.insertAdjacentHTML(
+          "beforeend",
+          `<li><p>${fruit}</p><button>X</button></li>`
+        );
+
+        //* 為新增的 (那一個)* li 加上事件  //只有一個，所以不用 for loop
+
+        //* 3. 如何鎖定新增的 li
+        var liArr = document.querySelectorAll("li");
+        var lastOne = liArr.length - 1;
+
+        //console.log(liArr[lastOne]);
+
+        //* 4. 為指定的唯一一個 li 加上事件
+        liArr[lastOne].addEventListener("click", function () {
+          //
+          var text = liArr[lastOne].querySelector("p").innerText;
+          alert(text);
+        });
+
+        //* 5. 為指定的唯一一個 li 的 btn 加上 remove 事件
+        liArr[lastOne]
+          .querySelector("button")
+          .addEventListener("click", function (e) {
+            //
+            console.log(e);
+            e.stopPropagation();
+
+            liArr[lastOne].remove();
+          });
+      });
+    </script>
+
+    <script>
+      /**
+       * 筆記：
+       *
+       * 水果列表：
+       * 0. 顯示所有的水果，透過列表的形式
+       * 1. 他可以新增各種水果
+       * 2. 他可以透過點擊，呼叫各種水果出來 (alert)
+       * 3. 刪除指定的水果
+       *
+       * crud ==>
+       * c: create
+       * r: read
+       * u: update
+       * d: delete
+       */
+    </script>
+  </body>
+</html>

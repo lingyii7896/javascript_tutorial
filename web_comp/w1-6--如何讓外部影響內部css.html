@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      main {
+        --outline: 2px dotted darkslateblue;
+      }
+      body {
+        background-color: #eee;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .card {
+        outline: 1px solid orange; /* 無效 */
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <custom-card
+        bluegreen
+        card_title="【遠離視力無感陷阱】拒絕視力小偷 別讓青光眼偷走眼力！"
+        card_src="https://warehouse.kaik.network/course/cover_photo/f224484f-3548-4c98-8911-d6b2984f6e8e/053859b5-c210-42bc-89d9-0e6c653c8209.png"
+      ></custom-card>
+      <custom-card
+        lightblue
+        card_title="【免費線上課程】失眠睡不著？睡眠中心專家有解！"
+        card_src="https://warehouse.kaik.network/course/cover_photo/6d9251de-3a12-42d9-bcdd-f45ad3c5c1c4/def3a237-df03-4b7c-88cb-c3cf4ffc4e7e.jpg"
+      ></custom-card>
+
+      <hr />
+      <custom-card
+        type2
+        class="card--orange"
+        card_title="免費線上課程】羊肉讓貓狗皮膚變好？獸醫師告訴你真理"
+        card_src="https://warehouse.kaik.network/course/cover_photo/1e84b81b-36fe-4463-b6df-7034a26ec0af/558c4b33-8fe2-4f8f-b56e-a8838926ae59.jpg"
+      ></custom-card>
+      <custom-card
+        type2
+        style="--text-color: rgb(14, 111, 63)"
+        card_title="【免費線上課程】下班後的質感生活－品油體驗X美味料理"
+        card_src="https://warehouse.kaik.network/course/cover_photo/57f70037-ce56-415b-847d-09d6737fae7e/24832434-db95-4401-9a87-ddb5d24f593c.jpg"
+      ></custom-card>
+
+      <hr />
+      <custom-card
+        type3
+        card_title="【免費線上課程】肩膀卡卡舉不起來，怎麼辦？3招伸展"
+        card_src="https://warehouse.kaik.network/course/cover_photo/71df6771-d1e2-45cb-b886-7552dc768c6a/58d0f6fc-3330-4cfc-8ce0-43cf8b8d0c79.jpg"
+      ></custom-card>
+    </main>
+
+    <custom-card
+      type3
+      card_title="【免費線上課程】線香療癒力！2堂初學者的入門課"
+      card_src="https://warehouse.kaik.network/course/cover_photo/4a2c325b-8f03-4840-b11e-787844e33011/1f04020e-a2d9-41d0-b487-2a7ae77c0262.png"
+    ></custom-card>
+
+    <script type="module" src=""></script>
+    <script>
+      class customCard extends HTMLElement {
+        constructor() {
+          super();
+          //
+          this.attachShadow({ mode: "open" }); //添加 shadowRoot
+
+          this.template = document.createElement("template");
+          this.template.innerHTML = `
+						<div class="card">
+							<picture>
+								<img src="https://warehouse.kaik.network/course/cover_photo/923f7e59-f3d8-4560-ae20-888c14e0b93c/37d4ef35-c6ba-46f8-b334-8471a1daa2fb.jpg">
+							</picture>
+							<article>
+								<h3>Web Components</h3>
+								<ul>
+									<li>Shadow DOM</li>
+									<li>Custom Elements</li>
+									<li>HTML Templates</li>
+								</ul>
+							</article>
+						</div>
+           `;
+
+          this.styles = document.createElement("style");
+          this.styles.textContent = `
+            :host {
+              display: inline-block;
+              cursor: pointer;
+            }
+            :host([bluegreen]) {
+              color: rgb(0, 152, 154);
+            }
+            :host([lightblue]) {
+              color: rgb(20, 112, 203);
+            }
+            :host([type2].card--orange) {
+              color: rgb(255, 122, 40);
+            }
+            :host([type2]) {
+              color: var(--text-color);
+            }
+            :host([type3]) h3 {
+              outline: var(--outline, 1px solid lightblue);
+            }
+						.card {
+							width: 360px;
+							height: 420px;
+							border-radius: 10px;
+							box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+							margin: 20px;
+                & picture {
+                  display: block;
+                  width: 100%;
+                  height: 188px;
+                  overflow: hidden;
+                }
+								& img {
+									width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+								}
+								& article {
+									padding: 20px;
+								}
+								& h3 {
+									margin: 0 0 10px;
+									font-size: 24px;
+								}
+								& li {
+									font-size: 18px;
+									line-height: 1.5;
+									margin-bottom: 10px;
+								}
+						}
+					`;
+
+          //添加 shadowRoot 之後的寫法
+          this.shadowRoot.appendChild(this.template.content.cloneNode(true));
+          this.shadowRoot.appendChild(this.styles);
+        }
+
+        connectedCallback() {
+          //
+          this.shadowRoot.querySelector("h3").textContent =
+            this.getAttribute("card_title");
+          this.shadowRoot.querySelector("img").src =
+            this.getAttribute("card_src");
+        }
+      }
+
+      customElements.define("custom-card", customCard);
+    </script>
+    <script>
+      /**
+       *
+       */
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        main {
+            width: 100%;
+            height: 100vh;
+            background-color: #ccc;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .burger {
+            width: 200px;
+            height: 200px;
+            background-color: #fff;
+            border-radius: 10px;
+            border: 1px solid #111;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            cursor: pointer;
+        }
+
+        .burger:active {
+            background-color: #eee;
+        }
+
+        .burger > p {
+            width: 85%;
+            height: 1px;
+            margin: 10px auto;
+            background-color: #111;
+        }
+
+        .burger-active {
+            background-color: deepskyblue;
+            border-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div id="burger" class="burger">
+            <p></p>
+            <p></p>
+            <p></p>
+        </div>
+    </main>
+    <script>
+        //1. 綁定成功
+        console.log('link success')
+
+        //2. 連動元素
+        let burger = document.getElementById('burger')
+
+        //3. 確認連動狀態
+        console.log('burger', burger)
+
+        //4. 添加事件
+        burger.addEventListener('click', function() {
+
+            //1
+            // if (burger.classList.contains('burger-active')) {
+            //     burger.classList.remove('burger-active') 
+            // } else {
+            //     burger.classList.add('burger-active')
+            // }
+
+            //2
+            burger.classList.toggle('burger-active')
+        })
+    </script>
+</body>
+</html>

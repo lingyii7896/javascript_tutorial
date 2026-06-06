@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+		<style>
+			/* body .my-button {
+				background-color: orange;
+			} */
+		</style>
+  </head>
+  <body>
+		<header>
+			<button class="my-button">click me</button>
+			<hr>
+		</header>
+		<main>
+			<!-- comp -->
+			<my-button text="ABC"></my-button>
+			<my-button text="testing"></my-button>
+			<my-button >gogo</my-button>
+
+			<!-- temp -->
+			<template>
+				<style>
+					.my-button {
+						display: inline-block;
+						border-radius: 5px;
+						outline: 0;
+						border: 0;
+						cursor: pointer;
+						background-color: slateblue;
+						color: #fff;
+						padding: 8px 10px;
+						&:hover {
+							background-color: darkslateblue;
+						}
+						&:active {
+							background-color: darkblue;
+						}
+					}
+				</style>
+				<button class="my-button">hello world</button>
+				<script>
+					(() => console.log("~~~ hello world ~~~"))()
+				</script>
+			</template>
+
+		</main>
+		<script>
+			class MyButton extends HTMLElement {
+				constructor() {
+					super();
+
+					//
+					console.log(this.textContent || this.getAttribute("text"));
+					let text = this.textContent || this.getAttribute("text");
+					this.textContent = "";
+
+					//
+					const template = document.querySelector("template");
+					this.appendChild(template.content.cloneNode(true));
+
+					//
+					text && (this.querySelector("button").innerText = text);
+				}
+			}
+			customElements.define("my-button", MyButton);
+
+			console.log(document.querySelectorAll("button"));
+		</script>
+		<script>
+			/**
+			 * 
+			 * 透過屬性 || textContent 取得內容
+			 * 
+			 * 問題：
+			 * 1. style 互相影響，如何解決？
+			 * 2. document.querySelectorAll("button") 會得到誰？
+			 * 
+			 * 筆記：
+			 * MyButton -> 原型對象
+			 * HTMLElement -> 原型對象
+			 * 
+			 * 當在 HTML 中使用 <my-button></my-button> 這個標籤時，
+			 * 瀏覽器會基於之前用 customElements.define("my-button", MyButton); 
+			 * 註冊的類（在這個例子中是 MyButton）來實例化該類。
+			 * 
+			 * 以下是這個過程的簡化描述：
+			 * ----------------------------------------------
+			 * 1. 瀏覽器解析 HTML 文件。
+			 * 
+			 * 2. 當瀏覽器遇到 <my-button></my-button> 時，
+			 *    它會查找是否有任何與 "my-button" 名稱相關的自訂元素註冊。
+			 * 
+			 * 3. 發現 MyButton 類已經與 "my-button" 這個名稱關聯。
+			 * 
+			 * 4. 瀏覽器將實例化 MyButton 類的一個新實例，
+			 *    並將這個實例與 <my-button> 元素關聯起來。
+			 * 
+			 * 5. 此時，該元素將具有 MyButton 類定義的所有方法、屬性和行為。
+			*/
+		</script>
+	</body>
+</html>

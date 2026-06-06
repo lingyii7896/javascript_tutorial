@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      :root {
+        --topic-l: #3980b5;
+        --topic-n: #1a5e9a;
+        --topic-d: #054572;
+      }
+      * {
+        margin: 0;
+        padding: 10px;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      p {
+        line-height: 1.35;
+      }
+
+      /* nesting */
+      article {
+        border: 1px solid var(--topic-l);
+
+        .pic {
+          float: left;
+          width: 150px;
+          height: 180px;
+          background-color: var(--topic-d);
+          margin: 0 20px 0 0;
+          transition: background-color 0.5s ease;
+        }
+
+        & h1,
+        & h3 {
+          color: var(--topic-d);
+          + p {
+            color: var(--topic-l);
+          }
+        }
+        & h6 {
+          color: var(--topic-d);
+          & a {
+            color: orange;
+            letter-spacing: 1.5px;
+            &:hover {
+              color: orangered;
+            }
+          }
+        }
+
+        &:hover {
+          .pic {
+            background-color: var(--topic-l);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+        <div class="pic"></div>
+        <h6>
+          This is information of
+          <a href="https://www.w3.org/TR/2023/WD-css-nesting-1-20230214/"
+            >W3C Link</a
+          >
+        </h6>
+        <h1>CSS Nesting Module</h1>
+        <h3>Abstract</h3>
+        <p>
+          This module introduces the ability to nest one style rule inside
+          another, with the selector of the child rule relative to the selector
+          of the parent rule. This increases the modularity and maintainability
+          of CSS stylesheets. CSS is a language for describing the rendering of
+          structured documents (such as HTML and XML) on screen, on paper, etc.
+        </p>
+        <h3>Status of this document</h3>
+        <p>
+          This section describes the status of this document at the time of its
+          publication. A list of current W3C publications and the latest
+          revision of this technical report can be found in the W3C technical
+          reports index at https://www.w3.org/TR/.
+        </p>
+        <p>
+          This document was published by the CSS Working Group as a Working
+          Draft using the Recommendation track. Publication as a Working Draft
+          does not imply endorsement by W3C and its Members.
+        </p>
+        <p>
+          This is a draft document and may be updated, replaced or obsoleted by
+          other documents at any time. It is inappropriate to cite this document
+          as other than work in progress.
+        </p>
+        <p>
+          Please send feedback by filing issues in GitHub (preferred), including
+          the spec code “css-nesting” in the title, like this: “[css-nesting]
+          …summary of comment…”. All issues and comments are archived.
+          Alternately, feedback can be sent to the (archived) public mailing
+          list www-style@w3.org.
+        </p>
+        <p>
+          This document is governed by the 2 November 2021 W3C Process Document.
+        </p>
+        <p>
+          This document was produced by a group operating under the W3C Patent
+          Policy. W3C maintains a public list of any patent disclosures made in
+          connection with the deliverables of the group; that page also includes
+          instructions for disclosing a patent. An individual who has actual
+          knowledge of a patent which the individual believes contains Essential
+          Claim(s) must disclose the information in accordance with section 6 of
+          the W3C Patent Policy.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

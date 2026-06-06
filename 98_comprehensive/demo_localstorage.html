@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      ul {
+        width: 360px;
+        padding: 10px;
+        outline: 1px solid #ccc;
+        margin: 0 auto;
+      }
+      li {
+        padding: 0px 10px;
+        margin-left: 20px;
+        outline: 1px solid #ccc;
+        margin-bottom: 10px;
+        background-color: #f3f3f3;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        &:hover {
+          background-color: #ddd;
+        }
+        &:active {
+          background-color: #bbb;
+        }
+      }
+      li p {
+        /* flex-grow: 1; */
+        flex-grow: 1;
+        outline: 1px solid #ccc;
+      }
+      li button {
+        flex-grow: 0;
+      }
+      .input_wrapper {
+        width: 380px;
+        margin: 50px auto 30px;
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <main></main>
+    <script>
+      var x = localStorage.setItem("x", 123456);
+      var xString = localStorage.setItem("x-str", "測試文字");
+
+      //純型別
+      /**
+       * string
+       * number
+       * boolean
+       * null
+       * undefined
+       */
+
+      //複合型別
+      /**
+       * object
+       * array
+       * function
+       */
+
+      // var xObj = localStorage.setItem("x-obj", {
+      //   name: "Jerry",
+      //   age: 30,
+      //   isBoy: true,
+      // });
+
+      // var y = localStorage.getItem("x-obj");
+      // console.log("y", y);
+
+      var aObj = {
+        name: "Tom",
+        age: 40,
+        isBoy: true,
+        hobbies: ["游泳", "睡覺", "吃飯"],
+        auth: {
+          createDate: "2000-10-30",
+          level: "2",
+          isActive: true,
+        },
+      };
+
+      localStorage.setItem("a-obj", JSON.stringify(aObj));
+
+      var aObjReader = localStorage.getItem("a-obj");
+      console.log("aObjReader", aObjReader);
+
+      //var aObjReaderObj = JSON.parse(aObjReader);
+      //console.log("aObjReaderObj", aObjReaderObj);
+
+      var unParseX =
+        '{"name":"Ban","age":40,"isBoy":true,"hobbies":["游泳","睡覺","吃飯"],"auth":{"createDate":"2000-10-30",level:"2","isActive":true}}';
+      var z = JSON.parse(unParseX);
+      console.log(z);
+    </script>
+  </body>
+</html>

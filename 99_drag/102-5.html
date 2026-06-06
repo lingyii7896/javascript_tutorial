@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #box {
+        width: 98px;
+        height: 98px;
+        background-color: dodgerblue;
+        border-radius: 3px;
+      }
+      #circle {
+        width: 98px;
+        height: 98px;
+        background-color: deeppink;
+        border-radius: 50%;
+      }
+      #triangle {
+        width: 98px;
+        height: 87px; /* 正三角形的高：邊長 * sqrt(3) / 2 */
+        background: linear-gradient(
+              -60deg,
+              yellowgreen 50%,
+              rgba(0, 0, 0, 0) 50%
+            )
+            top left,
+          linear-gradient(60deg, yellowgreen 50%, rgba(0, 0, 0, 0) 50%) top
+            right;
+        background-size: 50% 100%;
+        background-repeat: no-repeat;
+      }
+      [draggable="true"] {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      section {
+        width: 98px;
+        height: 98px;
+        border: 2px dotted lightblue;
+        border-radius: 3px;
+      }
+      main {
+        display: flex;
+        justify-content: flex-start;
+        align-content: flex-start;
+        flex-wrap: wrap;
+      }
+      main * {
+        flex-shrink: 0;
+      }
+      .dragging {
+        opacity: 0.4;
+      }
+      .hover {
+        background-color: rgba(24, 184, 221, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="drap-container">
+        <div id="box" class="box" draggable="true">box</div>
+      </section>
+      <section class="drap-container">
+        <div id="circle" class="circle" draggable="true">cir</div>
+      </section>
+      <section class="drap-container">
+        <div id="triangle" class="triangle" draggable="true">tri</div>
+      </section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+    </main>
+    <script>
+      let draggableItems = document.querySelectorAll(`[draggable="true"]`);
+      let dropContainers = document.querySelectorAll(".drap-container");
+      let movingDOM = null;
+
+      //
+      draggableItems.forEach((it) => {
+        it.addEventListener("dragstart", function () {
+          it.classList.add("dragging");
+          movingDOM = it;
+        });
+        it.addEventListener("dragend", function () {
+          it.classList.remove("dragging");
+          movingDOM = null;
+        });
+      });
+
+      //
+      dropContainers.forEach((c) => {
+        c.addEventListener("dragenter", function (event) {
+          event.preventDefault(); //建議，確保瀏覽器一致姓
+          c.classList.add("hover");
+        });
+        c.addEventListener("dragover", function (event) {
+          event.preventDefault(); //必要，否則默認不允許 drop
+        });
+        c.addEventListener("dragleave", () => {
+          c.classList.remove("hover");
+        });
+        c.addEventListener("drop", (e) => {
+          e.preventDefault();
+          c.classList.remove("hover");
+          c.appendChild(movingDOM);
+        });
+      });
+    </script>
+  </body>
+</html>

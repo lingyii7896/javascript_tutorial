@@ -1,0 +1,8 @@
+{
+  "name": "Alan",
+  "age": 40,
+  "isAlive": true,
+  "children": null,
+  "hobbies": ["reading", "music", "swimming"],
+  "address": "台北市"
+}

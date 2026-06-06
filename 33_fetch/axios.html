@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Axios GET Request Example</h1>
+    <button id="fetchData">Fetch Data</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+      const fetchBtn = document.getElementById("fetchData");
+
+      fetchBtn.addEventListener("click", function () {
+        axios
+          .get("https://www.themealdb.com/api/json/v1/1/filter.php?a=Canadian")
+          .then((response) => {
+            console.log(response.data);
+          })
+          .catch((error) => {
+            console.error("Axios error:", error);
+          });
+      });
+    </script>
+  </body>
+</html>

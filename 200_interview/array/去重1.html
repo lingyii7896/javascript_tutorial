@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>去重</main>
+    <script>
+      const oldArray = [6, 6, 5, 9, 10, 9, 7, 1, 3, 5, 6];
+
+      const setArray = new Set(oldArray);
+
+      console.log(oldArray);
+      console.log(setArray);
+      console.log([...setArray]);
+    </script>
+  </body>
+</html>

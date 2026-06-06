@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background">Start</div>
+    <div class="control-wrapper">
+        <p class="subtract">-</p>
+        <span class="show-card-num">3</span>
+        <p class="increase">+</p>
+        <p class="start">Start</p>
+        <p class="reset">Reset</p>
+    </div>
+    <div class="card-wrapper">
+        <div class="cards">
+            <div class="card"><span>1</span></div>
+            <div class="card"><span>1</span></div>
+        </div>
+        <div class="cards">
+            <div class="card"><span>2</span></div>
+            <div class="card"><span>2</span></div>
+        </div>
+        <div class="cards">
+            <div class="card"><span>3</span></div>
+            <div class="card"><span>3</span></div>
+        </div>
+    </div>
+    <script>
+        // variable
+        const subtractBtn = document.querySelector('.subtract');
+        const increaseBtn = document.querySelector('.increase');
+        const startBtn = document.querySelector('.start');
+        const resetBtn = document.querySelector('.reset');
+        const controlWrapper = document.querySelector('.control-wrapper');
+        const cardWrapper = document.querySelector('.card-wrapper');
+        let cardWrapperFixed = cardWrapper.innerHTML;
+        const background = document.querySelector('.background');
+
+        let cardsNum = 3;
+        let activeCardNum = 0;
+        // function
+        function addCard(el) {
+            if(el.target.className !== 'increase') return;
+            showCardNum(true);
+            const newCards = document.createElement('div');
+            newCards.classList.add('cards');
+            newCards.innerHTML = `
+                <div class="card"><span>${cardsNum}</span></div>
+                <div class="card"><span>${cardsNum}</span></div>
+            `;
+            cardWrapper.appendChild(newCards);
+        }
+
+        function removeCard(el) {
+            console.log(1, el.target.className, cardsNum);
+            if(el.target.className !== 'subtract' || cardsNum <= 2) return;
+            cardWrapper.lastElementChild.remove();
+            showCardNum(false)
+        }
+
+        function showCardNum(control) {
+            control === true ? cardsNum++ : cardsNum--;
+            const show =document.querySelector('.show-card-num');
+            show.innerHTML = `${cardsNum}`;
+            return cardsNum; 
+        }
+
+        function gameActive(el) {
+            if(el.target.className !== 'start') return;
+            gameStatus(true);
+            cardWrapper.querySelectorAll('.card').forEach(e => {
+                e.querySelector('span').style.opacity = '0';
+                e.style.background = '#eee';
+            });
+        }
+
+        function resetGame(el) {
+            if(el.target.className !== 'reset show') return;
+            gameStatus(false);
+            cardsNum = 3;
+            cardWrapper.innerHTML = `${cardWrapperFixed}`;
+        }
+
+
+        function gameStatus(status) {
+            if(status === true){
+                resetBtn.classList.add('show');
+                startBtn.style.display = 'none';
+                background.classList.add('bg-active');
+                controlWrapper.style.color = '#ccc';
+                controlWrapper.style.pointerEvents = 'none';
+                controlWrapper.querySelector('p').classList.add('active')
+            }
+            if(status === false){
+                startBtn.style.display = 'block';
+                resetBtn.classList.remove('show');
+                background.classList.remove('bg-active');
+                controlWrapper.style.color = '#000';
+                controlWrapper.style.pointerEvents = 'auto';
+                controlWrapper.querySelector('p').classList.remove('active');
+            }
+            // status === true ? startBtn.style.display = 'none' : startBtn.style.display = 'block';
+            // status === true ? resetBtn.classList.add('show') : resetBtn.classList.remove('show');
+            // status === true ? background.classList.add('bg-active') : background.classList.remove('bg-active');
+            // status === true ? controlWrapper.style.pointerEvents = 'none' : controlWrapper.style.pointerEvents = 'auto';
+            // status === true ? controlWrapper.style.color = '#ccc' : controlWrapper.style.color = '#000';
+            // status === true ? controlWrapper.querySelector('p').classList.add('active') : controlWrapper.querySelector('p').classList.remove('active');
+        }
+
+        function setCard() {
+            
+        }
+
+        // event
+        document.addEventListener('click', function(e) {
+            addCard(e);
+            removeCard(e);
+            gameActive(e);
+            resetGame(e);
+        })
+        cardWrapper.addEventListener('click', function(e) {
+            setCard(e);
+        })
+    </script>
+</body>
+</html>

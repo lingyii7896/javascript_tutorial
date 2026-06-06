@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #box {
+        width: 100px;
+        height: 100px;
+        background-color: dodgerblue;
+        border-radius: 3px;
+      }
+      section {
+        width: 150px;
+        height: 150px;
+        border: 2px dotted lightblue;
+        border-radius: 3px;
+        margin: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="sourceContainer">
+        <!--  -->
+        <div id="box" draggable="true">box</div>
+      </section>
+      <section id="targetContainer">
+        <!--  -->
+      </section>
+    </main>
+    <script>
+      let box = document.getElementById("box");
+      box.addEventListener("dragstart", (e) => {
+        //e.dataTransfer.setData("text/plain", e.target.id);
+        // console.log("e: ", e);
+        // console.log(e.dataTransfer.getData("text/plain"));
+      });
+
+      //
+      let dropTarget = document.querySelector("#targetContainer");
+
+      //
+      dropTarget.addEventListener("dragenter", function (event) {
+        event.preventDefault(); //建議，確保瀏覽器一致姓
+      });
+
+      dropTarget.addEventListener("dragover", function (event) {
+        event.preventDefault(); //必要，否則默認不允許 drop
+      });
+
+      //
+      dropTarget.addEventListener("drop", (e) => {
+        console.log("dropped");
+
+        e.preventDefault();
+
+        // let id = e.dataTransfer.getData("text/plain");
+        // e.target.appendChild(document.querySelector("#" + id));
+
+        dropTarget.appendChild(box);
+      });
+    </script>
+  </body>
+</html>

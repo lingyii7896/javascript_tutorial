@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      ul {
+        outline: 1px solid #ccc;
+        display: inline-block;
+        width: 300px;
+        padding: 10px;
+      }
+      li {
+        outline: 1px solid gray;
+        padding: 5px;
+        margin: 5px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #ddd;
+        }
+        &:active {
+          background-color: #bbb;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h3>水果列表：</h3>
+      <ul class="fruit-list">
+        <li class="fruit-item">蘋果</li>
+        <li class="fruit-item">香蕉</li>
+        <li class="fruit-item">橘子</li>
+        <li class="fruit-item">芭樂</li>
+        <li class="fruit-item">西瓜</li>
+        <li class="fruit-item">葡萄</li>
+        <li class="fruit-item">水蜜桃</li>
+      </ul>
+    </main>
+    <script>
+      //
+      // let fruits = [
+      //     "蘋果",
+      //     "香蕉",
+      //     "橘子",
+      //     "芭樂",
+      //     "西瓜",
+      //     "葡萄",
+      //     "水蜜桃"
+      // ]
+
+      //
+      //console.log(fruits)
+
+      //
+      // for(let i = 0; i < fruits.length; i++) {
+      //     console.log(fruits[i])
+      // }
+    </script>
+    <script>
+      //    var i = fruit-list
+
+      //     for(var i =1; i<fruit-list.length; i++){
+      //         alert(i)
+      //     }
+
+      //複習元素綁定與觸發事件
+      // var x = document.querySelector(".fruit-list")
+      // console.log(x)
+      // x.addEventListener("click", function() {
+      //     alert("水果列表")
+      // })
+
+      //綁定 li
+      var y = document.querySelectorAll(".fruit-item");
+
+      console.log(y)
+
+    //   y[0].addEventListener("click", function() {
+    //     alert("水果")
+    //   })
+    //   y[1].addEventListener("click", function() {
+    //     alert("水果")
+    //   })
+    //   y[2].addEventListener("click", function() {
+    //     alert("水果")
+    //   })
+
+    for (let i = 0; i < y.length; i++) {
+        //
+        y[i].addEventListener("click", function() {
+            // alert(y[i].textContent)
+            // console.dir(y[i])
+            alert(
+                y[i].textContent
+            )
+        })
+    }
+
+      
+    </script>
+  </body>
+</html>

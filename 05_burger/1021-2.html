@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+    }
+
+    #burger {
+      position: fixed;
+      right: 0;
+      top: 0;
+      /* width: 50px;
+        height: 50px; */
+      background: linear-gradient(45deg, #9682c8 30%, #05bcc9);
+      /* font-size: 32px; */
+      padding: 16px 16px 32px 32px;
+      border-radius: 0% 0% 0% 100%;
+      transition: 1s;
+      cursor: pointer;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #burger p {
+      background-color: white;
+      width: 20px;
+      height: 2px;
+      margin: 3px auto;
+    }
+
+    #links {
+      display: none;
+      flex-direction: column;
+      width: 100vw;
+      height: 50vh;
+      padding: 25vh 0;
+      justify-content: space-around;
+      outline: 1px solid black;
+    }
+
+    #links a {
+      text-align: center;
+      text-decoration: none;
+      color: white;
+      font-size: 2px;
+      z-index: 10;
+    }
+  </style>
+
+  <body>
+    <header>
+      <div id="burger">
+        <p></p>
+        <p></p>
+        <p></p>
+      </div>
+      <div id="links">
+        <a href="">關於我們</a>
+        <a href="">最新消息</a>
+        <a href="">聯絡我們</a>
+      </div>
+    </header>
+    <main></main>
+    <footer></footer>
+
+    <script>
+      var b = document.getElementById("burger");
+      var isActive = false;
+      var links = document.getElementById("links");
+
+      b.addEventListener("click", function () {
+        if (isActive === true) {
+          //
+          links.style.display = "";
+
+          //
+          b.style.padding = "";
+
+          b.querySelector("p:first-child").style.transform = "";
+          b.querySelector("p:first-child").style.transformOrigin = "";
+
+          b.querySelector("p:nth-child(2)").style.transform = "";
+          b.querySelector("p:nth-child(2)").style.opacity = "";
+
+          b.querySelector("p:last-child").style.transform = "";
+          b.querySelector("p:last-child").style.transformOrigin = "";
+
+          //
+          isActive = false;
+        } else {
+          //
+          links.style.display = "flex";
+
+          //
+          b.style.padding = "16px 16px 200vw 200vw";
+
+          b.querySelector("p:first-child").style.transform = "rotate(40deg)";
+          b.querySelector("p:first-child").style.transformOrigin = "-4px 11px";
+
+          b.querySelector("p:nth-child(2)").style.transform = "scaleX(0.1)";
+          b.querySelector("p:nth-child(2)").style.opacity = "0";
+
+          b.querySelector("p:last-child").style.transform = "rotate(-40deg)";
+          b.querySelector("p:last-child").style.transformOrigin = "4px -5px";
+
+          //
+          isActive = true;
+        }
+      });
+    </script>
+  </body>
+</html>

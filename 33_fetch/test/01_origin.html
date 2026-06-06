@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #foodGroup {
+        width: 80%;
+        padding: 30px;
+        border: 1px solid #aaa;
+        margin: 20px auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>first api fetch test</h1>
+      <button id="btn">click to fetch</button>
+      <hr />
+      <ul id="foodGroup"></ul>
+    </main>
+    <script>
+      var btn = document.getElementById("btn");
+      var foodGroup = document.getElementById("foodGroup");
+
+      btn.addEventListener("click", function () {
+        //
+        var data = [];
+        var xhr = new XMLHttpRequest();
+        //set up
+        xhr.open("GET", "https://health.udn.com/api/foodlist", true);
+
+        /**
+         * 1. 同步
+         * 2. 非同步
+         * 3. 非同步同步
+         */
+
+        //loaded
+        xhr.onload = function () {
+          //
+          console.log("xhr: ", xhr);
+          //
+          if (xhr.status >= 200 && xhr.status < 300) {
+            //成功
+            console.log("xhr.responseText: ", xhr.status, xhr.responseText);
+            console.log(
+              "JSON.parse(xhr.responseText): ",
+              JSON.parse(xhr.responseText)
+            );
+
+            //
+            data = JSON.parse(xhr.responseText);
+            //1.
+          } else {
+            //失敗
+            console.log("error: \n", xhr.status);
+            //2.
+          }
+          //3.
+        };
+
+        //send
+        xhr.send();
+
+        //4.
+
+        ////============////
+        console.log("@@@");
+        console.log("###");
+
+        //5.
+        //console.log("data: ", data);
+        // if (data.length > 0) {
+        for (let i = 0; i < data.length; i++) {
+          foodGroup.insertAdjacentHTML(
+            "beforeend",
+            `
+            <li>
+                <span>${data[i].class}</span>
+                <span>${data[i].calorie}</span>
+                <p>${data[i].item}</p>
+            </li>
+            `
+          );
+        }
+        // }
+
+        //6.
+        alert("資料 render 結束");
+        console.log("@@@@ the end @@@@");
+      });
+
+      /***
+       *
+       * RESTful -> CRUD
+       *
+       * Create -- Post
+       * Read -- Get
+       * Update -- Put
+       * Delete -- Delete
+       */
+    </script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+ul {
+  width: 360px;
+  padding: 10px;
+  outline: 1px solid #ccc;
+  margin: 0 auto;
+}
+li {
+  padding: 0px 10px;
+  margin-left: 20px;
+  outline: 1px solid #ccc;
+  margin-bottom: 10px;
+  background-color: #f3f3f3;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  &:hover {
+    background-color: #ddd;
+  }
+  &:active {
+    background-color: #bbb;
+  }
+}
+li p {
+  /* flex-grow: 1; */
+  flex-grow: 1;
+  outline: 1px solid #ccc;
+}
+li button {
+  flex-grow: 0;
+}
+.input_wrapper {
+  width: 380px;
+  margin: 50px auto 30px;
+}

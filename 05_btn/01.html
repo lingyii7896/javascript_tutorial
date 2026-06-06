@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        
+        body {
+            background-color: rgb(20, 12, 70);
+        }
+
+        main {
+            border: 1px solid #fff;
+            width: 90%;
+            min-height: 90vh;
+            margin: 5vh auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .on {
+            color: greenyellow;
+            float: left;
+        }
+        .off {
+            color: red;
+            float: right;
+        }
+
+        button {
+            outline: 0;
+            border: 0;
+            background-color: #fff;
+            cursor: pointer;
+
+            /* display: flex;
+            justify-content: space-between;
+            align-items: center; */
+
+            width: 80px;
+            height: 25px;
+
+            border-radius: 50px;
+            box-sizing: content-box;
+            border: 5px solid #fff;
+            padding: 5px 5px;
+            background-color: #333;
+
+            position: relative;
+
+        }
+        
+        .turner {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            /* background-color: orange; */
+            border-radius: 50px;
+
+            position: absolute;
+            top: 0;
+
+            box-sizing: border-box;
+            border: 10px solid #fff;
+            box-shadow: 3px 3px 10px 3px #111;
+
+            background-color: yellowgreen;
+            left: calc(100% - 35px);
+
+            background-color: red;
+            left: 0;
+
+            transition: all 0.5s ease;
+        }
+
+        .btn-active .turner {
+            background-color: yellowgreen;
+            left: calc(100% - 35px);
+        }
+
+    </style>
+</head>
+<body>
+    <main>
+        <button id="buttonX">
+            <b class="turner"></b>
+            <b class="on">ON</b>
+            <b class="off">OFF</b>
+        </button>
+    </main>
+    <script>
+        let buttonX = document.getElementById("buttonX")
+
+        // --- 1. 設定記錄狀態的變數    
+        //變數的狀態需跟初始按鈕的樣式同步
+        let isButtonXOn = false
+        
+
+        buttonX.addEventListener("click", function() {
+            // --- 2. 判斷變數的狀態來決定下一步
+            console.log("改變前的 isButtonXOn: ", isButtonXOn)
+
+            if (isButtonXOn === true) {
+                // --- 2.1 改變按鈕的狀態為: OFF
+                isButtonXOn = false
+
+                // --- 3. 執行 btn 的 class 操作
+                buttonX.classList.remove("btn-active")
+            } else {
+                // --- 2.2 改變按鈕的狀態為: ON
+                isButtonXOn = true
+
+                // --- 3. 執行 btn 的 class 操作
+                buttonX.classList.add("btn-active")
+            }
+
+            //
+            console.log("改變後的 isButtonXOn: ", isButtonXOn)
+        })
+    </script>
+</body>
+</html>

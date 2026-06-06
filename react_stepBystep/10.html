@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      crossorigin
+      src="https://unpkg.com/react@17/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.26.0/babel.min.js"></script>
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      #root {
+        height: 100vh;
+        font-size: 16px;
+        text-align: center;
+        padding: 15px;
+      }
+      button {
+        display: inline-block;
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useState, useEffect, useCallback } = React;
+
+      function Counter() {
+        const [count, setCount] = useState(0);
+        const [otherState, setOtherState] = useState(false);
+
+        // 這個函數依賴於 count
+        const increment = useCallback(() => {
+          return count + 1;
+        }, []); //永遠返回 1
+        //}, [count]); //當 count 改變時，返回 count + 1
+
+        // 這個函數不依賴於任何外部變量，所以它的引用永遠不會改變
+        const toggleOtherState = useCallback(() => {
+          setOtherState((prev) => !prev);
+        }, []);
+
+        return (
+          <div>
+            <p>Count: {count}</p>
+            <button onClick={() => setCount(increment())}>Increment</button>
+            <hr />
+            <p>Other state: {String(otherState)}</p>
+            <button onClick={toggleOtherState}>Toggle Other State</button>
+          </div>
+        );
+      }
+
+      function App() {
+        return (
+          <div>
+            <Counter />
+          </div>
+        );
+      }
+
+      ReactDOM.render(<App />, document.getElementById("root"));
+    </script>
+  </body>
+</html>

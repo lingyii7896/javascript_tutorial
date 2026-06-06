@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      p {
+        padding: 10px 30px;
+      }
+      button {
+        padding: 10px;
+      }
+      input {
+        padding: 10px;
+        font-size: 16px;
+      }
+      li {
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        width: 300px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #eee;
+        }
+        &:active {
+          background-color: #ccc;
+        }
+      }
+      /* .fruit-item:first-child {
+        outline: 1px solid orange;
+      } */
+    </style>
+  </head>
+  <body>
+    <p>
+      <input type="text" id="inputer" />
+      <button id="addBtn">add</button>
+    </p>
+    <ul class="fruit-list">
+      <li class="fruit-item">Apple</li>
+      <li class="fruit-item">Banana</li>
+      <li class="fruit-item">Orange</li>
+      <li class="fruit-item">Papaya</li>
+    </ul>
+
+    <script>
+      //review 1
+      //1. 綁定 html 元素進到 js
+      var addBtn = document.getElementById("addBtn");
+      var inputer = document.getElementById("inputer");
+      var fruitList = document.querySelector(".fruit-list");
+
+      //2. 確認元素綁定成功
+      console.log("addBtn:", addBtn);
+      console.log("inputer: ", inputer);
+
+      //3. 讓元素添加 "點擊" 事件
+      //   addBtn.addEventListener("click", function () {
+      //     alert("新增");
+
+      //     //
+      //     console.log(this); //this 是誰 ?
+      //     /**
+      //      * this 是一個動態的值
+      //      * "誰" 被添加了事件 (addEventListener)，this 就是誰
+      //      */
+      //   });
+
+      //review 2 --> 綁定多個元素 (多個相同類型的元素)
+      //1.
+      var fruitItems = document.querySelectorAll(".fruit-item");
+      var fruitX = document.querySelector(".fruit-item");
+
+      //2.
+      console.log("fruitItems: ", fruitItems);
+
+      //3.
+      //   fruitItems[2].addEventListener("click", function () {
+      //     alert("@@@@");
+      //   });
+
+      //3.1
+      for (let i = 0; i < fruitItems.length; i++) {
+        fruitItems[i].addEventListener("click", function () {
+          //
+          //alert("@@@@");
+
+          //
+          console.dir(fruitItems[i]);
+          console.log(fruitItems[i].innerText);
+
+          //
+          var fruitX = fruitItems[i].innerText;
+          alert("this is a " + fruitX);
+        });
+      }
+
+      //3.2 this
+      //   for (let i = 0; i < fruitItems.length; i++) {
+      //     fruitItems[i].addEventListener("click", function () {
+      //       //
+      //       console.log("this: ", this);
+
+      //       //
+      //       console.log(fruitItems[i] === this);
+      //     });
+      //   }
+
+      //   for (let i = 0; i < fruitItems.length; i++) {
+      //     fruitItems[i].addEventListener("click", function () {
+      //       //
+      //       alert(this.innerText);
+      //     });
+      //   }
+
+      //   //
+      //   inputer.addEventListener("input", function () {
+      //     console.log(this.value);
+      //   });
+
+      //3.3 event (縮寫 e)
+
+      //   inputer.addEventListener("input", function (event) {
+      //     //
+      //     console.log("input event: ", event);
+      //   });
+
+      //   inputer.addEventListener("change", function (event) {
+      //     //
+      //     console.log("change event: ", event);
+      //   });
+
+      //   addBtn.addEventListener("click", function (e) {
+      //     //console.log("event: ", event);
+      //     console.log(e.target);
+
+      //     console.log(e.target === this);
+      //   });
+
+      //4.
+      addBtn.addEventListener("click", function () {
+        //
+        //inputer.value 丟進 fruitList
+
+        //
+        //fruitList.innerHTML += "<li>@@@</li>";
+
+        if (inputer.value === "") {
+          alert("需要寫點東西");
+        } else {
+          fruitList.insertAdjacentHTML(
+            "beforeend",
+            `
+            <li class="fruit-item">
+                ${inputer.value}
+            </li>
+            `
+          );
+
+          //alert("")
+        }
+
+        inputer.value = "";
+      });
+    </script>
+  </body>
+</html>

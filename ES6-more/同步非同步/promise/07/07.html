@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        main {
+            width: 90%;
+            margin: 30px auto;
+        }
+    </style>
+    <title>Document</title>
+</head>
+<body>
+<main>
+    <p>Promise 實例對象的深度介紹</p>
+    <p>Promise 的狀態: PromiseState</p>
+    <hr>
+
+    <p>30% be done</p>
+    <button id="btn02">點擊抽獎</button>  
+
+</main>
+<script>
+
+    function randomDone (m, n) {
+        return Math.ceil(Math.random() * (n-m+1)) + m -1;
+    }
+
+
+    document.getElementById('btn02').addEventListener('click', () => {
+
+        const p = new Promise((rsolve, reject) => {
+            setTimeout(() => {
+                let n = randomDone(1, 100);
+                if (n < 31) {
+                    rsolve(n)
+                } else {
+                    reject(n)
+                }
+            }, 1000)
+        })
+
+        p.then(val => {
+                alert( val + '% Done to get ~~ !')
+                console.log(p)
+                    // 將 promise物件印出來看看
+
+            }, res =>{
+                alert( res + '% Fail to get ~~ !')
+                console.log(p)
+                    // 將 promise物件印出來看看
+
+            })
+
+
+    })
+
+//-- 筆記
+/**
+    Promise 實例對象裡面有一個屬性，叫做: PromiseState
+    PromiseState 總共有三: 
+        pending                     ==>   未決定的
+        resolved (也叫 fullfilled)  ==>   成功的
+        rejected                    ==>   失敗的
+
+    PromiseState 不能直接使用，且僅能被改變一次                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+*/    
+</script>
+</body>
+</html>

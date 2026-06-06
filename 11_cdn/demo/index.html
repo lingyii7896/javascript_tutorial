@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/reseter.css/2.0.0/reseter.min.css"
+    />
+    <style>
+      main {
+        width: 90%;
+        margin: 50px auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <ul>
+        <li>Lorem ipsum dolor sit amet consectetur adipisicing elit.</li>
+        <li>Iste quisquam exercitationem distinctio?</li>
+        <li>Reiciendis quam, numquam animi sed autem fugit</li>
+        <li>
+          praesentium nulla modi dignissimos eveniet ullam voluptas fuga nostrum
+          qui id.
+        </li>
+      </ul>
+      <hr />
+      <button id="clickBtn">click me</button>
+    </main>
+
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script>
+      console.log(swal);
+
+      var clickBtn = document.getElementById("clickBtn");
+      clickBtn.addEventListener("click", function () {
+        swal("Hello world!");
+      });
+    </script>
+  </body>
+</html>

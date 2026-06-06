@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .my-list {
+        border: 1px solid #ccc;
+        padding: 10px;
+        width: 75%;
+        margin: 0 auto;
+        list-style: circle inside;
+      }
+
+      .my-list > li {
+        background-color: gray;
+        padding: 10px;
+        margin-bottom: 5px;
+        color: #ccc;
+        cursor: pointer;
+      }
+      .my-list > li:hover {
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="box">
+      <br /><br />
+      <input type="text" id="list-input" placeholder="input li value" />
+      <input type="button" value="add" id="list-input-btn" />
+      <hr />
+      <ul id="my-list" class="my-list">
+        <li>做家事</li>
+        <li>洗衣服</li>
+        <li>買菜做飯</li>
+      </ul>
+    </div>
+    <p>
+      如何動態新增，並使新增元素綁定 function ?
+      <br />
+    </p>
+
+    <!-- <script>
+      let lists = document.querySelectorAll('.my-list li')
+      let btn = document.getElementById('list-input-btn')
+      let myInput = document.getElementById('list-input')
+      let myList = document.getElementById('my-list')
+
+
+      btn.addEventListener('click', function() {
+        myList.insertAdjacentHTML('afterbegin', `
+        <li> ${myInput.value}</li>
+        `)
+        // lists = document.querySelectorAll('.my-list li')
+        // lists.forEach(li => {
+        //   li.addEventListener('click', function() {
+        //     alert(`${li.innerText}`)
+        //   })
+        //   //li.onclick = () => {alert(`${li.innerText}`)}
+        // })
+        let newLi = document.querySelectorAll('.my-list li')[0]
+        newLi.addEventListener('click', function() {
+          alert(`${newLi.innerText}`)
+        })
+      })
+
+      lists.forEach(li => {
+        li.addEventListener('click', function() {
+          alert(`${li.innerText}`)
+        })
+       //li.onclick = () => {alert(`${li.innerText}`)}
+      })
+
+
+
+
+      //-------
+
+      // for (let index = 0; index < lists.length; index++) {
+      
+      //     lists[index].addEventListener('click', function() {
+
+      //     alert(lists[index].innerText)
+      //   })
+      // }
+      console.log(lists)
+    </script> -->
+    <script>
+      let lists = document.querySelectorAll('.my-list li')
+      let btn = document.getElementById('list-input-btn')
+      let myInput = document.getElementById('list-input')
+      let myList = document.getElementById('my-list')
+
+      btn.addEventListener('click', function() {
+        myList.insertAdjacentHTML('afterbegin', `
+        <li> ${myInput.value}</li>
+        `)
+      })
+
+      myList.addEventListener('click', function(e) {
+        if(e.target.className === 'my-list') return
+        alert(e.target.innerText)
+      })
+    </script>
+  </body>
+</html>

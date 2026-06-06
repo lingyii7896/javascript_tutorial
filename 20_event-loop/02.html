@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+			event loop 事件輪循模型
+			<div id="container"></div>
+		</main>
+    <script>
+      //microtask
+      //what is microtask?
+      //microtask is a queue that stores microtasks.
+      //like: promise, mutation observer, process.nextTick
+
+      //macrotask
+      //what is macrotask?
+      //macrotask is a queue that stores macrotasks.
+      //like: setTimeout, setInterval, setImmediate, requestAnimationFrame, I/O, UI rendering, Ajax, addEventListener
+
+      //dom render
+      //what is dom render?
+      //dom render is a queue that stores dom render tasks.
+      //like: dom render
+
+      /**
+			 JavaScript的事件循環(Event Loop)是一種處理異步操作的機制，它確保代碼的執行順序符合特定的規則。以下是JavaScript事件循環中的一般順序：
+
+				1. 執行同步代碼：事件循環首先執行當前的同步代碼塊。這些是連續的、沒有異步操作的代碼。
+
+				2. 執行微任務(Microtasks)：在同步代碼執行完成後，事件循環會執行所有的微任務。微任務通常包括Promise的回調函數、MutationObserver的回調函數等。
+
+				3. 執行渲染：如果有需要更新瀏覽器的畫面，事件循環會執行渲染操作，將變更反映在用戶界面上。
+
+				4. 執行宏任務(Macrotasks)：在渲染完成後，事件循環會執行宏任務。宏任務包括定時器(Timer)的回調函數、IO操作、事件處理函數等。
+
+				5. 重複循環：一旦執行完當前的事件循環，它會再次開始下一個事件循環，重複上述步驟。
+
+				需要注意的是，當事件循環執行微任務時，不會中斷執行，而是會一直遞歸地執行所有的微任務，直到微任務隊列清空為止。這意味著微任務具有優先級，優先於宏任務的執行。
+				另外，值得一提的是，事件循環的順序可能會因為宿主環境而有所不同。在瀏覽器環境中，事件循環可能與HTML5規範中所定義的事件循環有所差異，具體取決於瀏覽器的實現方式。
+			*/
+
+      //test
+			const container = document.getElementById("container");
+
+			const p1 = "<p>這是一段文字 1</p>"
+			const p2 = "<p>這是一段文字 2</p>"
+			const p3 = "<p>這是一段文字 3</p>"
+
+			//Try: render DOM  ---> 3
+			container.innerHTML = p1;
+			container.innerHTML += p2;
+			container.innerHTML += p3;
+
+			console.log("length：", container.children.length);	//同步 function
+
+			//Try: macrotask ---> 4
+			setTimeout(() => {
+				const length = container.children.length;
+				console.log(`call macrotask ${length}`);
+				alert(`call macrotask ${length}`);
+			}, 0);
+
+			//Try: microtask ---> 2
+			Promise.resolve().then(() => {
+				const length = container.children.length;
+				console.log(`call microtask ${length}`);
+				alert(`call microtask ${length}`);
+			});
+			
+
+    </script>
+  </body>
+</html>

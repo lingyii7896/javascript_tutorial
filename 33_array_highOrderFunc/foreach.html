@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      foreach
+      <button id="btn">click</button>
+    </main>
+    <script>
+      var fruits = ["apple", "orange", "banana", "lemon", "watermelon"];
+
+      //呼叫所有的 array item
+      fruits.forEach((f, i) => {
+        console.log(f, i);
+      });
+
+      //
+      var arr = [];
+
+      fruits.forEach((f, i) => {
+        arr.push(f + "_fruit");
+      });
+    </script>
+  </body>
+</html>

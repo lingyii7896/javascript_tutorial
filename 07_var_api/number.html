@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    數字型別
+
+    当谈论 JavaScript 中的数字类型时，主要有以下几个方面需要考虑 : 数字类型、内置属性和内置方法。
+
+    1. 数字类型 (Number Type) :
+    - 整数 (Integers) :例如，`42` 或 `-10`
+    - 浮点数 (Floating-Point Numbers) :例如，`3.14` 或 `-0.5`
+    - NaN (Not-a-Number) :表示非数字值的特殊值
+    - Infinity : 表示正无穷大或负无穷大的特殊值
+
+    2. 内置属性 (Built-in Properties) :
+    - Number.MAX_VALUE : 表示 JavaScript 中的最大数值
+    - Number.MIN_VALUE : 表示 JavaScript 中的最小正数值
+    - Number.NaN : 表示非数字值
+    - Number.POSITIVE_INFINITY : 表示正无穷大
+    - Number.NEGATIVE_INFINITY : 表示负无穷大
+
+    3. 内置方法 (Built-in Methods) :
+    - Number.toString() : 将数字转换为字符串
+    - Number.toFixed() : 将数字转换为指定小数位数的字符串表示形式
+    - Number.toPrecision() : 将数字转换为指定有效位数的字符串表示形式
+    - Number.parseInt() : 将字符串转换为整数
+    - Number.parseFloat() : 将字符串转换为浮点数
+    - Number.isNaN() : 检查一个值是否为 NaN
+    - Number.isFinite() : 检查一个值是否为有限数
+
+    除了上述提到的数字类型、内置属性和内置方法之外，
+    JavaScript 还提供了其他用于数字处理的内置函数和数学对象 [如 Math 对象] ，可以进行更高级的数字操作和计算。
+
+
+    当涉及到数字操作和计算时，JavaScript 的 Math 对象提供了许多有用的方法。以下是 Math 对象的一些常用方法 :
+
+    1. Math.floor(x) : 返回小于或等于 x 的最大整数。
+    ```
+    Math.floor(3.7); // 3
+    Math.floor(-2.1); // -3
+    ```
+
+    2. Math.ceil(x) : 返回大于或等于 x 的最小整数。
+    ```
+    Math.ceil(3.2); // 4
+    Math.ceil(-2.8); // -2
+    ```
+
+    3. Math.round(x) : 将 x 四舍五入为最接近的整数。
+    ```
+    Math.round(3.2); // 3
+    Math.round(3.7); // 4
+    ```
+
+    4. Math.trunc(x) : 去除 x 的小数部分，返回整数部分。
+    ```
+    Math.trunc(4.9); // 4
+    Math.trunc(-2.5); // -2
+    ```
+
+    5. Math.random() : 返回大于等于 0 且小于 1 的随机浮点数。
+    ```
+    Math.random(); // 0.123456789 (范围在 0 到 1 之间)
+    ```
+
+    6. Math.pow(x, y) : 返回 x 的 y 次幂。
+    ```
+    Math.pow(2, 3); // 8
+    ```
+
+    7. Math.sqrt(x) : 返回 x 的平方根。
+    ```
+    Math.sqrt(16); // 4
+    ```
+
+    8. Math.abs(x) : 返回 x 的绝对值。
+    ```
+    Math.abs(-5); // 5
+    ```
+
+    9. Math.max(x1, x2, ..., xn) : 返回一组数中的最大值。
+    ```
+    Math.max(5, 8, 3); // 8
+    ```
+
+    10. Math.min(x1, x2, ..., xn) : 返回一组数中的最小值。
+    ```
+    Math.min(5, 8, 3); // 3
+    ```
+
+    这只是 Math 对象提供的一小部分方法，还有其他方法可以处理三角函数、对数函数、指数函数等。您可以根据具体需求查阅 JavaScript 的 Math 对象文档以获取更详细的信息。
+
+    <script>
+        //1. 
+        const maxNumber = Number.MAX_VALUE;
+        console.log(maxNumber); // 输出 : 1.7976931348623157e+308
+
+        // 进行比较
+        const number1 = 1.5;
+        if (number1 < maxNumber) {
+            console.log("number1 是一个较小的数");
+        }
+
+        const number2 = Infinity;
+        if (number2 > maxNumber) {
+            console.log("number2 是一个较大的数");
+        }
+
+
+        //2.
+        const number = 3.14159;
+        const fixedNumber = number.toFixed(2);
+        console.log(fixedNumber); // 输出 : 3.14
+        console.log(typeof fixedNumber); // 输出 : string
+
+    </script>
+</body>
+
+</html>

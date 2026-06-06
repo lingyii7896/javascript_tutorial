@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      canvas {
+        display: block;
+        margin: 50px auto;
+        outline: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d"); // context
+
+      //
+      canvas.width = 1200; //no px
+      canvas.height = 1500;
+
+      //
+      (() => {
+        //
+        ctx.beginPath(); //
+
+        for (let i = 0; i < 30; i++) {
+          let pos = i * 50; // 24*50 = 1200
+
+          //y line
+          ctx.moveTo(pos, 0);
+          ctx.lineTo(pos, 1500);
+
+          ctx.fillText(pos, pos + 5, 10);
+
+          //x line
+          ctx.moveTo(0, pos);
+          ctx.lineTo(1200, pos);
+
+          ctx.fillText(pos, 5, pos + 10);
+        }
+        ctx.closePath(); //
+
+        ctx.strokeStyle = "#ddd";
+        ctx.stroke();
+      })();
+
+      //
+      //Draw a line
+      ctx.beginPath();
+      ctx.moveTo(100, 100); //起始點
+      ctx.lineTo(650, 250); //下個點
+      ctx.closePath();
+
+      ctx.strokeStyle = "deepPink"; //線•色
+      ctx.lineWidth = 5; //線•寬
+
+      ctx.stroke(); //draw
+
+      //
+      //Draw a line advanced
+      ctx.beginPath();
+      ctx.moveTo(600, 300);
+      ctx.lineTo(600 + 90, 300 + 200);
+      ctx.lineTo(600 - 125, 300 + 75);
+      ctx.lineTo(600 + 125, 300 + 75);
+      ctx.lineTo(600 - 90, 300 + 200);
+      ctx.lineTo(600, 300);
+      ctx.closePath();
+
+      ctx.strokeStyle = "lightSkyBlue"; //線•色
+      ctx.lineWidth = 5; //線•寬
+      ctx.fillStyle = "dodgerblue"; //圖形•色
+
+      //draw
+      ctx.fill(); //圖形著色
+      ctx.stroke();
+
+      //綜合練習
+      //七巧板 Tangram
+      //
+      //tangram outline
+      let tangram_outline = { x: 200, y: 600 };
+
+      let { x: tx, y: ty } = tangram_outline;
+      ctx.beginPath();
+
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(tx + 800, ty + 0);
+      ctx.lineTo(tx + 800, ty + 800);
+      ctx.lineTo(tx + 0, ty + 800);
+      ctx.lineTo(tx, ty);
+
+      ctx.closePath();
+
+      ctx.strokeStyle = "#aaa"; //線•色
+      ctx.lineWidth = 1; //線•寬
+      ctx.stroke();
+      // ctx.fillStyle = "lightYellow"; //圖形•色
+      // ctx.fill(); //圖形著色
+
+      //
+      //tangram details
+      let tangrams = [
+        {
+          path: [
+            { x: 0, y: 0 },
+            { x: 0, y: 800 },
+            { x: 400, y: 400 },
+            { x: 0, y: 0 },
+          ],
+          fill: "#A0EEE1",
+        },
+        {
+          path: [
+            { x: 0, y: 0 },
+            { x: 800, y: 0 },
+            { x: 400, y: 400 },
+            { x: 0, y: 0 },
+          ],
+          fill: "#19CAAD",
+        },
+        {
+          path: [
+            { x: 800, y: 0 },
+            { x: 800, y: 400 },
+            { x: 600, y: 600 },
+            { x: 600, y: 200 },
+            { x: 800, y: 0 },
+          ],
+          fill: "#F4606C",
+        },
+        {
+          path: [
+            { x: 600, y: 200 },
+            { x: 600, y: 600 },
+            { x: 400, y: 400 },
+            { x: 600, y: 200 },
+          ],
+          fill: "yellow",
+        },
+        {
+          path: [
+            { x: 600, y: 200 },
+            { x: 600, y: 600 },
+            { x: 400, y: 400 },
+            { x: 600, y: 200 },
+          ],
+          fill: "#ECAD9E",
+        },
+        {
+          path: [
+            { x: 400, y: 400 },
+            { x: 600, y: 600 },
+            { x: 400, y: 800 },
+            { x: 200, y: 600 },
+            { x: 400, y: 400 },
+          ],
+          fill: "#E6CEAC",
+        },
+      ];
+
+      tangrams.forEach((item) => {
+        ctx.beginPath();
+        item.path.forEach((item, i) => {
+          if (i === 0) ctx.moveTo(tx + item.x, ty + item.y);
+          if (i !== 0) ctx.lineTo(tx + item.x, ty + item.y);
+        });
+        ctx.closePath();
+
+        ctx.fillStyle = item.fill; //圖形•色
+        ctx.fill(); //圖形著色
+      });
+    </script>
+  </body>
+</html>

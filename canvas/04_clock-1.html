@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      canvas {
+        display: block;
+        margin: 50px auto;
+        outline: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <script src="./00_nums.js"></script>
+    <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d"); // context
+
+      //
+      canvas.width = 1600; //no px
+      canvas.height = 1800; //線多畫，會隱藏， OK的
+
+      //
+      (() => {
+        ctx.beginPath(); //
+
+        for (let i = 0; i < 50; i++) {
+          let pos = i * 50; // 24*50 = 1200
+
+          //y line
+          ctx.moveTo(pos, 0);
+          ctx.lineTo(pos, 1800);
+
+          ctx.fillText(pos, pos + 5, 10);
+
+          //x line
+          ctx.moveTo(0, pos);
+          ctx.lineTo(1800, pos);
+
+          ctx.fillText(pos, 5, pos + 10);
+        }
+        ctx.closePath(); //
+
+        ctx.strokeStyle = "#ddd";
+        ctx.stroke();
+      })();
+
+      //正式開始
+      //
+      nums
+        .filter((e, i) => i < 11)
+        .forEach((n, ni) => {
+          //0,1,2,3,4
+
+          n.forEach((l, li) => {
+            //[0,0,1,1,0], [0,0,1,1,1]
+
+            l.forEach((t, ti) => {
+              //0,0,1
+
+              ctx.beginPath(); //
+              if (t === 1)
+                ctx.arc(
+                  25 + ti * 50 + (50 + (ni % 4) * 8 * 50),
+                  25 + li * 50 + (50 + Math.floor(ni / 4) * 550),
+                  20,
+                  0,
+                  2 * Math.PI
+                );
+              ctx.closePath(); //
+              ctx.strokeStyle = "#999";
+              ctx.fillStyle = "#ccc"; //圖形•色
+              ctx.fill(); //fill
+              ctx.stroke();
+            });
+          });
+        });
+    </script>
+  </body>
+</html>

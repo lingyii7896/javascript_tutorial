@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+		<header>
+			<button class="my-button">click me</button>
+			<hr>
+		</header>
+		<main>
+			<!-- comp -->
+			<my-button></my-button>
+			<my-button></my-button>
+
+			<!-- temp -->
+			<template>
+				<style>
+					.my-button {
+						display: inline-block;
+						border-radius: 5px;
+						outline: 0;
+						border: 0;
+						cursor: pointer;
+						background-color: slateblue;
+						color: #fff;
+						padding: 8px 10px;
+						&:hover {
+							background-color: darkslateblue;
+						}
+						&:active {
+							background-color: darkblue;
+						}
+					}
+				</style>
+				<button class="my-button">hello world</button>
+				<script>
+					(() => console.log("~~~ hello world ~~~"))()
+				</script>
+			</template>
+
+		</main>
+		<script>
+			class MyButton extends HTMLElement {
+				constructor() {
+					super();
+					const template = document.querySelector("template");
+					this.appendChild(template.content.cloneNode(true));
+				}
+			}
+			customElements.define("my-button", MyButton);
+		</script>
+		<script>
+			/**
+			 * 
+			 * <template> 標籤是 Web 組件技術中的一部分，
+	     * 它允許你在你的文檔中聲明一段尚未渲染的 HTML。以下是 <template> 的一些主要特性：
+			 * 
+			 * 1. 非活躍的內容：
+			 *    <template> 標籤內的所有內容在頁面加載時都不會被渲染。
+			 *    這意味著任何包含的腳本、樣式或標記都不會影響頁面，除非它被明確地插入 DOM 中。
+			 * 
+			 * 2. 不會執行腳本：
+			 *    如果在 <template> 內放置了 <script> 標籤，當頁面加載時該腳本不會執行。
+			 * 
+			 * 3. 獨立的上下文：在 <template> 中的內容不屬於主文檔的 DOM。
+			 *    它有自己的 document fragment，可以通過 template.content 訪問。
+			 * 
+			 * 4. 可重用：
+			 *    可以多次使用 <template> 內的內容，
+			 *    每次都創建新的 DOM 實例。這在 Web 組件和其他模板驅動的場景中非常有用。
+			 * 
+			 * 5. 通用性：
+			 *    除了 Web 組件之外，<template> 也可以與其他 JavaScript 框架和庫一起使用，
+			 *    提供一種將重複的 HTML 內容隔離並通用的方法。
+			 * 
+			 * 問題：內容怎麼都一樣怎麼辦？
+			*/
+		</script>
+	</body>
+</html>

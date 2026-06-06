@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>for loop</main>
+    <script>
+      var fruits = ["apple", "orange", "banana", "lemon", "watermelon"];
+
+      //呼叫所有的 array item
+      for (let i = 0; i < fruits.length; i++) {
+        //console.log(fruits[i]);
+      }
+
+      //"apple" => "apple_fruit", "orange" => "orange_fruit", ...
+      let array = [];
+
+      for (let i = 0; i < fruits.length; i++) {
+        array.push(fruits[i] + "_fruit");
+      }
+    </script>
+  </body>
+</html>

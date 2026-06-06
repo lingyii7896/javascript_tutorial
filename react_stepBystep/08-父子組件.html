@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      crossorigin
+      src="https://unpkg.com/react@17/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.26.0/babel.min.js"></script>
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      #root {
+        height: 100vh;
+        font-size: 16px;
+        text-align: center;
+        padding: 15px;
+
+        & nav {
+          display: block;
+          text-align: left;
+          margin: 10px;
+          border: 1px solid #ddd;
+          padding: 10px;
+          & button {
+            padding: 0 10px;
+            margin-right: 10px;
+          }
+          & b {
+            display: inline-block;
+            margin: 0 10px;
+            width: 60px;
+            text-align: center;
+            background-color: #ddd;
+          }
+          & i {
+            cursor: pointer;
+          }
+        }
+        & ul {
+          list-style-type: square;
+          margin: 10px;
+          border: 1px solid #ddd;
+          padding: 10px;
+        }
+
+        & li {
+          margin: 10px;
+          padding: 10px;
+          border: 1px solid #ccc;
+          width: 400px;
+          cursor: pointer;
+          & b {
+            &:nth-child(2) {
+              display: inline-block;
+              margin: 0 10px;
+              width: 60px;
+              text-align: center;
+              background-color: #ddd;
+            }
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      function Counter(props) {
+        const { id, number, fn } = props;
+        const [count, setCount] = useState(props.number);
+
+        useEffect(() => {
+          console.log(props);
+        }, []);
+
+        useEffect(() => {
+          if (count === number) return;
+          fn(count, id);
+        }, [count]);
+
+        return (
+          <li>
+            <b onClick={() => setCount(count + 1)}> + </b>
+            <b>{count}</b>
+            <b onClick={() => setCount(count - 1)}> - </b>
+          </li>
+        );
+      }
+
+      function List() {
+        const [num, setNum] = useState(100);
+
+        const [numberArray, setNumberArray] = useState([
+          { id: "n1", number: 10, fn: doSetNumberArray },
+        ]);
+
+        function doSetNumberArray(val, id) {
+          console.log("val, id", val, id);
+          setNumberArray((arr) =>
+            arr.map((item) =>
+              item.id === id ? { ...item, number: val } : item
+            )
+          );
+        }
+
+        return (
+          <div>
+            <nav>
+              Total number{" "}
+              <b>{numberArray.reduce((a, c) => a + c.number, 0)}</b>
+            </nav>
+            <nav>
+              <button
+                onClick={() =>
+                  setNumberArray((arr) => [
+                    ...arr,
+                    {
+                      id: `${new Date().getTime()}`,
+                      number: num,
+                      fn: doSetNumberArray,
+                    },
+                  ])
+                }
+              >
+                add counter
+              </button>
+              <i onClick={() => setNum(num + 1)}>+</i>
+              <b>{num}</b>
+              <i onClick={() => setNum(num - 1)}>-</i>
+            </nav>
+            <ul>
+              {numberArray.map((number) => (
+                <Counter key={number.id} {...number} />
+              ))}
+            </ul>
+          </div>
+        );
+      }
+
+      function App() {
+        return (
+          <div>
+            <p>counter test</p>
+            <List />
+          </div>
+        );
+      }
+
+      ReactDOM.render(<App />, document.getElementById("root"));
+    </script>
+  </body>
+</html>

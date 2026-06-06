@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        background-color: #eee;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .card {
+        outline: 1px solid orange; /* 無效 */
+      }
+      custom-card {
+        display: inline-block; /* 有效 */
+        outline: 1px solid dodgerblue; /* 有效，且蓋過組件內的 :host selector */
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <custom-card
+        card_title="【遠離視力無感陷阱】拒絕視力小偷 別讓青光眼偷走眼力！"
+        card_src="https://warehouse.kaik.network/course/cover_photo/f224484f-3548-4c98-8911-d6b2984f6e8e/053859b5-c210-42bc-89d9-0e6c653c8209.png"
+      ></custom-card>
+      <custom-card
+        card_title="【免費線上課程】失眠睡不著？睡眠中心專家有解！"
+        card_src="https://warehouse.kaik.network/course/cover_photo/6d9251de-3a12-42d9-bcdd-f45ad3c5c1c4/def3a237-df03-4b7c-88cb-c3cf4ffc4e7e.jpg"
+      ></custom-card>
+    </main>
+    <script>
+      class customCard extends HTMLElement {
+        constructor() {
+          super();
+          //
+          this.attachShadow({ mode: "open" }); //添加 shadowRoot
+
+          this.template = document.createElement("template");
+          this.template.innerHTML = `
+						<div class="card">
+							<picture>
+								<img src="https://warehouse.kaik.network/course/cover_photo/923f7e59-f3d8-4560-ae20-888c14e0b93c/37d4ef35-c6ba-46f8-b334-8471a1daa2fb.jpg">
+							</picture>
+							<article>
+								<h3>Web Components</h3>
+								<ul>
+									<li>Shadow DOM</li>
+									<li>Custom Elements</li>
+									<li>HTML Templates</li>
+								</ul>
+							</article>
+						</div>
+           `;
+
+          this.styles = document.createElement("style");
+          this.styles.textContent = `
+            :host {
+              background-color: lightblue;
+              outline: 1px solid red;  /* 這裡的 outline 會被 custom-card 的 outline 蓋掉 */
+            }
+						.card {
+							width: 360px;
+							height: 420px;
+							border-radius: 10px;
+							box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+							margin: 20px;
+								& img {
+									max-width: 100%;
+								}
+								& article {
+									padding: 20px;
+								}
+								& h3 {
+									margin: 0 0 10px;
+									font-size: 24px;
+								}
+								& li {
+									font-size: 18px;
+									line-height: 1.5;
+									margin-bottom: 10px;
+								}
+						}
+					`;
+
+          //添加 shadowRoot 之後的寫法
+          this.shadowRoot.appendChild(this.template.content.cloneNode(true));
+          this.shadowRoot.appendChild(this.styles);
+        }
+
+        connectedCallback() {
+          //
+          this.shadowRoot.querySelector("h3").textContent =
+            this.getAttribute("card_title");
+          this.shadowRoot.querySelector("img").src =
+            this.getAttribute("card_src");
+        }
+      }
+
+      customElements.define("custom-card", customCard);
+    </script>
+    <script>
+      /**
+       *
+       */
+    </script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    what is this?
+    <script>
+			function callName() {
+				console.log("this.name：", this.name);
+				console.log("this：", this);
+			}
+			const person = {
+				name: "John",
+				age: 20,
+				callName: callName,
+			};
+
+			// test
+			// callName() //this.name： undefined //this： Window
+			// person.callName();
+
+			const company = {
+				name: "Apple",
+				age: 40,
+				callName: callName,
+				owner: {
+					name: "Steve",
+					age: 50,
+					callName: callName,
+				}
+			}
+			
+			// test
+			//company.callName()
+			//company.owner.callName()
+
+			//test
+			// const doCallName = person.callName;
+			// doCallName(); //this.name： undefined //this： Window
+
+			//notes
+			//this is a keyword that refers to the object that it belongs to.
+			//this is not a fixed value. It depends on how the function is called.
+			//被決定的時機點：執行時
+
+			//this 取決於在哪個物件下被呼叫
+			//this 脫離不了物件的範圍
+			//this 是用參考值的方式儲存&傳遞
+
+		</script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day.js Example</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.10.7/dayjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.10.7/plugin/utc.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.10.7/plugin/timezone.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+    <script>
+      // 激活 UTC 和时区插件
+      dayjs.extend(dayjs_plugin_utc);
+      dayjs.extend(dayjs_plugin_timezone);
+    </script>
+  </head>
+  <body>
+    <h1>Day.js Example</h1>
+    <div id="output"></div>
+    <script>
+      // 使用 Day.js 常用 API
+      const now = dayjs();
+      console.log(now);
+
+      const formattedDate = now.format("YYYY-MM-DD HH:mm:ss");
+      console.log(formattedDate);
+
+      const addDays = now.add(5, "day").format("YYYY-MM-DD");
+      console.log(addDays);
+
+      const subtractDays = now.subtract(3, "day").format("YYYY-MM-DD");
+
+      const startOfMonth = now.startOf("month").format("YYYY-MM-DD");
+
+      const endOfMonth = now.endOf("month").format("YYYY-MM-DD");
+
+      // 使用 Day.js 处理时区
+      const newYorkTime = dayjs()
+        .tz("America/New_York")
+        .format("YYYY-MM-DD HH:mm:ss");
+      const londonTime = dayjs()
+        .tz("Europe/London")
+        .format("YYYY-MM-DD HH:mm:ss");
+
+      document.getElementById("output").innerHTML = `
+            <p>Current Date and Time: ${formattedDate}</p>
+            <p>Date after 5 days: ${addDays}</p>
+            <p>Date 3 days ago: ${subtractDays}</p>
+            <p>Start of this month: ${startOfMonth}</p>
+            <p>End of this month: ${endOfMonth}</p>
+            <p>Current time in New York: ${newYorkTime}</p>
+            <p>Current time in London: ${londonTime}</p>
+        `;
+    </script>
+  </body>
+</html>

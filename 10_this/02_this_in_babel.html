@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    what is this?
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.26.0/babel.min.js"></script>
+    <script  type="text/babel">
+			function callName() {
+				console.log("this.name：", this && this.name);
+				console.log("this：", this);
+			}
+			const person = {
+				name: "John",
+				age: 20,
+				callName: callName,
+			};
+
+			// test
+			callName() 
+
+			/**
+			 * babel 預設開啟嚴格模式，所以
+			 * this 在 babel 裡，最終禁止指向使用 window
+			*/
+		</script>
+  </body>
+</html>

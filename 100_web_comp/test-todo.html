@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ToDo List with Web Components</title>
+    <script>
+      // 定義 todo-item 元素
+      class TodoItem extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: "open" });
+        }
+
+        connectedCallback() {
+          this.render();
+        }
+
+        render() {
+          this.shadowRoot.innerHTML = `
+          <style>
+            .item {
+              display: flex;
+              align-items: center;
+              margin-bottom: 10px;
+            }
+            .text {
+              margin-right: 10px;
+            }
+          </style>
+          <div class="item">
+            <span class="text">${this.getAttribute("text")}</span>
+            <button>刪除</button>
+          </div>
+        `;
+
+          this.shadowRoot
+            .querySelector("button")
+            .addEventListener("click", () => {
+              this.remove();
+            });
+        }
+      }
+
+      // 定義 todo-list 元素
+      class TodoList extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: "open" });
+          this.items = [];
+        }
+
+        connectedCallback() {
+          this.render();
+        }
+
+        addItem(text) {
+          this.items.push(text);
+          this.render();
+        }
+
+        render() {
+          this.shadowRoot.innerHTML = `
+          <style>
+            #list {
+              padding: 0;
+              margin: 0;
+            }
+          </style>
+          <ul id="list">
+            ${this.items
+              .map((item) => `<li><todo-item text="${item}"></todo-item></li>`)
+              .join("")}
+          </ul>
+        `;
+        }
+      }
+
+      customElements.define("todo-item", TodoItem);
+      customElements.define("todo-list", TodoList);
+    </script>
+  </head>
+  <body>
+    <h1>ToDo List</h1>
+    <input id="newItem" type="text" placeholder="新增項目" />
+    <button id="add">新增</button>
+    <todo-list id="list"></todo-list>
+
+    <script>
+      const list = document.getElementById("list");
+      const newItem = document.getElementById("newItem");
+      const addButton = document.getElementById("add");
+
+      addButton.addEventListener("click", () => {
+        const text = newItem.value;
+        if (text) {
+          list.addItem(text);
+          newItem.value = "";
+        }
+      });
+    </script>
+  </body>
+</html>

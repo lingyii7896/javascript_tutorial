@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* body {
+        background-color: #333;
+      } */
+      * {
+        font-family: Arial, Helvetica, sans-serif;
+        /* color: #ccc; */
+      }
+      button {
+        color: #666;
+      }
+      main {
+        width: 95%;
+        margin: 5px auto;
+      }
+      .col {
+        height: 40px;
+      }
+      .col b {
+        line-height: 40px;
+        font-weight: normal;
+        margin-right: 15px;
+      }
+
+      ul {
+        padding: 0;
+        border: 1px solid #ccc;
+        width: 60%;
+        min-width: 350px;
+      }
+      li {
+        border: 1px solid #ccc;
+        width: 100%;
+        height: 40px;
+        line-height: 40px;
+        list-style: none;
+      }
+      .tryNum {
+        letter-spacing: 2px;
+        font-size: 24px;
+        padding: 0 3px;
+        margin-right: 15px;
+        color: #666;
+      }
+      i {
+        vertical-align: baseline;
+        text-decoration: underline;
+        color: gray;
+      }
+      i b {
+        margin-left: 5px;
+      }
+      .stop {
+        pointer-events: none;
+        filter: brightness(0.7);
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>猜數字遊戲</p>
+      <button id="start">開始遊戲</button>
+      <button id="show" class="stop">查看答案</button>
+      <hr />
+      <p class="col">
+        <b>遊戲答案</b>
+        <b id="gameNum">????</b>
+      </p>
+      <p class="col">
+        <b>輸入數字</b>
+        <input type="text" id="tryNum" value="" class="stop" />
+        <button id="sendTry" class="stop">送出</button>
+      </p>
+
+      <ul class="tryGroup">
+        <!-- <li>
+          <b class="tryNum">1235</b>
+          <i> <b class="fitA">1</b>A <b class="fitB">2</b>B </i>
+        </li> -->
+      </ul>
+    </main>
+
+    <script>
+      //-- varible
+      const start = document.getElementById("start");
+      const show = document.getElementById("show");
+      const gameNum = document.getElementById("gameNum");
+      const tryNum = document.getElementById("tryNum");
+      const sendTry = document.getElementById("sendTry");
+      const tryGroup = document.querySelector(".tryGroup");
+
+      let isInputAct = false;
+      let answer = "";
+      let guess = "";
+
+      let a = 0;
+      let b = 0;
+
+      //-- function
+      function setTryGroupItem() {
+        if (guess.toString().length !== 4) return alert("數字總共需要 4 個");
+
+        checkGuess(answer.toString().split(""), guess.toString().split(""));
+
+        tryGroup.insertAdjacentHTML(
+          "afterbegin",
+          `
+        <li>
+          <b class="tryNum">${guess}</b>
+          <i>
+            <b class="fitA">${a}</b>A
+            <b class="fitB">${b}</b>B
+          </i>
+        </li>
+        `
+        );
+        guess = "";
+        tryNum.value = "";
+        a = 0;
+        b = 0;
+      }
+
+      function checkGuess(ans, gus) {
+        let answerA = [...ans];
+        let guessA = [...gus];
+
+        let answerB = [...ans];
+        let guessB = [...gus];
+
+        for (let i = 0; i < 4; i++) {
+          for (let j = 0; j < 4; j++) {
+            if (guessA[i] == answerA[j] && i == j) {
+              a++;
+              answerB[j] = 999;
+              guessB[i] = 999;
+            }
+          }
+        }
+
+        answerB = answerB.filter((el) => el !== 999);
+        guessB = guessB.filter((el) => el !== 999);
+        //console.log(answerB, guessB);
+
+        guessB.forEach((gus) => {
+          //indexOf
+          if (answerB.findIndex((ans) => ans == gus) !== -1) {
+            b++;
+            answerB[answerB.findIndex((ans) => ans == gus)] = 999;
+          }
+        });
+
+        if (a == 4) {
+          alert("恭喜猜對了");
+          gameNum.innerText = answer;
+          tryNum.blur();
+          tryNum.classList.add("stop");
+          sendTry.classList.add("stop");
+          show.classList.add("stop");
+
+          start.classList.remove("stop");
+        } else {
+          alert(`${a}A & ${b}B`);
+        }
+      }
+
+      function getRandom() {
+        return Math.floor(Math.random() * 10);
+      }
+
+      //-- addEventListener
+      tryNum.addEventListener("focus", function () {
+        isInputAct = true;
+      });
+      tryNum.addEventListener("blur", function () {
+        isInputAct = false;
+      });
+      tryNum.addEventListener("input", function (e) {
+        e.target.value = e.target.value.toString().trim();
+        if (
+          isNaN(e.target.value * 10000) ||
+          e.target.value.toString().length > 4
+        ) {
+          e.target.value = guess;
+        }
+        guess = e.target.value;
+      });
+
+      sendTry.addEventListener("click", function () {
+        setTryGroupItem();
+      });
+      document.addEventListener("keyup", function (e) {
+        e.preventDefault();
+        if (!isInputAct) return false;
+        if (e.keyCode !== 13) return false;
+        setTryGroupItem();
+      });
+
+      start.addEventListener("click", function () {
+        answer =
+          `${getRandom()}` +
+          `${getRandom()}` +
+          `${getRandom()}` +
+          `${getRandom()}`;
+        //alert(answer);
+
+        tryNum.classList.remove("stop");
+        sendTry.classList.remove("stop");
+        show.classList.remove("stop");
+
+        start.classList.add("stop");
+        tryGroup.innerHTML = "";
+        gameNum.innerText = "????";
+
+        console.log("答案：", answer);
+      });
+
+      show.addEventListener("click", function () {
+        if (confirm("確定要查看答案嗎 ?")) {
+          gameNum.innerText = answer;
+          tryNum.blur();
+          tryNum.classList.add("stop");
+          sendTry.classList.add("stop");
+          show.classList.add("stop");
+
+          start.classList.remove("stop");
+        }
+      });
+    </script>
+  </body>
+</html>

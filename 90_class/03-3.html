@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class Persion {
+        constructor(name, age) {
+          this.name = name;
+          this.age = age;
+        }
+        sayHello() {
+          console.log(
+            "hello, my name is " + this.name + ",and my age is " + this.age
+          );
+        }
+      }
+      const p1 = new Persion("jack", 18);
+      const p2 = new Persion("rose", 20);
+
+      class Student extends Persion {
+        constructor(name, age, school) {
+          super(name, age);
+          this.school = school;
+          this.career = "學生";
+        }
+        sayHello() {
+          console.log(
+            "hello, my name is " +
+              this.name +
+              ",and my age is " +
+              this.age +
+              " ,and my school is " +
+              this.school +
+              " ,and my career is " +
+              this.career
+          );
+        }
+        doSayHello() {  //重點
+          this.sayHello();
+        }
+      }
+
+      const s1 = new Student("tom", 18, "台大");
+
+      console.log(s1);
+      s1.sayHello();
+      s1.doSayHello();  //重點
+
+      /**
+       * 實例對象如何呼叫原型對象的方法 (其實就是 render() 裡面的 this.props.xxx()
+       * 指向的是實例對象，而不是原型對象)
+       */
+    </script>
+  </body>
+</html>

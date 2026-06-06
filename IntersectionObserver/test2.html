@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    * {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+        background-color: gray;
+    }
+    main {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .list {
+        box-sizing: border-box;
+        width: 70%;
+        height: 70%;
+        background-color: white;
+        padding: 30px;
+        overflow-y: auto;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    .list::-webkit-scrollbar {
+        width: 10px;
+    }
+    .list::-webkit-scrollbar-track {
+        background-color: rgba(0,0,0,0.1);
+    }
+    .list::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        background-color: gray;
+    }
+
+    .item {
+        box-sizing: border-box;
+        width: 90%;
+        margin: 0 auto;
+        border-bottom: 1px solid #ccc;
+        padding: 15px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .item  h5 {
+        line-height: 1.3;
+    }
+    .item h3 {
+        line-height: 1.5;
+    } 
+    .avatar {
+        width: 100px;
+        height: 100px;
+        background-color: #484848;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .avatar + div {
+        margin-left: 15px;
+    }
+    </style>
+</head>
+<body>
+    <main>
+        <ul class="list">
+            <li class="item">
+                <div class="avatar"></div>
+                <div>
+                    <h3>Name</h3>
+                    <h5>
+                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem tenetur odit.rem ipsum dolor sit, amet consectetur
+                    adipisicing elit. Rem tenetur odit
+                    </h5>
+                </div>
+            </li>
+            <li class="item">
+                <div class="avatar"></div>
+                <div>
+                    <h3>Name</h3>
+                    <h5>
+                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem tenetur odit.rem ipsum dolor sit, amet consectetur
+                    adipisicing elit. Rem tenetur odit
+                    </h5>
+                </div>
+            </li>
+            <li class="item">
+                <div class="avatar"></div>
+                <div>
+                    <h3>Name</h3>
+                    <h5>
+                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem tenetur odit.rem ipsum dolor sit, amet consectetur
+                    adipisicing elit. Rem tenetur odit
+                    </h5>
+                </div>
+            </li>
+        </ul>
+    </main>
+
+<script>
+    const ul = document.querySelector("ul");
+    let getTimes = 0
+
+    //一次 20筆項目到 ul中        //模擬 get資料後 render畫面
+    function getMoreItem () {
+        getTimes += 1
+        const fragment = document.createDocumentFragment()
+
+        for (let i = 0; i <= 20; i++) {
+            const item = document.querySelector("li:first-child")
+            const newItem = item.cloneNode(true)
+            newItem.querySelector('h3').innerText += ` 增加 ${getTimes} 次`
+
+            fragment.appendChild(newItem)
+        }
+        ul.appendChild(fragment)
+    };
+
+    const observer = new IntersectionObserver(
+        function (entries, observer) {  //entries 為觀察對象，為一陣列     //observer 為觀察器自己本身
+
+            if (entries[0].isIntersecting) {    //每當目標元素進入畫面後就 getMoreItem (新增20筆)， 並重置觀察的元素
+
+                getMoreItem()
+                observer.unobserve(entries[0].target)   //取消觀察原本的對象
+                observer.observe(document.querySelector("li:nth-last-child(2)"))    //重新觀察倒數第 2個 li
+            }
+        },
+        { root: ul } //觀察窗口為 ul 的元素範圍
+    );
+
+    document.addEventListener("DOMContentLoaded", function() {
+        getMoreItem();
+        observer.observe(document.querySelector("li:nth-last-child(2)"));
+    })
+</script>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!-- css 不重要，裡面是 copy 元氣的內容 -->
+    <link rel="stylesheet" href="./reset.css" />
+    <link rel="stylesheet" href="./index.css" />
+    <style>
+      main {
+        zoom: 0.995;
+        width: 1280px;
+        margin: 0 auto;
+        display: grid;
+        overflow: inherit;
+        grid-gap: 0px;
+        grid-template-columns: 970px 10px 300px;
+        grid-template-rows: auto auto 86px auto auto;
+        margin-bottom: 0px;
+      }
+      .story-page {
+        max-width: 930px;
+        grid-column: 1/2;
+        grid-row: 4/5;
+      }
+      h1 {
+        font-weight: 500;
+        font-family: Noto Sans TC, 黑體-繁, Apple LiGothic Medium, PingFang,
+          微軟正黑體, Microsoft JhengHei, WenQuanYi Zen Hei, helvetica, Arial,
+          sans-serif;
+        letter-spacing: 1px;
+        font-size: 32px;
+      }
+      .story__content {
+        padding-top: 15px;
+        padding-bottom: 15px;
+      }
+      .story__content__time {
+        font-size: 14px;
+        color: #999;
+        padding-right: 10px;
+      }
+      .story__content__author {
+        font-size: 14px;
+        color: #7e7e7e;
+      }
+
+      .story__photo picture {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-bottom: 6px;
+        background-color: transparent;
+        position: relative;
+      }
+      #popupButton {
+        display: inline-block;
+        margin-bottom: 15px;
+        color: #279c3a;
+        font-size: 18px;
+        &:active {
+          color: orange;
+        }
+      }
+      .popup-content {
+        color: #279c3a;
+        text-align: center;
+        & h3 {
+          font-size: 40px;
+          margin: 75px 0 30px;
+        }
+        & p {
+          font-size: 100px;
+          margin-bottom: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 
+      <popup-background>
+        <popup-body x="0" y="0">
+          <div slot="popup-content" class="popup-content">
+            <h3>loading</h3>
+            <p><b></b></p> 
+          </div>
+        </popup-body>
+      </popup-background> 
+    -->
+
+    <!-- main 不重要，裡面是 copy 元氣的內容 -->
+    <main>
+      <section class="grid-page__allot--context story-page">
+        <a href="#" id="popupButton">打開彈窗</a>
+        <h1>
+          健忘、代謝差、便祕...6大初老症狀你中幾項？營養師曝抗老必吃食物，延緩進入初老階段
+        </h1>
+        <section class="story__content">
+          <time class="story__content__time">2023-09-14 17:37:14</time>
+          <span class="story__content__author"> 元氣網 ／ 編輯陳學梅整理 </span>
+        </section>
+        <picture class="" style="aspect-ratio: 1097 / 731">
+          <!-- large size (930) -->
+          <source
+            media="(min-width: 768px)"
+            srcset="
+              https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/07/25/0/23407388.jpg&amp;x=0&amp;y=0&amp;sw=1097&amp;sh=731&amp;s=Y&amp;exp=3600&amp;w=930&amp;nt=1
+            "
+            type="image/webp"
+          />
+          <source
+            media="(min-width: 768px)"
+            srcset="
+              https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/07/25/0/23407388.jpg&amp;x=0&amp;y=0&amp;sw=1097&amp;sh=731&amp;s=Y&amp;exp=3600&amp;w=930
+            "
+            type="image/jpeg"
+          />
+          <!-- small size (640, 768 1.2x) -->
+          <source
+            srcset="
+              https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/07/25/0/23407388.jpg&amp;x=0&amp;y=0&amp;sw=1097&amp;sh=731&amp;s=Y&amp;exp=3600&amp;w=640&amp;nt=1,
+              https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/07/25/0/23407388.jpg&amp;x=0&amp;y=0&amp;sw=1097&amp;sh=731&amp;s=Y&amp;exp=3600&amp;w=768&amp;nt=1 2x
+            "
+            type="image/webp"
+          />
+          <source
+            srcset="
+              https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/07/25/0/23407388.jpg&amp;x=0&amp;y=0&amp;sw=1097&amp;sh=731&amp;s=Y&amp;exp=3600&amp;w=640,
+              https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/07/25/0/23407388.jpg&amp;x=0&amp;y=0&amp;sw=1097&amp;sh=731&amp;s=Y&amp;exp=3600&amp;w=768 2x
+            "
+            type="image/jpeg"
+          />
+          <img
+            src="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/07/25/0/23407388.jpg&amp;x=0&amp;y=0&amp;sw=1097&amp;sh=731&amp;s=Y&amp;exp=3600"
+            alt=""
+          />
+        </picture>
+
+        <section class="story__wrapper">
+          <aside class="story__social story__social--page">
+            <a
+              href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Flab7-health.udn.com%2Fhealth%2Fstory%2F6037%2F7439678"
+              title="分享FB"
+              class="btn-social btn-social--facebook"
+            >
+              <i class="i-fb-round"></i>
+            </a>
+
+            <a
+              href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Flab7-health.udn.com%2Fhealth%2Fstory%2F6037%2F7439678"
+              title="分享Line"
+              class="btn-social btn-social--line"
+            >
+              <i class="i-line"></i>
+            </a>
+
+            <span title="收藏" class="btn-social btn-social--bookmark">
+              <i class="i-bookmark-empty"></i>
+            </span>
+
+            <span title="調整字形大小" class="btn-social btn-social--text">
+              <i class="i-text-size"></i>
+            </span>
+          </aside>
+
+          <article class="story__text">
+            <div class="story__text__wrapper">
+              <!--0-->
+              <p>
+                你有<a
+                  class="story__text__link"
+                  href="/health/tagging/初老?from=contenttag"
+                  rel="201198"
+                  >初老</a
+                >症嗎？是否發現過了30歲之後，開始容易忘東忘西、代謝差、腰酸背痛⋯體力大不如前，<a
+                  class="story__text__link"
+                  href="/health/tagging/初老症狀?from=contenttag"
+                  rel="217864"
+                  >初老症狀</a
+                >變得越來越明顯。營養師高敏敏提醒，過30歲後人體老化是很正常，建議早點注意攝取以下提到的營養(食物)，減緩老化症狀，讓身體保持更好的狀態。
+              </p>
+              <!--1-->
+              <p></p>
+              <h2 class="content_title_1">
+                30歲後身體出現6大症狀+要補充的營養
+              </h2>
+              <p></p>
+              <p>
+                <b
+                  >年過30歲後，容易出現記憶衰退、排便不順、免疫下降、關節卡卡、要酸背痛、代謝變差</b
+                >，可以透過飲食補充營養來減緩老化症狀，來看看初老症狀你中了幾項？
+              </p>
+              <div class="only_mobile">
+                <style>
+                  /*.innity-apps-underlay-ad {z-index: 34 !important; }*/
+                  .innity-apps-underlay-ad ~ .header {
+                    z-index: 35;
+                  }
+                  .innity-apps-underlay-ad ~ .main-content .inline-ads {
+                    background: transparent;
+                  }
+                  #eyeDiv ~ .footer {
+                    position: relative;
+                    z-index: 2;
+                  } /* sizmek_underlay 投遞調整置底 z-index 權重 */
+                  .article-content__editor video {
+                    max-width: 100%;
+                  } /* to be remove */
+                </style>
+                <!-- /129853887/udn.com/2_News/3_News-Mobile/4_News-Mobile-a02 ※Mobile文中大佈告_3000x250※-->
+                <div class="inline-ads">
+                  <div
+                    class="udn-ads udn-ads-300x250 udn-ads--mobile"
+                    id="ads-inline"
+                    style="display: none"
+                  ></div>
+
+                  <div id="underlay-checkpoint"></div>
+                  <!-- innity_underlay直售 -->
+                  <span id="innity-custom-premium-span-9661"></span>
+                  <!-- innity_underlay聯播 -->
+                  <span id="innity-custom-adnetwork-span-67883"></span>
+                </div>
+              </div>
+              <!--2-->
+              <p></p>
+              <h2 class="content_title_2">1.記憶力衰退，經常忘東忘西</h2>
+              <p></p>
+              <p>
+                <b>→該補充的營養：魚油+卵磷脂</b
+                ><br />．魚油：腦部缺乏營養老化，會讓腦部活動力降低，多吃深海魚類補充Omega-3，其中的DHA可以活化腦部細胞。<br />．卵磷脂：大豆類製品的卵磷脂是神經細胞膜的主要成分，多吃不僅能提升記憶力，還能改善女性更年期症狀。
+              </p>
+              <!--3-->
+              <p></p>
+              <h2 class="content_title_2">2.嗯嗯不順 經常卡卡的</h2>
+              <p></p>
+              <p>
+                <b>→該補充的營養：纖維+好油+水，缺一不可</b
+                ><br />．纖維：若有便秘問題，每天建議吃5份以上蔬果(衛福部建議膳食纖維攝取量為25-30克/天)。<br />．好油：適量添加優質脂肪，像是酪梨、堅果類，能增加大便的潤滑度。<br />．水：每天要喝至少1500~2000cc的水，再搭配運動，幫助腸胃蠕動。
+              </p>
+              <!--4-->
+              <p></p>
+              <h2 class="content_title_2">3.免疫下降，經常感冒</h2>
+              <p></p>
+              <p>
+                <b>→該補充的營養：蛋白質+鋅+植化素</b
+                ><br />．蛋白質：製造免疫細胞需要蛋白質參與，建議多補充優質蛋白質(豆類、魚肉)。<br />．鋅：鋅有助於生長發育、維持免疫系統。<br />．植化素：不同顏色的蔬果，都富含不同的植化素功效，能有效抗發炎及抗老化。
+              </p>
+              <!--5-->
+              <p></p>
+              <h2 class="content_title_2">
+                4.關節卡卡活動有異常聲音或沒那麼靈敏
+              </h2>
+              <p></p>
+              <p>
+                <b>→該補充的營養：葡萄糖胺+魚油</b
+                ><br />．葡萄糖胺：關節的軟骨會隨著正常老化，出現磨損的情況，有時可能是生活姿勢有誤，導致關節承受過度壓力。可多攝取葡萄糖胺（是軟骨基質、關節液的主成份之一)，可透過甲殼類、山藥、海藻等等食物攝取。<br />．魚油：魚油具有抗發炎效果，能減少關節發炎的疼痛不適。
+              </p>
+              <!--6-->
+              <p></p>
+              <h2 class="content_title_2">5.腰酸背痛</h2>
+              <p></p>
+              <p>
+                <b>→該補充的營養：鈣+維生素D+鎂</b
+                ><br />．鈣：人因老化導致骨質流失是很正常的，但若是沒有及時補充，老年後會提升骨折風險。可以透過多喝牛奶補充鈣質。<br />．維生素D：吃芝麻、多曬太陽增加維生素D，幫助鈣質吸收。<br />．鎂：而綠色蔬菜也有幫助神經傳導及肌肉運作的功效。
+              </p>
+              <!--7-->
+              <p>
+                最重要的是「加強肌肉量也很重要」，有足夠的肌力才能支撐全身骨骼。
+              </p>
+              <!--8-->
+              <p></p>
+              <h2 class="content_title_2">6.代謝變差</h2>
+              <p></p>
+              <p>
+                <b>→該補充的營養：維生素B群+維生素C+水</b
+                ><br />．維生素B：維生素B在消化食物、製造能量、代謝扮演著重要的角色，可以有效將脂肪、碳水、蛋白質轉變為能量。<br />．維生素C：維生素C可減少自由基的傷害，幫助膠原蛋白等組織合成。<br />．水：水是想維持良好的新陳代謝的必備元素，必不可缺少的就是補充足夠的飲水。調整良好的睡眠作息、充分的運動，可以更好的維持新陳代謝。
+              </p>
+              <!--9-->
+              <p></p>
+              <figure class="text__photo">
+                <picture class="" style="aspect-ratio: 1280 / 853">
+                  <!-- large size (930) -->
+                  <source
+                    media="(min-width: 768px)"
+                    data-srcset="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=930&amp;nt=1"
+                    type="image/webp"
+                    srcset="
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=930&amp;nt=1
+                    "
+                  />
+                  <source
+                    media="(min-width: 768px)"
+                    data-srcset="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=930"
+                    type="image/jpeg"
+                    srcset="
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=930
+                    "
+                  />
+                  <!-- small size (600, 900 1.5x) -->
+                  <source
+                    data-srcset="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=600&amp;nt=1  ,https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=900&amp;nt=1 2x "
+                    type="image/webp"
+                    srcset="
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=600&amp;nt=1,
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=900&amp;nt=1 2x
+                    "
+                  />
+                  <source
+                    data-srcset="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=600  ,https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=900 2x "
+                    type="image/jpeg"
+                    srcset="
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=600,
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=900 2x
+                    "
+                  />
+                  <img
+                    class="lazyloaded"
+                    loading="lazy"
+                    data-src="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600"
+                    alt="<br />圖／ingimage"
+                    src="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/13/0/25090101.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600"
+                  />
+                </picture>
+                <figcaption><br />圖／ingimage</figcaption>
+              </figure>
+              <p></p>
+              <p>
+                看完以上營養師列出初老的6大症狀：記憶衰退、排便不順、免疫下降、關節卡卡、要酸背痛、代謝變差，以及要補充的營養(食物)，知道平日飲食要怎麼吃才能減緩老化症狀，讓身體保持更好的狀態了嗎。
+              </p>
+              <!--10-->
+              <p>
+                高敏敏提醒，人體老化是正常現象，及早注意攝取的營養可以延緩初老症狀，但若你的身體長時間感到不適，還是要及時就醫。你有沒有覺得自己出現「初老」症狀呢？趁早補充營養，從年輕就開始抗老吧。
+              </p>
+              <!--11-->
+              <p></p>
+              <figure class="text__photo">
+                <picture class="" style="aspect-ratio: 1279 / 1280">
+                  <!-- large size (930) -->
+                  <source
+                    media="(min-width: 768px)"
+                    data-srcset="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=930&amp;nt=1"
+                    type="image/webp"
+                    srcset="
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=930&amp;nt=1
+                    "
+                  />
+                  <source
+                    media="(min-width: 768px)"
+                    data-srcset="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=930"
+                    type="image/jpeg"
+                    srcset="
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=930
+                    "
+                  />
+                  <!-- small size (600, 900 1.5x) -->
+                  <source
+                    data-srcset="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=600&amp;nt=1  ,https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=900&amp;nt=1 2x "
+                    type="image/webp"
+                    srcset="
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=600&amp;nt=1,
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=900&amp;nt=1 2x
+                    "
+                  />
+                  <source
+                    data-srcset="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=600  ,https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=900 2x "
+                    type="image/jpeg"
+                    srcset="
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=600,
+                      https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600&amp;w=900 2x
+                    "
+                  />
+                  <img
+                    class="lazyloaded"
+                    loading="lazy"
+                    data-src="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600"
+                    alt='圖/取自<a href="https://www.facebook.com/photo/?fbid=859078932243792&amp;set=a.221070832711275" target="_blank">高敏敏營養師臉書粉絲團</a>'
+                    src="https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/09/14/0/25129725.jpg&amp;x=0&amp;y=0&amp;sw=0&amp;sh=0&amp;exp=3600"
+                  />
+                </picture>
+                <figcaption>
+                  圖/取自<a
+                    href="https://www.facebook.com/photo/?fbid=859078932243792&amp;set=a.221070832711275"
+                    target="_blank"
+                    >高敏敏營養師臉書粉絲團</a
+                  >
+                </figcaption>
+              </figure>
+              <p></p>
+              <p></p>
+              <h2 class="content_title_3">延伸閱讀：</h2>
+              <p></p>
+              <p>
+                ．<a
+                  href="https://health.udn.com/health/story/6008/7281591"
+                  target="_blank"
+                  >抗老怎麼吃？專家點出7個好習慣+10大抗老化食物越吃越年輕</a
+                >
+              </p>
+              <!--12-->
+              <p>
+                ．<a
+                  href="https://health.udn.com/health/story/5976/7410042"
+                  target="_blank"
+                  >每天觀察自己大便！出現4大便是腸胃警訊！醫曝「7便便形態」這種最危險</a
+                >
+              </p>
+              <!--13-->
+              <p>
+                ．<a
+                  href="https://health.udn.com/health/story/6039/5660261"
+                  target="_blank"
+                  >丹麥老年研究中心：臉看起來年輕，真的較長壽！怎麼做才能逆轉老化？</a
+                >
+              </p>
+              <!--14--><!--99-->
+              <section
+                class="keywords"
+                data-gtm-vis-recent-on-screen-101626869_86="1776"
+                data-gtm-vis-first-on-screen-101626869_86="1776"
+                data-gtm-vis-total-visible-time-101626869_86="100"
+                data-gtm-vis-has-fired-101626869_86="1"
+                data-gtm-vis-recent-on-screen-63706640_72="1789"
+                data-gtm-vis-first-on-screen-63706640_72="1789"
+                data-gtm-vis-total-visible-time-63706640_72="100"
+                data-gtm-vis-has-fired-63706640_72="1"
+              >
+                <i
+                  class="i-tag"
+                  data-gtm-vis-has-fired-101626869_86="1"
+                  data-gtm-vis-has-fired-63706640_72="1"
+                ></i>
+                <a
+                  href="/health/tagging/初老症狀"
+                  data-rel="217864"
+                  class="btn-keyword btn-keyword--green"
+                  data-gtm-vis-has-fired-101626869_86="1"
+                  data-gtm-vis-has-fired-63706640_72="1"
+                  >初老症狀</a
+                >
+                <a
+                  href="/health/tagging/初老"
+                  data-rel="201198"
+                  class="btn-keyword btn-keyword--green"
+                  data-gtm-vis-has-fired-101626869_86="1"
+                  data-gtm-vis-has-fired-63706640_72="1"
+                  >初老</a
+                >
+              </section>
+
+              <section class="recommend__wrapper">
+                <!-- article_bottom -->
+              </section>
+
+              <!-- /4576170/news_txtdown ※PC&Mobile_文尾文字※-->
+              <div
+                class="udn-ads ads-all"
+                id="news_txtdown"
+                style="margin-top: 20px; margin-bottom: 20px"
+                data-google-query-id="CP_Pj8mDrIEDFVvSFgUdot8JjA"
+              >
+                <div
+                  id="google_ads_iframe_/4576170/news_txtdown_0__container__"
+                  style="border: 0pt none"
+                >
+                  <iframe
+                    id="google_ads_iframe_/4576170/news_txtdown_0"
+                    name="google_ads_iframe_/4576170/news_txtdown_0"
+                    title="3rd party ad content"
+                    width="1"
+                    height="1"
+                    scrolling="no"
+                    marginwidth="0"
+                    marginheight="0"
+                    frameborder="0"
+                    role="region"
+                    aria-label="Advertisement"
+                    tabindex="0"
+                    style="border: 0px; vertical-align: bottom"
+                    data-load-complete="true"
+                    data-google-container-id="2"
+                  ></iframe>
+                </div>
+              </div>
+              <!-- location: /presenter/ad_nude 22097 -->
+
+              <!-- /4576170/news_520*290 -->
+              <style>
+                #udn-520x290 iframe {
+                  margin: auto;
+                }
+                #udn-520x290 > div {
+                  margin: auto;
+                  display: block !important;
+                  text-align: center;
+                }
+              </style>
+              <div
+                class="udn-ads article-content__ads--video"
+                id="udn-520x290"
+                data-google-query-id="CIDQj8mDrIEDFVvSFgUdot8JjA"
+                style="display: none"
+              >
+                <div
+                  id="google_ads_iframe_/4576170/news_520*290_0__container__"
+                  style="border: 0pt none; width: 520px; height: 0px"
+                ></div>
+              </div>
+              <!-- location: /presenter/ad_nude 22098 -->
+
+              <!-- /129853887/udn.com/2_News/3_News-Mobile/4_News-Mobile-a03 ※Mobile文末大佈告_300x250※-->
+              <style>
+                #ads-Mobile_300x250--article iframe {
+                  margin: auto;
+                }
+                #ads-Mobile_300x250--article > div {
+                  margin: auto;
+                  display: block !important;
+                  text-align: center;
+                }
+              </style>
+              <div
+                class="udn-ads udn-ads--mobile"
+                id="ads-Mobile_300x250--article"
+                style="min-height: 250px; display: none"
+              ></div>
+              <!-- location: /presenter/ad_nude 22103 -->
+
+              <a
+                href="https://www.facebook.com/groups/246948076993817/"
+                class="external-linker"
+                target="_blank"
+              >
+                <img
+                  data-src="https://udn.com/upf/2022_health/sns/fb_800x100_chronic.png"
+                  alt=""
+                  class="external-linker--web lazyloaded"
+                  src="https://udn.com/upf/2022_health/sns/fb_800x100_chronic.png"
+                />
+                <img
+                  data-src="https://udn.com/upf/2022_health/sns/fb_300x135_chronic.png"
+                  alt=""
+                  class="external-linker--mobile lazyload"
+                />
+              </a>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script type="module">
+      import popupBackground from "./web_components/popupBackground.js";
+      import popupBody from "./web_components/popupBody.js";
+
+      customElements.define("popup-background", popupBackground);
+      customElements.define("popup-body", popupBody);
+
+      document.getElementById("popupButton").addEventListener("click", () => {
+        //
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          `<popup-background>
+            <popup-body x="0" y="0">
+              <div slot="popup-content" class="popup-content">
+                <h3>loading</h3>
+                <p><b></b></p> 
+              </div>
+            </popup-body>
+          </popup-background>`
+        );
+      });
+    </script>
+  </body>
+</html>

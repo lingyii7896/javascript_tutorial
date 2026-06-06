@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            color: #eee;
+        }
+        body {
+            background-color: #444;
+        }
+        header {
+            height: 100px;
+            background-color: #333;
+        }
+        header > ul {
+            padding: 0 50px;
+            height: 100%;
+
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+
+            list-style: none;
+            position: relative;
+        }
+        header > ul > li {
+            padding: 0 30px;
+            margin: 0 10px;
+            font-size: 24px;
+            height: 100%;
+            line-height: 100px;
+            outline: 5px solid dodgerblue;
+
+            &:hover {
+                & b {
+                    color: lightgoldenrodyellow;
+                }
+                background-color: #222;
+            }
+        }
+        main {
+            min-height: 100vh;
+        }
+        .div_in_li {
+            display: block;
+            width: 100vw;
+            height: 500px;
+            outline: 3px solid orange;
+            background-color: #555;
+            position: absolute;
+            top: 100px;
+            left: 0;
+
+            box-sizing: border-box;
+            padding: 35px;
+
+            /* display: none; */
+            transform: scaleY(0);   
+            transform-origin: center top;
+            transition: transform 0.5s ease 0.5s;
+        }
+
+        .div_in_li ul {
+            opacity: 0;
+            transition: opacity 0.5s ease 0s;
+        }
+
+
+        /* header > ul > li:hover .div_in_li {
+            transform: scaleY(1);
+            transition: transform 0.5s ease 0s;
+        }
+        header > ul > li:hover .div_in_li ul {
+            opacity: 1;
+            transition: opacity 0.5s ease 0.5s;
+        } */
+
+        .appear--div_in_li {
+            & .div_in_li {
+                transform: scaleY(1);
+                transition: transform 0.5s ease 0s; 
+
+                &  ul {
+                    opacity: 1;
+                    transition: opacity 0.5s ease 0.5s;
+                }
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <ul>
+            <li>
+                <b>Home</b>
+            </li>
+            <li>
+                <b>About</b>
+            </li>
+            <li>
+                <b>Products</b>
+                <div class="div_in_li">
+                    <ul>
+                        <li>Products A</li>
+                        <li>Products B</li>
+                        <li>Products C</li>
+                        <li>Products D</li>
+                    </ul>
+                </div>
+            </li>
+            <li>
+                <b>Stories</b>
+                <div class="div_in_li">
+                    <ul>
+                        <li>Stories A</li>
+                        <li>Stories B</li>
+                        <li>Stories C</li>
+                        <li>Stories D</li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+    </header>
+    <main></main>
+
+    <script>
+        let headerLiArray = document.querySelectorAll("header > ul > li")
+
+        headerLiArray.forEach((item, i) => {
+            if (item.querySelector(".div_in_li")) {
+                console.log(item.querySelector("b").innerText + "有 .div_in_li")
+
+                // item.addEventListener("click", function() {
+                //     item.classList.toggle("appear--div_in_li")
+                // })
+
+                item.addEventListener("click", function() {
+                    if (item.classList.contains("appear--div_in_li")) {
+                        item.classList.remove("appear--div_in_li")
+                    } else {
+                        headerLiArray.forEach(item => {
+                            item.classList.remove("appear--div_in_li")
+                        })
+                        item.classList.add("appear--div_in_li")
+                    }
+                })
+            } else {
+                console.log(item.querySelector("b").innerText + "無 .div_in_li")
+            }
+        })
+
+        // let arr = ["A", "B", "C", "D"]
+
+        // arr.forEach((item, i) => {
+        //     console.log("item :", item)
+        //     console.log("i :", i)
+        // });
+    </script>
+</body>
+</html>

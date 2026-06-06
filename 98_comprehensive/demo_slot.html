@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        <p>第 <b id="times">0</b> 次</p>
+        <p>是否成功: <b id="isWin"></b></p>
+        <hr>
+        <button id="myBtn">click me</button>
+    </main>
+    <script>
+        var times = document.getElementById("times")
+        var isWin = document.getElementById("isWin")
+        var myBtn = document.getElementById("myBtn")
+
+        var tryTimes = 0
+    
+
+        function tryGetWin() {
+            let m = Math.random()
+            console.log(m)
+
+            if (m > 0.9) {
+                console.log("success")
+                return true
+            } else {
+                console.log("failure")
+                return false
+            }
+        }
+
+        myBtn.addEventListener("click", () => {
+            //
+            tryTimes = tryTimes + 1
+            times.innerText = tryTimes
+
+
+            isWin.innerText = tryGetWin() ? "成功" : "失敗"
+        })
+    </script>
+</body>
+</html>

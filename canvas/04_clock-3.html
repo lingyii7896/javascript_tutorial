@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      canvas {
+        display: block;
+        margin: 50px auto;
+        outline: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <script src="./00_nums.js"></script>
+    <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d"); // context
+
+      //
+      canvas.width = 2400; //no px
+      canvas.height = 1800; //線多畫，會隱藏， OK的
+
+      //
+      (() => {
+        ctx.beginPath(); //
+
+        for (let i = 0; i < 60; i++) {
+          let pos = i * 40; // 24*50 = 1200
+
+          //y line
+          ctx.moveTo(pos, 0);
+          ctx.lineTo(pos, 1800);
+
+          ctx.fillText(pos, pos + 5, 10);
+
+          //x line
+          ctx.moveTo(0, pos);
+          ctx.lineTo(2400, pos);
+
+          ctx.fillText(pos, 5, pos + 10);
+        }
+        ctx.closePath(); //
+
+        ctx.strokeStyle = "#ddd";
+        ctx.stroke();
+      })();
+
+      //正式開始
+      //defined
+
+      function setNum(x, y, num) {
+        //
+        nums[num].forEach((l, li) => {
+          //[0,0,1,1,0], [0,0,1,1,1]
+
+          l.forEach((t, ti) => {
+            //0,0,1
+
+            ctx.beginPath(); //
+            t &&
+              ctx.arc(20 + ti * 40 + x, 20 + li * 40 + y, 16, 0, 2 * Math.PI);
+            ctx.closePath(); //
+            ctx.strokeStyle = "#999";
+            ctx.fillStyle = "#777";
+            ctx.fill();
+            ctx.stroke();
+          });
+        });
+      }
+      // setNum(80, 80, 1);
+      // setNum(400, 80, 4);
+      // setNum(680, 80, 10);
+      // setNum(840, 80, 0);
+      // setNum(1160, 80, 7);
+      // setNum(1440, 80, 10);
+      // setNum(1600, 80, 2);
+      // setNum(1920, 80, 3);
+
+      //
+      //
+      function setTime() {
+        let hh = new Date().getHours().toString().padStart(2, '0')
+        let mm = new Date().getMinutes().toString().padStart(2, '0')
+        let ss = new Date().getSeconds().toString().padStart(2, '0')
+
+        //h
+        setNum(80, 80, hh.split('')[0] * 1);
+        setNum(400, 80, hh.split('')[1] * 1);
+        setNum(680, 80, 10);
+
+        //m
+        setNum(840, 80, mm.split('')[0] * 1);
+        setNum(1160, 80, mm.split('')[1] * 1);
+        setNum(1440, 80, 10);
+
+        //s
+        setNum(1600, 80, ss.split('')[0] * 1);
+        setNum(1920, 80, ss.split('')[1] * 1);
+
+
+        setInterval(() => {
+          let hhX = new Date().getHours().toString().padStart(2, '0')
+          let mmX = new Date().getMinutes().toString().padStart(2, '0')
+          let ssX = new Date().getSeconds().toString().padStart(2, '0')
+
+          if (hhX !== hh) {
+           
+            hhX.split('')[0] !== hh.split('')[0] && ctx.clearRect(80, 80, 280, 400)
+            ctx.clearRect(400, 80, 280, 400)
+
+            hhX.split('')[0] !== hh.split('')[0] && setNum(80, 80, hhX.split('')[0] * 1);
+            setNum(400, 80, hhX.split('')[1] * 1);
+
+            hh = hhX
+          }
+          if (mmX !== mm) {
+            
+            mmX.split('')[0] !== mm.split('')[0] && ctx.clearRect(840, 80, 280, 400)
+            ctx.clearRect(1160, 80, 280, 400)
+
+            mmX.split('')[0] !== mm.split('')[0] && setNum(840, 80, mmX.split('')[0] * 1);
+            setNum(1160, 80, mmX.split('')[1] * 1);
+
+            mm = mmX
+          }
+          if (ssX !== ss) {
+            
+            //十位數，再判斷一次
+            ssX.split('')[0] !== ss.split('')[0] && ctx.clearRect(1600, 80, 280, 400)
+            //個位數，一定不一樣，不判斷
+            ctx.clearRect(1920, 80, 280, 400)
+
+            //十位數，再判斷一次
+            ssX.split('')[0] !== ss.split('')[0] && setNum(1600, 80, ssX.split('')[0] * 1);
+            //個位數，一定不一樣，不判斷
+            setNum(1920, 80, ssX.split('')[1] * 1);
+
+            ss = ssX
+          }
+
+        }, 50)
+      }
+      setTime()
+
+      
+    </script>
+  </body>
+</html>

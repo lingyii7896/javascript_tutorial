@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .Box {
+        width: 150px;
+        height: 150px;
+        background-color: black;
+        border-radius: 10px;
+        margin: 10px;
+      }
+
+      .circle {
+        width: 150px;
+        height: 150px;
+        background-color: green;
+        border-radius: 50%;
+        margin: 10px;
+      }
+      .triangle {
+        width: 0;
+        height: 0;
+        border-left: 80px solid transparent;
+        border-right: 80px solid transparent;
+        border-bottom: 100px solid red;
+        margin: 10px;
+      }
+      .container {
+        width: 250px;
+        height: 250px;
+        border: 5px dotted blue;
+        margin: 10px;
+      }
+      .container--hoverd {
+        background-color: rgba(0, 100, 250, 0.2);
+      }
+
+      main {
+        min-height: 100vh;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <div class="Box shape" id="box" draggable="true"></div>
+      </div>
+
+      <div class="container">
+        <div class="circle shape" id="circle" draggable="true"></div>
+      </div>
+
+      <div class="container">
+        <div class="triangle shape" id="triangle" draggable="true"></div>
+      </div>
+
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+      <div class="container"></div>
+    </main>
+
+    <script>
+      let box = document.getElementById("box");
+      let containers = document.querySelectorAll(".container");
+      let circle = document.getElementById("circle");
+      let triangle = document.getElementById("triangle");
+      let shapes = document.querySelectorAll(".shape");
+      let x = null;
+
+      // let shapesOrder = [
+      //   {
+      //     id: "box",
+      //     order: 5,
+      //   },
+      //   {
+      //     id: "circle",
+      //     order: 7,
+      //   },
+      //   {
+      //     id: "triangle",
+      //     order: 11,
+      //   },
+      // ];
+      // localStorage.setItem("shapesOrder", JSON.stringify(shapesOrder));
+
+      let shapesOrderJSON = localStorage.getItem("shapesOrder");
+      let shapesOrder = JSON.parse(shapesOrderJSON);
+
+      shapesOrder.forEach((el) => {
+        containers[el.order].appendChild(document.getElementById(el.id));
+      });
+
+      for (let i = 0; i < shapes.length; i++) {
+        shapes[i].addEventListener("dragstart", function () {
+          x = shapes[i]; // 可用this取代
+        });
+        shapes[i].addEventListener("dragend", function () {
+          x = null; // 可用this取代
+          console.log("dragend");
+
+          //
+          shapes[i].closest(".container").classList.remove("container--hoverd");
+        });
+      }
+
+      for (let i = 0; i < containers.length; i++) {
+        containers[i].addEventListener("dragenter", function () {
+          containers[i].classList.add("container--hoverd");
+        });
+        containers[i].addEventListener("dragover", function (e) {
+          let containersShape = containers[i].querySelector(".shape");
+          //   console.log(containersShape);
+          if (containersShape === null) {
+            e.preventDefault();
+          }
+        });
+        containers[i].addEventListener("dragleave", function () {
+          containers[i].classList.remove("container--hoverd");
+        });
+        containers[i].addEventListener("drop", function (e) {
+          console.log("@@@ drop @@@");
+          e.preventDefault();
+          //containers[i].classList.remove("container--hoverd");
+
+          containers[i].appendChild(x);
+
+          const containersArr = [...containers];
+          var order = containersArr.findIndex((el) => el === containers[i]);
+          //console.log("order", order);
+
+          var id = x.id;
+
+          shapesOrder = shapesOrder.map((el) =>
+            el.id === id ? { ...el, order } : el
+          );
+          localStorage.setItem("shapesOrder", JSON.stringify(shapesOrder));
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box {
+        width: 98px;
+        height: 98px;
+        background-color: dodgerblue;
+        border-radius: 3px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        /* zoom: 0.5; */
+      }
+      .box-b {
+        background-color: green;
+      }
+      .box-c {
+        background-color: deeppink;
+      }
+      .box-d {
+        background-color: cadetblue;
+      }
+      section {
+        width: 98px;
+        height: 98px;
+        border: 2px dotted lightblue;
+        border-radius: 3px;
+      }
+      main {
+        display: flex;
+        justify-content: flex-start;
+        align-content: flex-start;
+        flex-wrap: wrap;
+      }
+      main * {
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="drap-container">
+        <div class="box box-a" draggable="true" id="A">box A</div>
+      </section>
+      <section class="drap-container">
+        <div class="box box-b" draggable="true" id="B">box B</div>
+      </section>
+      <section class="drap-container">
+        <div class="box box-c" draggable="true" id="C">box C</div>
+      </section>
+      <section class="drap-container">
+        <div class="box box-d" draggable="true" id="D">box D</div>
+      </section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+      <section class="drap-container"></section>
+    </main>
+    <script>
+      //let box = document.getElementById("box");
+      let boxs = document.querySelectorAll(".box");
+      let containers = document.querySelectorAll(".drap-container");
+
+      let movingBox = null;
+
+      // boxs 的事件
+      for (let i = 0; i < boxs.length; i++) {
+        boxs[i].addEventListener("dragstart", function () {
+          movingBox = this;
+        });
+        boxs[i].addEventListener("dragend", function () {
+          movingBox = null;
+        });
+      }
+
+      // containers 的操作
+      for (let i = 0; i < containers.length; i++) {
+        containers[i].addEventListener("dragover", function (e) {
+          //console.log("@@@");
+          if (this.querySelector(".box")) {
+            console.log("裡面有 box，所以不給 drop");
+          } else {
+            console.log("裡面是空的，開放 drop");
+            e.preventDefault();
+          }
+        });
+        containers[i].addEventListener("drop", function () {
+          console.log("+++");
+          //this.appendChild(box);
+          this.appendChild(movingBox);
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        let data = localStorage.getItem("x");
+        console.log(data);
+
+        let boxData = JSON.parse(data);
+        console.log(boxData);
+
+        if (boxData !== null) {
+          for (let k in boxData) {
+            let boxDataValu = boxData[k];
+
+            containers[boxDataValu].appendChild(document.getElementById(k));
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

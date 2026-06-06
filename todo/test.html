@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      var fruitList = [
+        "apple",
+        "banana",
+        "orange",
+        "berry",
+        "watermelon",
+        "banana",
+        "orange",
+        "apple",
+      ];
+
+      var myFruit = "orange";
+
+      var x = [];
+
+      for (var i = 0; i < fruitList.length; i++) {
+        if (fruitList[i] === myFruit) {
+          console.log("找到要刪的東西");
+        } else {
+          console.log("這是要保留的");
+          x.push(fruitList[i]);
+        }
+        console.log(x);
+      }
+    </script>
+  </body>
+</html>

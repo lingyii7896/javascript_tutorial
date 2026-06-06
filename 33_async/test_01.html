@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+
+    </main>
+    <script>
+        //
+        // console.log(1)
+        // console.log(2)
+        // console.log(3)
+
+        //
+        function log1() {
+            setTimeout(() => {
+                console.log(1)
+            }, 1000);
+        }
+        function log2() {
+            setTimeout(() => {
+                console.log(2)
+            }, 500);
+        }
+        function log3() {
+            setTimeout(() => {
+                console.log(3)
+            }, 0);
+        }
+
+        function orderFunc(a, b) {
+            
+            return new Promise((b) => {
+                a()
+                b()
+            })
+        }
+
+        orderFunc(log1, log2, log3)
+    
+        
+    </script>
+</body>
+</html>

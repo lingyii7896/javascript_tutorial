@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <p>localStorage</p>
+      <button id="btn">種下 x ，值是 "測試"</button>
+      <button id="btn2">種下 x ，值是 "測試2"</button>
+      <hr />
+      <button id="readBtn">讀取 x 的值</button>
+      <p>
+        x 的值是：
+        <b id="x_value"></b>
+      </p>
+      <hr />
+      <button id="deleteBtn">刪除 x 的值</button>
+    </main>
+    <script>
+      var btn = document.getElementById("btn");
+      var btn2 = document.getElementById("btn2");
+      var readBtn = document.getElementById("readBtn");
+      var deleteBtn = document.getElementById("deleteBtn");
+      var xValue = document.getElementById("x_value");
+
+      btn.addEventListener("click", function () {
+        localStorage.setItem("x", "測試");
+
+        //
+        //xValue.innerText = localStorage.getItem("x");
+      });
+
+      btn2.addEventListener("click", function () {
+        localStorage.setItem("x", "測試2");
+
+        //
+        //xValue.innerText = "測試2";
+      });
+
+      readBtn.addEventListener("click", function () {
+        //
+        console.log(localStorage.getItem("x"));
+        xValue.innerText = localStorage.getItem("x");
+      });
+
+      deleteBtn.addEventListener("click", function () {
+        //localStorage.setItem("x", "");
+        //localStorage.removeItem("x");
+        localStorage.clear();
+      });
+    </script>
+  </body>
+</html>

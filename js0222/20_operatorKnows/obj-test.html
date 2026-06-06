@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let abcObj = {
+        a: 1,
+        b: 2,
+        c: 3,
+      };
+
+      let nvArray = [];
+
+      for (let key in abcObj) {
+        nvArray.push({
+          name: key,
+          value: abcObj[key],
+        });
+      }
+
+      console.log("abcObj", abcObj);
+      console.log("nvArray", nvArray);
+
+      let x = delete { ...abcObj }.d;
+      console.log(x);
+
+      let lists = [
+        {
+          title: "台商「大白肺」插管病危 蘇一峰籲指揮中心驗病毒株",
+          source:
+            "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2023/01/07/realtime/19845051.jpg&x=0&y=746&sw=1952&sh=1301&s=Y&sl=W&fw=300&exp=3600",
+          href: "https://lab7-health.udn.com/health/story/120950/6893038?from=idlepage_ch1005",
+          "data-slotname": "list_閒置頁",
+          "data-content_level": "限會員",
+          time: {
+            date: "2023-01-07 07:26:28",
+          },
+        },
+        {
+          title: "變胖、變老、變遲鈍…實證吃超加工食物一個月後有更多驚人發現",
+          source:
+            "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2021/08/18/1/13516604.png&x=0&y=0&sw=1200&sh=800&s=Y&sl=W&fw=300&exp=3600",
+          href: "https://lab7-health.udn.com/health/story/6037/6891556?from=idlepage_ch1005",
+          "data-slotname": "list_閒置頁",
+          "data-content_level": "限會員",
+          time: {
+            date: "2023-01-06 16:34:50",
+          },
+        },
+      ];
+
+      let a = "data-content_level";
+
+      console.log("lists", lists[0][a]);
+    </script>
+  </body>
+</html>

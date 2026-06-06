@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>JS operator part2</p>
+    <hr>
+
+    <script>
+        //func 的參數
+        // function funcA(a, b) {
+        //     console.log('show params', a, b)
+        // }
+
+        // funcA(1, 2, 3)
+
+
+        //func 的參數 default值
+        function funcX(a = 123) {
+
+            if(isNaN(a)) return console.log('a is not a number')
+
+            a = a + 2000
+
+            console.log('a', a)
+        }
+        funcX('str')
+
+        //funs' loop
+        //var stop = 0
+
+        // function callSelf() {
+        //     setTimeout(() => {
+        //         stop++
+        //         console.log('calling func')
+                
+        //         if (stop < 10) callSelf()
+        //     }, 1000)
+        // }
+
+        // callSelf()
+
+        //test
+        // function randomNum(min, max) {  //if max var set 10, return max = 9 
+        //     return Math.floor(Math.random() * (max - min) + min);  
+        // }
+
+        // function rollDice( callback ) {
+
+        //     return setTimeout(() => {
+
+        //         if (randomNum(1, 6) > 5) {
+        //             return console.log('got my Number')
+        //         } else {
+        //             return callback()
+        //         }
+
+        //     }, 800)
+        // }
+
+        // rollDice( rollDice, randomNum, 1, 6)
+
+
+        //func's operater
+        let xArr = [1, 2, 3, 4]
+
+        function funcX(...vars) {
+            console.log(vars)
+        } 
+        
+        funcX(xArr)
+    </script>
+</body>
+</html>

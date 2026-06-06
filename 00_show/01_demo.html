@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        main {
+            width: 80%;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 20px 0;
+            background-color: #fff;
+            border-right: 1px solid #999;
+            border-left: 1px solid #999;
+        }
+        main > p {
+            box-sizing: border-box;
+            width: 85%;
+            padding: 10px 20px;
+            margin: 30px auto;
+            border-left: 5px solid #996;
+            border-right: 5px solid transparent;
+        }
+        article {
+            width: 70%;
+            margin: 0 auto;
+            text-align: center;
+        }
+        article > div {
+            margin: 20px 0;
+            padding: 20px 0;
+            border-bottom: 1px solid #996;
+        }
+        picture > img {
+            display: block;
+            margin: 0 auto;
+            cursor: pointer;
+        }
+        article p {
+            margin: 0 auto;
+            line-height: 2;
+            text-align: center;
+        }
+        button {
+            width: 120px;
+            height: 36px;
+            line-height: 36px;
+            text-align: center;
+            font-size: 16px;
+            outline: 1px solid transparent;
+            border: 1px solid #996;
+            color: #996;
+            background-color: #fff;
+            margin-bottom: 50px;
+        }
+        button:hover {
+            color: #fff;
+            background-color: #996;
+        }
+        button:active {
+            background-color: #770;
+        }
+    </style>
+</head>
+<body>
+    <!-- https://digiphoto.techbang.com/posts/5932-image-on-the-trip-18-sheets-give-you-breathtaking-views-of-the-world -->
+    <main>
+        <p>
+            地球是顆美麗的寶石，東西南北、春夏秋冬都有獨特的美景。每個人或多或少都有環遊世界的夢想，
+            但能真正實現的人卻只是少數。好在有 攝影 和 網路 ，讓我們就算坐在電腦前，也能欣賞日常生活中難以預見的 自然 美景 。
+        </p>
+        <article>
+            <h5>
+                大自然的鬼斧神工，絕非人類力所能及，且不說春夏秋冬的季節變換，或是五大洲之間不同的地理景觀，
+                但就一個地方一天之內不同時段就有不同的景色。英美新聞網站Mashable為讀者們挑選了18張世界自然美景，
+                包括夏威夷的海、瑞士的雪，帶大家遊覽幾個世界級的國家公園，讓螢幕前的你，即便不用花大錢出國旅遊，也能欣賞這些地方景緻。
+            </h5>
+
+            <div>
+                <picture>
+                    <img src="https://cdn2-digiphoto.techbang.com/system/images/71561/original/1c29ae3d085cf31a1a8d46a2bd41db07.jpg?1390547624" alt="">
+                </picture>
+                <p>瑞典Ransberg的雪地。（圖片來源：Mashable）</p>
+            </div>
+
+            <div>
+                <picture>
+                    <img src="https://cdn0-digiphoto.techbang.com/system/images/71562/original/82590780e5de33da25df4a9710de2d50.jpg?1390547642" alt="">
+                </picture>
+                <p>夏威夷歐胡島的恐龍灣，是著名的浮潛聖地。（圖片來源：Mashable）</p>
+            </div>
+
+            <div>
+                <picture>
+                    <img src="https://cdn1-digiphoto.techbang.com/system/images/71563/original/01b57bb0c0aa69001cce9dcdecb8dbae.jpg?1390547653" alt="">
+                </picture>
+                <p>法國西北部著名的象鼻海岸Etretat。（圖片來源：Mashable）</p>
+            </div>
+
+            <button id="myBtn">查看更多</button>
+
+        </article>
+    </main>
+
+    <script>
+        var photos = document.querySelectorAll('img')
+        photos.forEach(item => {
+            item.onclick = function() {
+                item.requestFullscreen();
+            }
+        })
+        var btn = document.getElementById('myBtn')
+        btn.onclick = function() {
+            alert('請點擊連結，來詳閱完整文章')
+        }
+    </script>
+</body>
+</html>

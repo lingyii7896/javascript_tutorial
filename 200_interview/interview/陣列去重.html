@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>陣列去重</main>
+    <script>
+      //
+      const list = [
+        { key: 3 },
+        { key: 1 },
+        { key: 2 },
+        { key: 3 },
+        { key: 4 },
+        { key: 1 },
+        { key: 0 },
+        { key: 2 },
+        { key: 4 },
+        { key: 0 },
+      ];
+
+      function unqlArr(arr) {
+        const ans = [];
+        const dep = {};
+
+        for (let i = 0; i < arr.length; i++) {
+          if (!dep[arr[i].key]) {
+            dep[arr[i].key] = true;
+            ans.push(arr[i]);
+          }
+        }
+
+        return ans;
+      }
+
+      const x = unqlArr(list);
+      console.log(x);
+
+      //
+      const pureList = [3, 2, 4, 3, 0, 1, 9, 4, 1, 2, 0, 4];
+
+      function setPureArr(arr) {
+        const x = new Set(arr);
+        const ans = [...x];
+        return ans;
+      }
+
+      const a = setPureArr(pureList);
+      console.log(a);
+    </script>
+  </body>
+</html>

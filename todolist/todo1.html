@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./todo.css" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <header>
+      <div>
+        <input type="text" />
+        <button>submit</button>
+      </div>
+    </header>
+    <main>
+      <div>
+        <p>Task schedule</p>
+        <ul class="schedule">
+          <li>
+            <p>
+              <input type="text" value="This is my to do" /><button>
+                Finish</button
+              ><b>×</b>
+            </p>
+            <p>
+              <i class="i-active">★</i>
+              <i>★</i>
+              <i>★</i>
+              <i>★</i>
+              <i>★</i>
+            </p>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p>Finished tasks</p>
+        <ul class="finished">
+          <li>
+            <p>
+              <input
+                type="text"
+                disabled
+                value="This is my finished work"
+              /><button>Schedul</button><b>×</b>
+            </p>
+            <p>
+              <i class="i-active">★</i>
+              <i>★</i>
+              <i>★</i>
+              <i>★</i>
+              <i>★</i>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </main>
+    <script>
+      //varible
+      let addBtn = document.querySelector("header button");
+      let addInput = document.querySelector("header input");
+      let schedule = document.querySelector(".schedule");
+      let finished = document.querySelector(".finished");
+
+      //func
+      function addItem(area = "schedule", el = schedule, val = addInput.value, stars = 1) {
+        if (!val.trim()) return;
+        el.insertAdjacentHTML(
+          "afterbegin",
+          `<li>
+            <p>
+            <input 
+            type="text" 
+            value="${val.trim()}"
+            ${area === "schedule" ? "" : "disabled"}
+            />
+            <button>${area === "schedule" ? "Finish" : "Schedul"}</button>
+            <b>×</b>
+            </p>
+            <p>
+              <i class="${stars >= 1 ? "i-active" : ""}">★</i>
+              <i class="${stars >= 2 ? "i-active" : ""}">★</i>
+              <i class="${stars >= 3 ? "i-active" : ""}">★</i>
+              <i class="${stars >= 4 ? "i-active" : ""}">★</i>
+              <i class="${stars >= 5 ? "i-active" : ""}">★</i>
+            </p>
+          </li>
+				`
+        );
+        addInput.value = "";
+      }
+      
+      function removeItem(e) {
+        e.target.tagName.toLowerCase() === "b" &&
+          e.target.closest("li").remove();
+      }
+      
+      function moveItem(e, targetType, stars) {
+        if (e.target.tagName.toLowerCase() !== "button") return;
+        addItem(
+          targetType,
+
+          targetType === "finished" ? finished : schedule,
+
+          e.target.closest("li").querySelector("input").value,
+          
+          stars
+        );
+        e.target.closest("li").remove();
+      }
+      
+      function setStar(e) {
+        if (e.target.tagName.toLowerCase() !== "i") return;
+
+        let stars = e.target.closest("p").querySelectorAll("i");
+        let starsArr = Array.prototype.slice.call(stars);
+        let n = starsArr.findIndex((el) => el === e.target);
+
+        e.target.className !== "i-active" &&
+          starsArr
+            .filter((el, idx) => idx <= n)
+            .map((el) => el.classList.add("i-active"));
+
+        e.target.className === "i-active" &&
+          starsArr
+            .filter((el, idx) => idx > n)
+            .map((el) => el.classList.remove("i-active"));
+      }
+
+      function countStars(e) {
+        if (e.target.tagName.toLowerCase() !== "button") return;
+        let stars = e.target.closest("li").querySelectorAll("i");
+        let starsArr = Array.prototype.slice.call(stars);
+        let activeStars = starsArr.filter(el => el.classList.contains('i-active')).length
+        return activeStars
+      }
+
+      //addEventListener
+      addInput.addEventListener("keyup", (e) => e.keyCode === 13 && addItem());
+
+      addBtn.addEventListener("click", () => addItem());
+
+      schedule.addEventListener("click", function (e) {
+        removeItem(e);
+        moveItem(e, "finished", countStars(e));
+        setStar(e)
+      });
+
+      finished.addEventListener("click", function (e) {
+        removeItem(e);
+        moveItem(e, "schedule", countStars(e));
+        setStar(e)
+      });
+    </script>
+  </body>
+</html>

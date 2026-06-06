@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Check Network Status</title>
+    <style>
+      .offline-message {
+        display: none;
+        text-align: center;
+        padding: 20px;
+        background-color: #ffcc00;
+        color: #333;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 280px;
+      }
+
+      .online-message {
+        display: none;
+        text-align: center;
+        padding: 20px;
+        background-color: #00cc66;
+        color: #fff;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 280px;
+      }
+
+      .offline-container {
+        text-align: center;
+        margin-top: 100px;
+        display: none;
+      }
+
+      .offline-container img {
+        width: 100px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- photo -->
+    <div style="text-align: center; margin-top: 100px">
+      <img
+        src="https://th.bing.com/th/id/OIP.SdjMRdB4nO7dFs522daQKQHaHa?w=186&h=186&c=7&r=0&o=5&pid=1.7"
+        alt="Logo"
+      />
+    </div>
+
+    <div id="onlineMessage" class="online-message">You are back online!</div>
+    <div id="offlineMessage" class="offline-message">
+      You are offline. Please check your internet connection.
+    </div>
+
+    <div id="offlineContainer" class="offline-container">
+      <h1>Oops! You are offline.</h1>
+      <p>
+        It looks like you lost your internet connection. Please check it and try
+        again.
+      </p>
+    </div>
+
+    <!-- photo -->
+    <div style="text-align: center">
+      <img
+        id="offlinePhoto"
+        src="https://th.bing.com/th/id/OIP.btEwe2C_d06RnaK4rshBqQHaGX?w=191&h=180&c=7&r=0&o=5&pid=1.7"
+        style="visibility: hidden"
+        alt=""
+      />
+    </div>
+
+    <script>
+      // 檢查網路狀態並顯示對應訊息
+      function updateOnlineStatus() {
+        if (navigator.onLine) {
+          //
+          console.log("online");
+          //alert("online");
+
+          //
+          document.getElementById("onlineMessage").style.display = "block";
+          document.getElementById("offlineMessage").style.display = "none";
+          document.getElementById("offlineContainer").style.display = "none";
+
+          // 隱藏在線提示，稍後自動隱藏
+          setTimeout(function () {
+            document.getElementById("onlineMessage").style.display = "none";
+          }, 3000);
+
+          //
+          document.getElementById("offlinePhoto").style.opacity = 0;
+          document.getElementById("offlinePhoto").style.visibility = "hidden";
+        } else {
+          //
+          console.log("offline");
+          //alert("offline");
+
+          //
+          document.getElementById("offlineMessage").style.display = "block";
+          document.getElementById("offlineContainer").style.display = "block";
+
+          // 隱藏離線提示，稍後自動隱藏
+          setTimeout(function () {
+            document.getElementById("offlineMessage").style.display = "none";
+          }, 3000);
+
+          //
+          //
+          document.getElementById("offlinePhoto").style.opacity = 1;
+          document.getElementById("offlinePhoto").style.visibility = "visible";
+        }
+      }
+
+      // 初始化網路狀態
+      window.addEventListener("load", function () {
+        updateOnlineStatus();
+      });
+
+      // 偵測網路狀態變化
+      window.addEventListener("online", updateOnlineStatus);
+      window.addEventListener("offline", updateOnlineStatus);
+    </script>
+  </body>
+</html>

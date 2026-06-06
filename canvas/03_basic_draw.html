@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      canvas {
+        display: block;
+        margin: 50px auto;
+        outline: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="./00_imgs/02.png" alt="" />
+    <img src="./00_imgs/03.png" alt="" />
+    <canvas id="canvas"></canvas>
+
+    <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d"); // context
+
+      //
+      canvas.width = 1200; //no px
+      canvas.height = 1500;
+
+      //
+      (() => {
+        //
+        ctx.beginPath(); //
+
+        for (let i = 0; i < 30; i++) {
+          let pos = i * 50; // 24*50 = 1200
+
+          //y line
+          ctx.moveTo(pos, 0);
+          ctx.lineTo(pos, 1500);
+
+          ctx.fillText(pos, pos + 5, 10);
+
+          //x line
+          ctx.moveTo(0, pos);
+          ctx.lineTo(1200, pos);
+
+          ctx.fillText(pos, 5, pos + 10);
+        }
+        ctx.closePath(); //
+
+        ctx.strokeStyle = "#ddd";
+        ctx.stroke();
+      })();
+
+      //
+      //Draw 弧線
+      ctx.beginPath();
+      ctx.arc(350, 200, 120, 0, 1.5 * Math.PI, 1); //圓心座標x, 圓心座標y, 半徑直, 起始角度, 終點角度, 順逆時鐘
+      ctx.closePath();
+
+      ctx.strokeStyle = "pink"; //線•色
+      ctx.lineWidth = 2; //線•寬
+      ctx.stroke(); //draw
+
+      ctx.beginPath();
+      ctx.arc(300, 250, 120, 0, 1.5 * Math.PI, 0); //圓心座標x, 圓心座標y, 半徑直, 起始角度, 終點角度, 順逆時鐘
+      ctx.closePath();
+
+      ctx.strokeStyle = "deepPink"; //線•色
+      ctx.lineWidth = 2; //線•寬
+      ctx.stroke(); //draw
+
+      //問題： 不想要有線
+      //筆記一
+
+      //有線的
+      for (let i = 0; i < 10; i++) {
+        ctx.beginPath();
+        ctx.arc(150 + i * 100, 500, 50, 0, (2 - i * 0.2) * Math.PI);
+        ctx.closePath();
+
+        ctx.strokeStyle = "#999"; //線•色
+        ctx.lineWidth = 2; //線•寬
+        ctx.stroke(); //draw
+      }
+
+      //沒線的
+      for (let i = 0; i < 10; i++) {
+        ctx.beginPath();
+        ctx.arc(150 + i * 100, 650, 50, 0, (2 - i * 0.2) * Math.PI);
+        //ctx.closePath();
+
+        ctx.strokeStyle = "#666"; //線•色
+        ctx.lineWidth = 2; //線•寬
+        ctx.stroke(); //draw
+      }
+
+      //結論:
+      //結論 1: closePath() 會自動閉合一 `路徑's `
+      //結論 2: closePath() 與 beginPath() 不一定要成對出現，只要有 beginPath() 就知道要 new 組新的。
+
+      //
+      //筆記二
+      // fill
+
+      //有線的
+      for (let i = 0; i < 10; i++) {
+        ctx.beginPath();
+        ctx.arc(150 + i * 100, 800, 50, 0, (2 - i * 0.2) * Math.PI);
+        ctx.closePath();
+
+        ctx.strokeStyle = "#666"; //線•色
+        ctx.lineWidth = 2; //線•寬
+        ctx.fillStyle = "#aaa"; //圖形•色
+
+        ctx.fill(); //fill
+        ctx.stroke(); //draw
+      }
+
+      //無線的
+      for (let i = 0; i < 10; i++) {
+        ctx.beginPath();
+        ctx.arc(150 + i * 100, 950, 50, 0, (2 - i * 0.2) * Math.PI);
+        //ctx.closePath();
+
+        ctx.strokeStyle = "#666"; //線•色
+        ctx.lineWidth = 2; //線•寬
+        ctx.fillStyle = "#ccc"; //圖形•色
+
+        ctx.fill(); //fill
+        ctx.stroke(); //draw
+      }
+
+      //結論:
+      //結論 1: closePath() 有無，對 fill() 是無所謂的。
+      //結論 2: fill() 只要使用，就會進行強制閉合。
+
+      //
+    </script>
+  </body>
+</html>

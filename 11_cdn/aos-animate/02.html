@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      main {
+        width: 85%;
+        margin: 60px auto;
+
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+
+        background-color: #ccc;
+      }
+      .box {
+        /* outline: 1px solid orange; */
+        width: calc(50% - 40px);
+        aspect-ratio: 3/4;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        color: white;
+        font-size: 30px;
+
+        &:nth-child(4n) {
+          background-color: dodgerblue;
+        }
+        &:nth-child(4n + 1) {
+          background-color: green;
+        }
+        &:nth-child(4n + 2) {
+          background-color: deeppink;
+        }
+        &:nth-child(4n + 3) {
+          background-color: gold;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="box">01</div>
+      <div class="box">02</div>
+      <div class="box">03</div>
+      <div class="box">04</div>
+      <div class="box">05</div>
+      <div class="box">06</div>
+      <div class="box" data-aos="fade-up" data-aos-delay="1000">07</div>
+      <div class="box" data-aos="fade-up">08</div>
+      <div class="box">09</div>
+      <div class="box">10</div>
+      <div class="box" data-aos="fade-up-right">11</div>
+      <div class="box">12</div>
+      <div class="box">13</div>
+      <div class="box">14</div>
+      <div class="box">15</div>
+      <div class="box">16</div>
+      <div class="box">17</div>
+      <div class="box">18</div>
+      <div class="box">19</div>
+      <div class="box">20</div>
+    </main>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>

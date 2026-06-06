@@ -1,0 +1,214 @@
+html {
+    font-family: 'Lato', 'Noto Sans TC', sans-serif; /* 字體，順序 */
+    color: #333333; /* 所有字體顏色不死黑 */
+}
+a {
+    text-decoration: none;
+    color: #666666;
+    font-size: 18px;    
+}
+a:active{
+    text-decoration: underline;
+}
+
+/* body */
+.container {
+    display: flex;
+}
+header {
+    flex-basis: 20%;
+    text-align: center;    
+}
+main {
+    flex-basis: 80%;
+    /* display: flex; <---會破出現 X 軸*/  
+    flex-direction: column;
+    height: 600px;
+}
+
+/* header */
+h1 {
+    margin: 25px;
+    font-size: 25px;
+    font-weight: bold;
+}
+.nav-list li {
+    margin-top: 25px;
+}
+
+/* main */
+/* banner */
+.banner{
+    background: url(https://www.srsdo.cuhk.edu.hk/images/New-Birds/light-vented-bulbul-3.jpg) no-repeat;
+    background-position: 66%;
+    background-size: cover;
+    height: 70vh;
+    position: relative;
+}
+.banner img {
+    display: block;
+    width: 100%;
+}
+.banner h2 {
+    position: absolute;
+    bottom: 60px;
+    right: 30px;
+    color: #ffffff;
+    font-size: 55px;
+    font-weight: bold;
+}
+.banner p {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+/* section */
+main section {
+    display: flex;
+    height: 30vh;
+    background-color: #febc82;   
+}
+main section .introduce {
+    display: flex;
+    flex-basis: 33.3%;
+    padding-top: 60px;
+}
+.introduce p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+.introduce h3 {
+    font-size: 50px;
+    padding: 0 30px;
+    font-weight: 600;
+    position: relative;
+}
+.introduce h3::after{
+    content: '';
+    border-radius: 50%;
+    box-shadow: 0px 0px 0px 5px rgb(255 98 1 / 60%);
+    display: block;
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    right: 30px;
+    top: 90px;
+}
+
+
+@media (max-width: 1230px) {
+    /* Layout */
+    .container {
+        flex-direction: column;
+    }
+    main section {
+        height: auto;
+    }
+    main section {
+        flex-direction: column;
+    }
+
+    /* header */
+    header {
+        position: fixed;
+        width: 100%;
+        z-index: 1;
+        background-color: #fff; 
+    }
+
+    /* nav */
+    .nav-list {
+        display: none;
+    }
+    header > div {
+        width: 50px;
+        height: 25px;
+        position: absolute;
+        top: 25px;
+        left: 20px;
+    }
+
+    /* .burgerBtn */
+    header .burgerBtn {
+        width: 45px;
+        height: 3px;
+        border-radius: 3px;
+        background-color: #444;
+        position: relative;    
+        top: 11px; 
+        transition: all .4s ease;   
+    }
+    header .burgerBtn::before {
+        content: "";
+        width: 100%;
+        height: 3px;
+        border-radius: 3px;
+        background-color: #444;
+        position: absolute;
+        top: -11px;
+        left: 0;    
+        transition: all .4s ease;   
+    }    
+    header .burgerBtn::after {
+        content: "";
+        width: 100%;
+        height: 3px;
+        border-radius: 3px;
+        background-color: #444;
+        position: absolute;
+        top: 11px;
+        left: 0;
+        transition: all .4s ease;   
+    }
+
+    /* .burger-click */
+    header .burger-click{
+        background-color: rgba(255, 255, 255, 0)
+
+    }
+    header .burger-click::before{
+        transform: rotate(45deg);
+        top: 0;
+    }
+    header .burger-click::after{
+        transform: rotate(-45deg);
+        top: 0;
+    }
+
+    /* .burger-list */
+    nav .burger-list {
+        display: block;
+        width: 80%;
+        height: calc(100vh - 100px);
+        background-color: #fff;
+        box-shadow: 0 0 110px 0 #666666;
+        border-radius: 5%;
+        z-index: 1;
+        position: absolute;
+        left: 10%;
+    }
+
+    /* banner */
+    .banner h2 {
+        bottom: 70px;
+        font-size: 50px;
+    }
+
+    /* section */
+    section .introduce:last-child h3 {
+        padding-bottom: 30px;
+    }
+    .introduce p {
+        font-size: 16px;
+        line-height: 1.5;
+        width: 90%;
+    }   
+    .introduce h3::after {
+        left: 70px;
+    }
+}
+
+    

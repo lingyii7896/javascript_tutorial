@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        body {
+            width: 100vw;
+            min-height: 100vh;
+            background-color: #333;
+        }
+        main {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        article, section, div {
+            outline: 1px solid #ddd;
+            padding: 25px;
+            margin: 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        article {
+            background-color: dodgerblue;
+        }
+        section {
+            background-color: deepskyblue;
+        }
+        div {
+            background-color: lightskyblue;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <article>
+            <span>文章</span>
+            <section>
+                <span>區塊</span>
+                <div>
+                    <span></span>
+                </div>
+            </section>
+        </article>
+    </main>
+    <script>
+        const divX = document.querySelector("div")
+
+        divX.addEventListener("click", function(event) {
+            event.stopPropagation()
+            alert("div")
+        })
+
+        const sectionX = document.querySelector("section")
+
+        sectionX.addEventListener("click", function() {
+            alert("section")
+        })
+
+        const articleX = document.querySelector("article")
+
+        articleX.addEventListener("click", function(event) {
+            alert('article')
+            console.log("event: \n", event)
+        })
+    </script>
+</body>
+</html>

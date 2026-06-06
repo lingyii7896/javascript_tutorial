@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class Persion {
+        constructor(name, age) {
+          this.name = name;
+          this.age = age;
+        }
+        //一般方法
+        sayHello() {
+          console.log(
+            "hello, my name is " + this.name + ",and my age is " + this.age
+          );
+        }
+      }
+      const p1 = new Persion("jack", 18);
+      const p2 = new Persion("rose", 20);
+
+      p1.sayHello(); //hello, my name is jack,and my age is 18
+      p2.sayHello(); //hello, my name is rose,and my age is 20
+      p2.sayHello.call({ name: "tom", age: 30 }); //hello, my name is tom,and my age is 30
+
+      console.log(Persion.prototype);
+
+      /**
+       * Q1:
+       * sayHello 方法，被放在了哪裡?
+       * - Persion.prototype          // {constructor: ƒ, sayHello: ƒ}
+       *
+       * sayHello 方法，被放在了 (類) 原型對象上
+       *
+       *
+       * Q2:
+       * sayHello 方法，是給誰用的?
+       * - 給實例對象使用
+       *
+       *
+       * Q3:
+       * sayHello 方法，this 是誰?
+       * - 誰調用的，this 就是誰
+       *
+       */
+    </script>
+  </body>
+</html>

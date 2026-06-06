@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+	// func to use
+	function lg(log, ...vars) {
+			console.log(`---- ${log} ----`, ...vars)
+		}
+
+	function promiseFn(num, time = 500) {
+		//
+		return new Promise((resolve, reject) => {
+			setTimeout(
+				() => {	num ? resolve(`${num} 成功`) : reject(`${num} 失敗`) }, 
+				time
+			);
+		});
+	}
+
+	// Async / Await 語法解析
+	/* 目的
+			Async / Await 目的是讓程式碼的結構變得更加簡潔、易懂，
+			所以運用上也如上述一樣 "單純"
+		 （如果沒有 “錯誤”，它確實很單純）
+	*/
+
+	/* Async 
+			用此語法所宣告後 => 可在其內以 “同步的方式運行非同步” 程式碼
+			但就名稱上  =>  async  稱為非同步
+			非同步在哪  =>  即：其所定義的函式本體
+			測試：console.log 看看
+
+			使用 console.log 查看 
+			得到 Async 與 Promise 結構相似 (無法直接看到 結果'next')
+	*/
+
+	//-
+		let p = new Promise((resolve)=> {
+			resolve('next')
+		})
+
+		function q() {
+			return new Promise((re) => {
+				re('next')
+			})
+		}
+
+		async function a() {
+			return 'next';
+		}
+
+
+
+		lg('promise', p)			// ▶ Promise {<fulfilled>: 'next'}
+		lg('async', a())			// ▶ Promise {<fulfilled>: 'next'}
+		lg('promise q', q())
+
+	/* 由此推敲：
+			1.  Async 本質上也是 Promise
+			2.  Async 也可以使用 .then() 語法
+	*/
+
+	//-
+		p.then(res =>  lg(res) )				// next
+		a().then(res => lg(res))				// next			//不過實戰中，不太這樣做
+
+
+	/* Await
+			原始碼中直接運行 await 會報錯誤
+			只能在 Async func 中運行	(但 Async 卻可以單獨定義)
+
+			後方接表達式
+			不一定非同步
+			但主要為了使：非同步同步 ，而存在
+	*/
+
+	//-
+		async function asy() {
+			await 1
+			const a = await 2		//後方接表達式		//不一定要非同步
+			lg(a)
+		}
+		asy()									//2
+
+	//-
+		async function asn() {
+			const a = await promiseFn(10)		//等待 promise OK
+			const b = await 99
+			const c = await promiseFn(20)
+			const d = await 66
+			const e = await promiseFn(50)
+
+			lg(`asn func`, a, b, c, d, e)
+		}
+		asn()															//10 成功 99 20 成功 66 50 成功
+
+
+	//-
+		async function a1() {
+			return promiseFn(1000, 1000).then(res => {
+				lg(res)
+				return 1
+			})
+		}
+		async function a2() {
+			promiseFn(200, 200).then(res => lg(res))
+			return 2
+		}
+		async function a5() {
+			promiseFn(500, 500).then(res => lg(res))
+			return 5
+		}
+		async function useAsy() {
+			let x = await a1()			//等待 async OK
+			let y = await a2()
+			let z = await a5()
+
+			lg(`useAsy func`,  `${x + y + z}`)
+		}
+		useAsy()
+
+
+/*整理
+	async 通常搭配 await 做使用，但 async function 可以沒有 await。
+
+	async return 的是 Promise。
+
+	await 必須放在 async function 裡面。
+
+	await 右邊的表達式一般為 Promise 物件，但也可以是一個值。
+
+	await return 的是右邊表達式的值，如果 await 右邊是 Promise 物件，
+				則 await return 的是 Promise 成功的值
+
+	await 右邊的 Promise 如果失敗了，要透過 try…catch 來捕捉錯誤
+	
+	promise 物件的結果由 async function return 的內容來決定
+*/
+</script>
+</body>
+</html>

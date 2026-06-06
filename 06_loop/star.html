@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main></main>
+    <script>
+        console.log("star")
+        let min = 1
+        let max = 19
+        let center = (max + min) / 2
+
+        for (let i = min; i <= max; i++) {
+            let line = ""
+            let star = ""
+            for (let j = min; j <= max; j++) {
+                
+                line += j.toString().padStart(2, "0")
+
+                if (i === min + 0 || i === max - 0) {
+                    star = star + `${j === center? "xo" : "  "}`
+                }
+                else if (i === min + 1 || i === max - 1) {
+                    star = star + `${j>= (center-1) && j<= (center+1)? "xo" : "  "}`
+                }
+                else if (i === min + 2 || i === max - 2) {
+                    star = star + `${j>= (center-2) && j<= (center+2)? "xo" : "  "}`
+                }
+                else if (i === min + 3 || i === max - 3) {
+                    star = star + "xo" //`${j>= (center-3) && j<= (center+3)? "xo" : "  "}`
+                } 
+                else if (i === min + 4 || i === max - 4) {
+                    star = star + `${(j>= (center-3) && j<= (center+3)) || j <= min || j>= max ? "  " : "xo"}`
+                }
+                else if (i === min + 5 || i === max - 5) {
+                    star = star + `${(j>= (center-4) && j<= (center+4)) || j <= min +1 || j>= max - 1 ? "  " : "xo"}`
+                }
+                else if (i === min + 6 ) { //|| i === max - 6
+                    star = star + `${(j>= (center-5) && j<= (center+5)) || j <= min +2 || j>= max - 2 ? "  " : "xo"}`
+                }
+            }
+            //console.log(line)
+            if(star) console.log(star)
+        }
+    </script>
+  </body>
+</html>

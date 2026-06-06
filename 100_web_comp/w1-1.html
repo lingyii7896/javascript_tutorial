@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <custom-card></custom-card>
+    </main>
+    <script>
+      class customCard extends HTMLElement {
+        constructor() {
+          super();
+          this.template = document.createElement("template");
+          this.template.innerHTML = `
+						<div class="card">
+							<picture>
+								<img src="https://warehouse.kaik.network/course/cover_photo/923f7e59-f3d8-4560-ae20-888c14e0b93c/37d4ef35-c6ba-46f8-b334-8471a1daa2fb.jpg">
+							</picture>
+							<article>
+								<h3>Web Components</h3>
+								<ul>
+									<li>Shadow DOM</li>
+									<li>Custom Elements</li>
+									<li>HTML Templates</li>
+								</ul>
+							</article>
+						</div>
+           `;
+
+          this.styles = document.createElement("style");
+          this.styles.textContent = `
+						.card {
+							width: 360px;
+							height: 420px;
+							border-radius: 10px;
+							box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+							margin: 20px;
+								& img {
+									max-width: 100%;
+								}
+								& article {
+									padding: 20px;
+								}
+								& h3 {
+									margin: 0 0 10px;
+									font-size: 24px;
+								}
+								& li {
+									font-size: 18px;
+									line-height: 1.5;
+									margin-bottom: 10px;
+								}
+						}
+					`;
+
+          //s1
+          // this.appendChild(this.template.content.cloneNode(true));
+          // this.appendChild(this.styles);
+        }
+        //s2
+        connectedCallback() {
+          this.appendChild(this.template.content.cloneNode(true));
+          this.appendChild(this.styles);
+        }
+      }
+
+      customElements.define("custom-card", customCard);
+    </script>
+    <script>
+      /**
+       * 使用 HTML Templates & Custom Elements 创建一个可复用的组件
+       */
+    </script>
+  </body>
+</html>

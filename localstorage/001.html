@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>localStorage</main>
+    <script>
+      //
+      // var person = {
+      //   name: "Allen",
+      //   age: 30,
+      //   gender: "male",
+      //   isAlive: true,
+      // };
+
+      //
+      var pName = localStorage.getItem("personName");
+      var pAge = localStorage.getItem("personAge");
+      var pAlive = localStorage.getItem("personAlive");
+
+      console.log(pName);
+      console.log(pAge * 1);
+      console.log(!!(pAlive * 1));
+
+      //
+      localStorage.setItem("p", "This is a sentence");
+      localStorage.setItem("t", true);
+      localStorage.setItem("arr", ["a", "b", "c", 1, 2, 3]);
+
+      var obj = JSON.stringify({
+        name: "Allen",
+        age: 30,
+        gender: "male",
+        isAlive: true,
+      });
+
+      console.log("obj", obj);
+
+      localStorage.setItem("obj", obj);
+    </script>
+  </body>
+</html>

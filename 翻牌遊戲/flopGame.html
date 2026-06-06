@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card-check-bg"></div>
+    <div class="start-background">Start</div>
+    <div class="control-wrapper">
+        <p class="subtract">-</p>
+        <span class="show-card-num">3</span>
+        <p class="increase">+</p>
+        <p class="start">Start</p>
+        <p class="reset">Reset</p>
+    </div>
+    <div class="card-wrapper">
+            <div class="card"><span class="card-span">1</span></div>
+            <div class="card"><span class="card-span">1</span></div>
+            <div class="card"><span class="card-span">2</span></div>
+            <div class="card"><span class="card-span">2</span></div>
+            <div class="card"><span class="card-span">3</span></div>
+            <div class="card"><span class="card-span">3</span></div>
+    </div>
+    <script>
+        // variable
+        const subtractBtn = document.querySelector('.subtract');
+        const increaseBtn = document.querySelector('.increase');
+        const startBtn = document.querySelector('.start');
+        const resetBtn = document.querySelector('.reset');
+        const controlWrapper = document.querySelector('.control-wrapper');
+        const cardWrapper = document.querySelector('.card-wrapper');
+        const startBackground = document.querySelector('.start-background');
+        const show = document.querySelector('.show-card-num');
+
+        let showNum;
+        let cardWrapperFixed = cardWrapper.innerHTML;
+        let cardsNum = 3;
+        let activeCardNum = 0;
+        let activeCard;
+        // function
+        function addCard(el) {
+            if(el.target.className !== 'increase') return;
+            showCardNum(true);
+            const newCards = `
+                 <div class="card"><span>${cardsNum}</span></div>
+                 <div class="card"><span>${cardsNum}</span></div>
+            `;
+            cardWrapper.insertAdjacentHTML('beforeend', newCards);
+
+        }
+
+        function removeCard(el) {
+            if(el.target.className !== 'subtract' || cardsNum <= 2) return;
+            cardWrapper.lastElementChild.remove();
+            showCardNum(false)
+        }
+
+        function showCardNum(control) {
+            control === true ? cardsNum++ : cardsNum--;
+            show.innerHTML = `${cardsNum}`;
+            return cardsNum; 
+        }
+
+        function gameActive(el) {
+            if(el.target.className !== 'start') return;
+            gameStatus(true);
+            let randomCard = [];
+            let cardWrapperArr = Array.prototype.slice.call(cardWrapper.querySelectorAll('.card'));
+            cardWrapper.querySelectorAll('.card').forEach((e, index) => {
+                e.querySelector('span').classList.add('notSee');
+                e.style.background = '#eee';
+
+                // 利用 random 排列 card
+                let indexC = Math.floor(Math.random() * cardWrapperArr.length)
+                randomCard.push(cardWrapperArr[indexC])
+                cardWrapperArr.splice(indexC, 1);
+            });
+            // cardWrapper.querySelector(':nth-child(indexC+1)')
+            cardWrapper.innerHTML = '';
+            randomCard.forEach(e =>{
+                cardWrapper.appendChild(e);
+            })
+            showNum = show.innerHTML;
+        }
+
+        function resetGame(el) {
+            if(el.target.className !== 'reset show') return;
+            gameStatus(false);
+            cardsNum = 3;
+            show.innerHTML = cardsNum;
+            cardWrapper.innerHTML = `${cardWrapperFixed}`;
+        }
+
+        function gameStatus(status) {
+            status === true ? setTimeout(e => startBtn.style.display = 'none', 1000)  : startBtn.style.display = 'block';
+            status === true ? setTimeout(e => resetBtn.classList.add('show'), 1000) : resetBtn.classList.remove('show');
+            // status === true ? startBackground.classList.add('bg-active') : startBackground.classList.remove('bg-active');
+            status === true ? controlWrapper.style.pointerEvents = 'none' : controlWrapper.style.pointerEvents = 'auto';
+            status === true ? controlWrapper.querySelector('span').classList.add('active') : controlWrapper.querySelector('span').classList.remove('active');
+            status === true ? controlWrapper.querySelector('.subtract').classList.add('active') : controlWrapper.querySelector('.subtract').classList.remove('active');
+            status === true ? controlWrapper.querySelector('.increase').classList.add('active') : controlWrapper.querySelector('.increase').classList.remove('active');
+        }
+
+        function setCard(el) {
+            const targetCard = el.target.closest('.card');
+            const checkActive = document.querySelector('.card-check-bg');
+            // must click card or span in the card
+            // 判斷正確的卡，再次點擊無效果
+            if(el.target.className !== 'card' && el.target.className !== 'card-span' || targetCard.className.includes('active')) return;
+            if(startBtn.style.display !== 'none') {
+                console.log('Click Start button to start the game !')
+                return;
+            };
+            targetCard.querySelector('span').classList.remove('notSee');
+            console.log(1);
+            if(activeCardNum === 0 ) {
+                activeCardNum++;
+                activeCard = el.target.closest('.card');
+                return;
+            }  
+
+            if(activeCard.querySelector('span') === targetCard.querySelector('span')) return;
+            checkActive.classList.add('check-bg-active');
+            setTimeout(e => {checkActive.classList.remove('check-bg-active')}, 1000);
+
+            if(targetCard.querySelector('span').innerHTML !== activeCard.querySelector('span').innerHTML) {
+                activeCard.querySelector('span').classList.add('notSee');
+
+                activeCard.querySelector('span').classList.add('wrong-card');
+                targetCard.querySelector('span').classList.add('wrong-card'); 
+                targetCard.querySelector('span').classList.add('notSee'); 
+
+                activeCardNum = 0;
+                activeCard = 0;
+                return;
+            };
+            el.target.closest('.card').classList.add('active');
+            activeCard.classList.add('active');
+            activeCardNum = 0;
+            activeCard = 0;
+            showNum--;
+            if(showNum === 0) {
+                setTimeout(e => alert('Win! Win! You Got It!!!'), 1000); 
+            }
+           
+        }
+
+        // event
+        document.addEventListener('click', function(e) {
+            addCard(e);
+            removeCard(e);
+            gameActive(e);
+            resetGame(e);
+        })
+        cardWrapper.addEventListener('click', function(e) {
+            setCard(e);
+        })
+    </script>
+</body>
+</html>

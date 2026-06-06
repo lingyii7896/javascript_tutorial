@@ -1,0 +1,59 @@
+//
+<my-button></my-button>
+
+class MyButton extends HTMLElement {
+}
+customElements.define("my-button", MyButton);
+
+
+//
+constructor() {
+   super();
+   this.innerHTML = ``;
+}
+
+
+//
+const template = document.querySelector("template");
+this.appendChild(template.content.cloneNode(true));
+
+
+//
+let text = this.textContent || this.getAttribute("text");
+this.textContent = "";
+
+
+//
+this.attachShadow({ mode: "open" });
+this.shadowRoot.appendChild(template.content.cloneNode(true));
+
+
+//
+::part(decoration)
+part="decoration"
+
+
+//
+connectedCallback() {}
+
+
+//
+static get observedAttributes() {
+  return ["count"];
+}
+attributeChangedCallback(name, oldValue, newValue) {
+  console.log(name, oldValue, newValue)
+}
+
+
+//
+<slot name="popup-content"></slot>
+<div slot="popup-content" class="popup-content">
+    ...
+</div>
+
+
+
+
+
+

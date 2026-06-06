@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        <p>水果列表</p>
+        <ul id="fruits_list">
+            <li>蘋果</li>
+            <li>香蕉</li>
+            <li>鳳梨</li>
+            <li>草莓</li>
+            <li>葡萄</li>
+
+        </ul>
+    </main>
+    <script>
+        //let fruits = ["蘋果", "香蕉", "鳳梨", "草莓", "葡萄"]
+
+        //let apple = document.querySelector("#fruits_list li:first-child")
+        //console.log(apple)
+
+        // apple.addEventListener("click", function() {
+        //     alert("apple")
+        // })
+
+        let fruitsList = document.querySelectorAll("#fruits_list li")
+        console.log(fruitsList)
+
+        for (let i = 0; i < fruitsList.length; i++) {
+            fruitsList[i].addEventListener("click", function(event) {
+                //console.log("clicked")
+
+                //console.dir(fruitsList[i])
+
+                //alert(`${this.innerText}`)
+                //alert(`${event.target.innerText}`)
+                alert(`${fruitsList[i].innerText}`)
+            })
+        }
+    </script>
+</body>
+</html>

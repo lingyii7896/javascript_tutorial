@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+		html {
+			scroll-behavior: smooth;
+		}
+		* {
+			padding: 0;
+			margin: 0;
+		}
+		body {
+			font-family: Arial, Helvetica, sans-serif;
+			padding-bottom: 70vh;
+		}
+		header {
+			box-sizing: border-box;
+			margin: 0 auto;
+			width: 100%;
+			background-color: darkslateblue;
+			border: 1px solid white;
+			color: white;
+			height: 70px;
+			line-height: 70px;
+			font-size: 30px;
+			text-align: center;
+
+			position: fixed;
+			top: 0;
+			z-index: 2;
+			opacity: 0.5;
+		}
+
+		footer {
+			width: 100%;
+			position: fixed;
+			background-color: rgba(0, 0, 0, 0.1);
+			bottom: 0;
+			left: 0;
+			z-index: -1;
+			height: 70%;
+		}
+		.top {
+			content: '';
+			display: block;
+			width: 100%;
+			height: 160px;
+			background-color: rgba(0, 0, 0, 0.1);
+			top: 0;
+			left: 0;
+			z-index: -1;
+			position: fixed;
+		}
+
+		.page--intro {
+			box-sizing: border-box;
+			width: 80%;
+			height: 70vh;
+			margin: 80px auto 10px;
+			border-radius: 3px;
+			padding: 10px;
+			font-size: 30px;
+			cursor: pointer;
+
+			color: gray;
+			filter: opacity(1);
+			border: 1px solid gray;
+			background-color: #fff;
+		}
+		.page--intro > p {
+			font-family: 18px;
+			line-height: 1.5;
+			text-decoration: none;
+		}
+	
+		.btn__group {
+			position: sticky;
+			z-index: 1; 
+			top: 80px;
+			left: 0;
+			right: 0;
+			margin: 0 auto;
+			width: 80%;
+			
+			display:flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+		.btn__item {
+			flex-basis: 0;
+			flex-grow: 0.7;
+			display: block;
+			height: 70px;
+			line-height: 70px;
+			margin: 0 5px;
+			text-align: center;
+			text-decoration: none;
+			background-color: darkslategray;
+			color: white;
+			font-size: 24px;
+			border-radius: 5px;
+		}
+		.btn__item:first-child {
+			margin-left: 0;
+		}
+		.btn__item:last-child {
+			margin-right: 0;
+		}
+		.btn__item:hover {
+			background-color: darkcyan;
+		}
+		.btn__item:active {
+			background-color: darkseagreen;
+		}
+
+		.full-page {
+			width: 80%;
+			height: 70vh;
+			margin: 10px auto;
+			font-size: 30px;
+			line-height: 1.5;
+			transition: color 0.6s linear, border 0.6s linear;
+			cursor: pointer;
+
+			padding-top: 160px;
+			margin-top: -160px;
+
+			position: relative;
+			bottom: -160px;
+			outline: 1px solid orange;
+		}
+		.full-page:first-child {
+			margin-top: -150px;
+		}
+
+		.full-page > article {
+			box-sizing: border-box;
+			width: 100%;
+			height: 100%;
+			padding: 10px;
+			border-radius: 3px;
+			filter: opacity(0.4);
+			border: 1px solid transparent;
+		}
+
+		/* .full-page:target::before {
+			content: '';
+			display: block;
+			width: 100%;
+			height: 90px;
+			top: -90px;
+			left: 0;
+			outline: 1px solid #ccc;
+		} */
+		/* .full-page:target {
+			padding-top: 160px;
+		} */
+
+		.page--home {
+			height: 60vh;
+		}
+		.page--home article{
+			background-color: lightskyblue;
+		}
+
+		.page--about {
+			height: 20vh;
+		}
+		.page--about article {
+			background-color: lightpink;
+		}
+
+		.page--shop {
+			height: 50vh;
+		}
+		.page--shop article {
+			background-color: lightyellow;
+		}
+
+		.page--qa {
+			height: 30vh;
+		}
+		.page--qa article {
+			background-color: lightsalmon;
+		}
+
+		.page--detail {
+			height: 70vh;
+		}
+		.page--detail article{
+			background-color: lightgreen;
+		}
+
+		.page--contact {
+			height: 40vh;
+		}
+		.page--contact article {
+			background-color: lightcoral;
+		}
+
+		/* .page--active {
+			padding-top: 160px;
+		} */
+		
+		.page--active article {
+			border: 1px solid darkcyan;
+			box-shadow: inset 0 0 10px 10px rgba(0, 0, 0, 0.2);
+			color: darkcyan;
+			text-decoration: underline;
+			filter: opacity(0.75);
+			transition: color 0.6s linear, border 0.6s linear;
+		}
+
+    </style>
+</head>
+<body>
+	<header> My header</header>
+	<div class="top"></div>
+	<section>
+		<div class="page--intro" id="intro">
+            Basic intro
+			<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro optio odio explicabo dolorum cupiditate et 
+				repudiandae fugiat nobis doloremque commodi nam, mollitia, iure aliquid unde officiis distinctio dolores obcaecati modi.</p>
+        </div>
+	</section>
+	<nav class="btn__group" >
+        <a href="#home" class="btn__item" data-id="home">home</a>
+        <a href="#about" class="btn__item" data-id="about">about</a>
+        <a href="#shop" class="btn__item" data-id="shop">shop</a>
+        <a href="#qa" class="btn__item" data-id="qa">Q&A</a>
+		<a href="#detail" class="btn__item" data-id="detail">details</a>
+        <a href="#contact" class="btn__item" data-id="contact">contact</a>
+    </nav>
+    <main>
+        <div class="full-page  page--home  page--active" id="home">
+            <article>Home</article>
+        </div>
+        <div class="full-page  page--about" id="about">
+           <article>About</article>
+        </div>
+        <div class="full-page  page--shop" id="shop">
+            <article>Shop</article>
+        </div>
+        <div class="full-page  page--qa" id="qa">
+            <article>Q&A</article>
+        </div>
+		<div class="full-page  page--detail" id="detail">
+            <article>Details</article>
+        </div>
+		<div class="full-page  page--contact" id="contact">
+            <article>Contact</article>
+        </div>
+    </main>
+
+	<footer></footer>
+    <script>
+        //--- varible ---
+		const pages = document.querySelectorAll('.full-page')
+		const pagesArr = Array.prototype.slice.call(pages)
+
+
+        //--- Intersection Observer ---
+
+        const options = {
+            root: null,
+            rootMargin: '-160px 0px -70% 0px',
+            //threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1],
+			threshold: [0],
+        };
+
+		const observer = new IntersectionObserver( function(entries, observer) {
+
+			console.log('entries', entries.length, entries);
+			console.log('observer', observer);
+
+            entries.forEach(entry => {
+
+                if (entry.intersectionRatio > 0) {	
+					entry.target.classList.add('page--active')
+                } else {
+					entry.target.classList.remove('page--active')
+				}	
+            });
+
+        }, options);
+
+        pages.forEach(page => {
+
+			observer.observe(page)
+
+			page.addEventListener('click', function() {
+				document.querySelector(`a[data-id="${page.id}"]`).click()
+			})
+		})
+        
+    </script>
+</body>
+</html>

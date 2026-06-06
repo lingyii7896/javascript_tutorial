@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        main {
+            background-color: #ccc;
+            width: 100%;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 1px;
+            box-sizing: border-box;
+        }
+        .burger {
+            width: 90px;
+            height: 90px;
+            background-color: #fff;
+
+            margin-top: 50px;
+            border-radius: 5px;
+            border: 1px solid #777;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            cursor: pointer;
+        }
+        .burger b {
+            display: block;
+            width: 85%;
+            height: 1px;
+            background-color: #777;
+            margin: 5px auto;
+        }
+
+        /* .burger:active {
+            background-color: #eee;
+            transform: rotate(90deg);
+        }
+
+        .burger:active b {
+            background-color: #555;
+        } */
+        
+
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="burger" id="burger">
+        <b></b>
+        <b></b>
+        <b></b>
+      </div>
+    </main>
+    <script>
+      //
+      var burger = document.getElementById("burger");
+
+      //
+      burger.onclick = function () {
+        //
+        burger.style.backgroundColor = "orange";
+        burger.style.marginTop = "200px";
+      }
+
+    </script>
+  </body>
+</html>

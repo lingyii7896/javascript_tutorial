@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      main {
+        padding: 15px;
+        width: 70%;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        margin: 50px auto;
+      }
+      p {
+        padding: 15px;
+        border-radius: 5px;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #aaa;
+        color: #fff;
+        cursor: pointer;
+      }
+      p:hover {
+        background-color: #888;
+      }
+      p:active {
+        background-color: #666;
+      }
+    </style>
+  </head>
+  <body>
+		<button>排序</button>
+		<hr>
+    <main>
+      <p class="para para_1" id="para_1">1</p>
+			<p class="para para_4" id="para_4">4</p>
+      <p class="para para_3" id="para_3">3</p>
+      <p class="para para_5" id="para_5">5</p>
+			<p class="para para_2" id="para_2">2</p>
+    </main>
+    <script>
+      //1.
+      let paras = document.querySelectorAll(".para");
+			let parasArr = Array.prototype.slice.call(paras);
+			let sortBtn = document.querySelector('button')
+
+      console.log("paras", paras);
+
+      // paras.forEach(ptag => {
+      //     ptag.addEventListener('click', function(e) {
+      //         alert(e.target.innerText)
+      //     })
+      // })
+
+			parasArr.map(ptag => {
+          ptag.addEventListener('click', function(e) {
+              alert(e.target.innerText)
+          })
+      })
+
+			sortBtn.addEventListener('click', function() {
+				// document.querySelector('main').innerHTML = `
+				// ${}
+				// `
+				document.querySelector('main').innerHTML = ''
+				parasArr = parasArr.sort((a, b) => b.innerText*1 -  a.innerText*1)
+				parasArr.map(el => document.querySelector('main').appendChild(el))
+			})
+
+    </script>
+
+    <!-- <script>
+        //2.
+        let paras = document.getElementsByClassName('para')
+
+        console.log('paras', paras)
+
+        //Success
+        for (let i = 0; i < paras.length; i++) {
+            paras[i].addEventListener('click', function(e) {
+                alert(e.target.innerText)
+            })
+        }
+
+        //Failure
+        // paras.forEach(ptag => {
+        //     ptag.addEventListener('click', function(e) {
+        //         alert(e.target.innerText)
+        //     })
+        // })
+    </script> -->
+    <!-- <script>
+      //3.
+      let counts = [10, 9, 30, 60, 78];
+
+      //複習
+      // let newCounts = counts
+      // newCounts[0] = 1000
+
+      // console.log(newCounts, counts)
+
+      //map
+      // let mapCounts = counts.map(function(el) {
+      // 	let x = el <= 30 ? el * 9 : el
+      // 	console.log(x)
+      // 	return x
+      // })
+
+      // let mapCounts = counts.map((el) => {
+      //   return el <= 30 ? el * 9 : el;
+      // });
+
+			let mapCounts = counts.map(el =>  el <= 30 ? el * 9 : el);
+
+      // let mapCounts = counts.map(el => {
+      // 	console.log(el)
+      // 	console.log(el * 9)
+      // 	//if(el>=30) return el
+      // })
+
+      console.log("mapCounts", mapCounts, counts);
+
+      // function test() {
+      // 	let x = 999
+      // 	x++
+      // 	console.log(x)
+      // 	// return 123
+      // }
+      // test()
+
+      // console.log('show me test', test())
+    </script> -->
+  </body>
+</html>

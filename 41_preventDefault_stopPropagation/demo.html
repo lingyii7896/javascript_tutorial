@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        li {
+            outline: 1px solid #fff;
+            padding: 0 20px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        body {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1px;
+
+            & main {
+                width: 600px;
+                aspect-ratio: 1/1;
+                background-color: dodgerblue;
+                margin: auto;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                & section {
+                    width: 90%;
+                    aspect-ratio: 1/1;
+                    background-color: green;
+                    border-radius: 50%;
+
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    & div {
+                        width: 70%;
+                        aspect-ratio: 1/1;
+                        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+                        background-color: deeppink;
+                    }
+                }
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <main>
+        <section>
+            <div></div>
+        </section>
+    </main>
+
+    <ul>
+        <li>item 1</li>
+        <li>item 2</li>
+        <li>item 3</li>
+        <li>item 4</li>
+    </ul>
+    <script>
+        let mainX = document.querySelector("main")
+        let sectionX = document.querySelector("section")
+        let devX = document.querySelector("div")
+
+        mainX.addEventListener("click", function(event) {
+            alert("clicked main")
+        })
+        sectionX.addEventListener("click", function(event) {  
+            alert("clicked section")
+        })
+        devX.addEventListener("click", function(event) {
+            event.stopPropagation()
+            alert("clicked dev")
+        })
+
+
+        let liArray = document.querySelectorAll("li")
+
+    //     console.dir(li)
+
+    //    let liKeys =  Object.keys({...li})
+    //    console.log(liKeys)
+
+        console.log(liArray)
+
+        for (let i = 0; i < liArray.length; i++) {
+            console.log(i)
+            console.log(liArray[i])
+        }
+
+        liArray.forEach((item, i) => {
+            console.log(i)
+            console.log(item)
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        <h2>99 乘法表</h2>
+    </main>
+    <script>
+        //loop
+        function loopFunc() {
+            for (let i = 0; i < 9; i++) {
+                //console.log(i)
+
+                console.log(` 9 * ${i + 1} = ${9 * (i+1)}`)
+            }
+        }
+        loopFunc()
+
+        //
+        console.log("===============")
+
+        //callback
+        let j = 0;
+        function recallFunc(fn = recallFunc, max = 9) {
+            j = j + 1
+            console.log(`8 * ${j} = ${j * 8}`)
+
+            if(j <  max) {
+                fn.call()  //fn() //.call(), .bind(), .apply()
+            }
+        }
+        recallFunc()
+
+        //
+        // function aFunc(x) {
+        //     console.log(`8 * ??? = ???`)
+        //     console.log(x.length)  //4
+        // }
+        // aFunc(["a", true, 100, null])
+
+
+        // function test() {
+        //     console.log("test !")
+        // }
+
+
+    </script>
+</body>
+</html>

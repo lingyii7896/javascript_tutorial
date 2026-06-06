@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		b {
+			margin-top: 20px;
+			display: block;
+			font-size: 20px;
+			line-height: 1.5;
+		}
+		img {
+			display: block;
+			margin: 20px auto;
+			max-width: 45%;
+		}
+		.btn {
+			color: darkcyan;
+			border: 1px solid darkcyan;
+			outline: 0px solid #ccc;
+			border-radius: 3px;
+			zoom: 1.05;
+			cursor: pointer;
+		}
+		.btn:hover {
+			background-color: lightpink;
+		}
+	</style>
+	<script>
+		lg = (val = '', ...vars) => {
+			console.log(val ? `--- ${val} --- \n` : '\n', ...vars)
+		}
+	</script>
+</head>
+<body>
+<main>
+	<br>
+	<img src="./explain.png" alt="">
+
+	<b> ?? 與 || </b>
+		<br> 用法相同，都是 2 擇 1
+		<br> 使用 ?? 时, 只有 one 为 null 或者 undefined 时才会返回 two
+		<br> 使用 || 时, one 会先转化为布尔值判断, 为true时返回 one , false 返回 two
+		<hr>
+		<script>
+		lg('------- part 1 -------')
+		lg()
+
+			// ??
+			// dismiss value only undefined & null
+				lg('undefined ?? 2', undefined ?? 2)				//2
+				
+				lg('null ?? 2', null ?? 2)				//2
+
+				lg('0 ?? 2', 0 ?? 2)				//0
+
+				lg('"" ?? 2', "" ?? 2)				//""
+
+				lg( 'true ?? 2', true ?? 2)				//true
+
+				lg('false ?? 2', false ?? 2)				//false
+
+			// ||
+			// dismiss value if change into boolen === false
+				lg('undefined || 2', undefined || 2)				//2
+				
+				lg('null || 2', null || 2)				//2
+
+				lg('0 || 2', 0 || 2)				//2		<----
+
+				lg('"" || 2', "" || 2)				//2		<----
+
+				lg( 'true || 2', true || 2)				//true
+
+				lg('false || 2', false || 2)				//2 	<----
+
+		lg()
+		</script>
+
+	<b> 可选链操作符 ?. </b>
+		<br> 一、 ?. 允许读取连接对象链深处的属性的值，而不必明确验证链中的每个引用是否有效。
+		<br> 二、 ?. 操作符的功能类似于 . 链操作符
+		<br> 不同之处在于，在引用为空，即 null 或者 undefined 的情况下不会引起错误，该表达式短路返回值。
+		<br><br>
+		<button id="btn1">按鈕 1</button><br><br>
+		<button id="btn2">按鈕 2</button><br><br>
+		<button id="btn4" class="btn">按鈕 4</button><br><br>
+		<button id="btn5" class="btn">按鈕 5</button><br><br>
+		<hr>
+		<script>
+		lg('------- part 2 -------')
+		lg()
+
+			// 賦與 func
+				let btn1 = document.getElementById('btn1')
+				let btn3 = document.getElementById('btn3')
+
+				btn1?.addEventListener('click', e => alert('按鈕 1'))
+				btn3?.addEventListener('click', e => alert('按鈕 3'))  //不會報錯
+				/**
+				 * 例如上面的例子， ?. 判断的对象是 nullish (null 或者 undefined) 時
+				 * 表达式就会短路，不再往后执行，返回 undefined
+				*/
+
+			// 條件判斷
+				let obj = {
+					a: {
+						b: [ {name: 'objABC'} ]
+					}
+				}
+				// 傳統寫法
+					let chker1 = obj && obj.a && obj.a.b.length && obj.a.b[0].name
+					lg('obj chker1', chker1)	//objABC		//如果一切 && 皆存在，返回 .name 值 (最右)
+
+					let chker2 = obj && obj.c && obj.a.b.length && obj.a.b[0].name
+					lg('obj chker2', chker2)	//undefined		//如果任一 && 不存在，返回 undefined
+
+				// 簡化寫法
+					let chker3 = obj?.a?.b?.[0]?.name
+					lg('obj chker3', chker3)	//objABC
+
+					let chker4 = obj?.a?.b?.length
+					lg('obj chker4', chker4)	//1
+
+					let chker5 = obj?.a?.c?.name
+					lg('obj chker5', chker5)	//undefined
+
+					//Q：如果想對 obj 的 keys 進行逐層判斷，true 時返回該 obj ?
+					//A：
+					let chker6 = obj?.a?.b?.[0] && obj
+					lg('obj chker6', chker6)			//{a: {b: [{name: 'objABC'}] } }
+
+					//舊：let street = user && user.address && user.address.region && user.address.region.district && user.address.region.district.street
+					//新：let street = user?.address?.region?.district?.street   (簡寫)
+
+
+				// 綜合 1.
+					let btn4 = document.getElementById('btn4')
+					btn4 && btn4.classList.contains('btn') && btn4.addEventListener('click', e => alert('按鈕 4'))
+
+					let btn5 = document.getElementById('btn5')
+					let a = btn5?.classList?.[0] === 'btn' 			//共確認： 一、btn5,  二、btn5 有 class,  三、btn5 的 class[0] = btn
+					lg('a', a)										//true
+					a && btn5.addEventListener('click', e => alert('按鈕 5'))
+
+					// 結，比較好的寫法： 
+					// btn5?.classList.contains('btn') && btn5.addEventListener('click', e => alert('按鈕 5'))		//確認 btn5, btn5 的 class
+
+
+				// 綜合 2.
+					let objx = obj?.a?.c?.name && obj || {name: 'objXXX'}		//如果 || 換成 ?? 會報錯
+					lg('objx', objx)
+					//{name: 'objXXX'}
+
+					let objy = obj?.a?.b?.[0]  && obj || {name: 'objYYY'}		//如果 || 換成 ?? 會報錯
+					lg('objy', objy)
+					//{a: {b: [{name: 'objABC'}] } }
+
+					// 結，比較好的寫法： 
+					// [conditionA && conditionB 或者 conditionA ?. conditionA 的更多 (條件判斷)]  &&  True 的值  ||  if False 的值
+ 		lg()
+		</script>
+
+	<b>  !! 的用法和含义 </b>
+		<br> !! 是将表达式强制转化为boolean值运算
+		<br> 运算结果为true或者false
+		<br> 表达式是什么值, 结果就是对应的bool值
+		<br> (強制轉型成 boolean 的意思)
+		<hr>
+		<script>
+		lg('------- part 3 -------')
+		lg()
+				
+			lg('!!123', !!123)					//true
+			lg('!!0', !!0)						//true
+			lg('!!"false"', !!"false")			//true
+
+			lg('!!undefined', !!undefined)		//false
+			lg('!!null', !!null)				//false
+			lg('!!""', !!"")					//false
+
+			lg('!![]', !![])					//true
+			lg('!!{}', !!{})					//true
+
+			let xo = {keyX: 'xxx'}
+			lg('!!xo.keyX', !!xo.keyX)			//true
+
+		lg()
+		</script>
+
+	<b>  空值运算符??= </b>
+		<br> 当 ??= 左侧的为null或undefined时, 才会把 ??= 右侧的值赋值给左侧
+		<hr>
+		<script>
+		lg('------- part 4 -------')
+		lg()
+					
+			let n = null
+			n ??= '123'
+
+			let m = 'my tester'
+			m ??= '123'
+
+			let o = false
+			o ??= '123'
+
+			lg('n', n)		//123
+			lg('m', m)		//my tester
+			lg('o', o)		//false
+
+
+			//綜合
+			let p;
+			let l = "一枚前端"
+			let g = null;
+			let r = 0;
+			let x;
+
+			x ??= p?.l ?? g ?? r?.p ?? l ?? '測試';
+
+			//??= p?.l[沒東西 undifined (往右看)] ?? g[null (往右看)] ?? r?.p[沒東西 undifined (往右看)] ?? l ["一枚前端"];
+			/*??=
+					p?.l	[沒東西 undifined (往右看)] 
+					g		[null (往右看)]
+					r?.p	[沒東西 undifined (往右看)]
+					l		["一枚前端"]
+			*/
+
+			lg('x', x)
+	
+		lg()
+		</script>
+
+		
+		<br><br>
+	</main>
+</body>
+</html>

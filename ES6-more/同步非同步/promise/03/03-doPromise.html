@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        main {
+            width: 90%;
+            margin: 30px auto;
+        }
+    </style>
+    <title>Document</title>
+</head>
+<body>
+<main>
+    <!-- Promise作法 -->
+    <p>Promise 封裝 AJAX 操作</p>
+    <p>Do promise</p>
+    <hr>
+    <button id="btn01">點擊發送</button>  
+
+</main>
+<script>
+//接口地址: https://api.apiopen.top/getJoke
+
+    const btn01 = document.getElementById('btn01')
+    btn01.addEventListener('click', () => {
+
+        const p = new Promise((rsolve, reject) => {
+
+                //1. 創建對象
+                const xhr01 = new XMLHttpRequest()
+
+                //2. 初始化它
+                xhr01.open('GET', 'https://api.apiopen.top/getJoke')  //有效地址
+                //xhr01.open('GET', 'https://api.apiopen.top/getJoked')  //無效地址
+
+                //3. 發送請求
+                xhr01.send()
+
+                //4. 結果處理
+                xhr01.onreadystatechange = function() {
+                    if(xhr01.readyState === 4) {
+
+                        //判斷響應狀態碼 (2xx)
+                        if(xhr01.status >= 200 && xhr01.status < 300) {
+
+                            rsolve(xhr01.response)
+                        }else{
+
+                            reject(xhr01.status)  
+                        }
+                    }
+                }
+        })
+        p.then(val => {
+            console.log('success', val)
+        }, res => {
+            console.warn('failure', res)
+        })
+    })
+</script>
+</body>
+</html>
